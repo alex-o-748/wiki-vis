@@ -20,8 +20,8 @@
 # Sizes, measured in H. B. Dewing's translation: long = over 2,000 words, medium = 400 to 1,200, short = under 400.
 # No passage falls between these groups.
 
-title = "Geography of Procopius’s *On Buildings*"
-subtitle = "Building works of Justinian I, in the order of the text"
+title = "Geography of Procopius's *On Buildings*"
+subtitle = "Building works of Justinian I, in the order they appear in the text"
 file_name = "Geography_of_On_Buildings"
 books = ["I", "II", "III", "IV", "V", "VI"]     # the marker at the bottom right
 title_seconds = 4.6
@@ -52,15 +52,15 @@ id = "circle-size"
 book = "I"
 seconds = 5
 caption = "On this map, a larger circle means a longer account."
-source = "Accounts compared by length in H. B. Dewing’s translation"
+source = "Accounts compared by length in H. B. Dewing's translation"
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
 id = "persian-frontier"
 book = "II"
-seconds = 5.5
-caption = "Book II starts at the Persian frontier, about 1,100 km away."
-source = "Procopius, *Buildings* II.1.1–3. Distance in a straight line."
+seconds = 6.8
+caption = "Book II starts at the Persian frontier, about 1,100 km or 700 miles away."
+source = "Procopius, *Buildings* II.1.1–3."
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
@@ -85,7 +85,7 @@ place = "Dara"     # the circle it opens from
 id = "border"
 book = "II"
 seconds = 4.4
-caption = "Dara stood about 5 km from the border."
+caption = "Dara stood close to the border."
 source = "Procopius, *Wars* I.10.14 (28 stades)"
 regions = [     # names in capitals; placed by eye, without borders
   { name = "ROMAN EMPIRE", lat = 36.7, lon = 40.1 },
@@ -192,7 +192,7 @@ place = "Antioch"     # the circle it opens from
 id = "armenia"
 book = "III"
 seconds = 6.4
-caption = "Book III goes north to Armenia, where more frontier cities get new walls."
+caption = "Book III goes north to Armenia, where more frontier cities get new fortifications."
 source = "Procopius, *Buildings* III.2.2–4.20"
 places = [
   { name = "Martyropolis", lat = 38.1422, lon = 41.0014, size = "medium", passage = "III.2.2–14", coordinates = "Wikipedia: Silvan, Diyarbakır" },
@@ -210,7 +210,7 @@ regions = [     # names in capitals; placed by eye, without borders
 id = "theodosiopolis"
 book = "III"
 seconds = 5.4
-caption = "At Theodosiopolis, he writes, Justinian repeated the defences of Dara."
+caption = "At Theodosiopolis Justinian repeated the defences of Dara."
 source = "Procopius, *Buildings* III.5.2–12"
 places = [
   { name = "Theodosiopolis", lat = 39.9086, lon = 41.2769, size = "medium", passage = "III.5.2–12", coordinates = "Wikipedia: Erzurum" },
@@ -221,7 +221,7 @@ places = [
 id = "black-sea"
 book = "III"
 seconds = 7
-caption = "Around the Black Sea it reaches Crimea, “at the extremity of the Roman Empire”."
+caption = "Around the Black Sea it reaches Crimea, \"at the extremity of the Roman Empire\"."
 source = "Procopius, *Buildings* III.7.1–10"
 places = [
   { name = "Trapezus", lat = 41.005, lon = 39.7225, size = "short", passage = "III.7.1–2", coordinates = "Wikipedia: Trabzon" },
@@ -246,7 +246,7 @@ place = "Cherson"     # the circle it opens from
 id = "justiniana-prima"
 book = "IV"
 seconds = 6.2
-caption = "Book IV starts near Justinian’s birthplace, with a new city: Justiniana Prima."
+caption = "Book IV starts near Justinian's birthplace, with a new city: Justiniana Prima."
 source = "Procopius, *Buildings* IV.1.17–27"
 places = [
   { name = "Anchialus", lat = 42.5683, lon = 27.6167, size = "short", passage = "III.7.18–23", coordinates = "Wikipedia: Pomorie" },
@@ -266,8 +266,8 @@ place = "Justiniana Prima"     # the circle it opens from
 [[shot]]
 id = "greece"
 book = "IV"
-seconds = 5.4
-caption = "Thermopylae, the pass into central Greece, gets a longer account."
+seconds = 6.8
+caption = "Thermopylae, the famous and strategically important pass into central Greece, gets a longer account."
 source = "Procopius, *Buildings* IV.2.1–15"
 places = [
   { name = "Thermopylae", lat = 38.8053, lon = 22.5628, size = "medium", passage = "IV.2.1–15", coordinates = "Wikipedia: Thermopylae" },
@@ -286,7 +286,7 @@ id = "forts"
 book = "IV"
 seconds = 6
 caption = "Hundreds of forts are only listed by name."
-source = "Procopius, *Buildings* IV.4.3, IV.11.20. Names as in Dewing’s translation."
+source = "Procopius, *Buildings* IV.4.3, IV.11.20. Names as in Dewing's translation."
 list = "list_of_forts.txt"     # names that scroll past in three columns
 regions = [     # names in capitals; placed by eye, without borders
   { name = "THRACE", lat = 43.05, lon = 25.9 },
@@ -358,7 +358,7 @@ place = "Ephesus"     # the circle it opens from
 id = "sangarius-bridge"
 book = "V"
 seconds = 5.4
-caption = "The Sangarius Bridge was still unfinished when he wrote."
+caption = "The Sangarius Bridge was still unfinished at the time of writing."
 source = "Procopius, *Buildings* V.3.8–11"
 places = [
   { name = "Helenopolis", lat = 40.7234, lon = 29.5022, size = "medium", passage = "V.2.1–13", coordinates = "Wikipedia: Helenopolis (Bithynia)" },
@@ -406,7 +406,7 @@ place = "Nea Church"     # the circle it opens from
 id = "sinai"
 book = "V"
 seconds = 6.8
-caption = "At Mount Sinai he describes a church and a fortress, today Saint Catherine’s Monastery."
+caption = "At Mount Sinai he describes a church and a fortress, today Saint Catherine's Monastery."
 source = "Procopius, *Buildings* V.8.1–9"
 places = [
   { name = "Mount Sinai", lat = 28.5556, lon = 33.9761, size = "short", passage = "V.8.1–9", coordinates = "Wikipedia: Saint Catherine's Monastery" },
@@ -414,7 +414,7 @@ places = [
 
 [[shot.photo]]
 file = "Katharinenkloster Sinai BW 2.jpg"
-caption = "Saint Catherine’s Monastery, Sinai"
+caption = "Saint Catherine's Monastery, Sinai"
 credit = "Sinai: Berthold Werner, CC BY-SA 3.0"
 crop = [0, 0.12, 1, 0.98]     # left, top, right, bottom, as parts of the picture
 place = "Mount Sinai"     # the circle it opens from
@@ -442,7 +442,7 @@ regions = [     # names in capitals; placed by eye, without borders
 id = "leptis-magna"
 book = "VI"
 seconds = 6
-caption = "Leptis Magna, largely buried in sand, was given a smaller wall."
+caption = "Leptis Magna was given a wall."
 source = "Procopius, *Buildings* VI.4.1–3"
 places = [
   { name = "Leptis Magna", lat = 32.6392, lon = 14.2906, size = "medium", passage = "VI.4.1–11", coordinates = "Wikipedia: Leptis Magna" },
@@ -461,7 +461,7 @@ place = "Leptis Magna"     # the circle it opens from
 id = "septum"
 book = "VI"
 seconds = 8
-caption = "The book ends at Septum, now Ceuta: “the threshold of the Empire”."
+caption = "The book ends at Septum, now Ceuta: \"the threshold of the Empire\"."
 source = "Procopius, *Buildings* VI.7.14–16"
 places = [
   { name = "Carthage", lat = 36.8528, lon = 10.3233, size = "short", passage = "VI.5.8–11", coordinates = "Wikipedia: Carthage" },
@@ -479,7 +479,7 @@ regions = [     # names in capitals; placed by eye, without borders
 [[shot]]
 id = "italy"
 seconds = 6.8
-caption = "Italy, which Justinian had also conquered, gets no account."
+caption = "Italy, which Justinian also conquered, gets no account."
 source = "Procopius, *Buildings* II.10.1. J. A. S. Evans, *Greek, Roman, and Byzantine Studies* 37 (1996), pp. 305–306."
 view = "whole map"
 names = ["Hagia Sophia", "Dara", "Antioch", "Cherson", "Justiniana Prima", "Thermopylae", "Nea Church", "Mount Sinai", "Alexandria", "Leptis Magna", "Carthage", "Septum"]     # the places named in this view
@@ -492,7 +492,7 @@ regions = [     # names in capitals; placed by eye, without borders
 id = "ending"
 seconds = 9.6
 caption = "Outside Constantinople, no city gets as long an account as Dara."
-source = "Accounts compared by length in H. B. Dewing’s translation. The map shows a selection of the places described."
+source = "Accounts compared by length in H. B. Dewing's translation. The map shows a selection of the places described."
 view = "whole map"
 
 # ----------------------------------------------------------------------------------------------------
@@ -500,8 +500,8 @@ view = "whole map"
 [closing]
 sources = [
   "Procopius, *Buildings*, trans. H. B. Dewing, Loeb Classical Library, 1940; *History of the Wars*, Books I and II, trans. H. B. Dewing, 1914.",
-  "On Italy: J. A. S. Evans, “The Dates of Procopius’ Works”, *Greek, Roman, and Byzantine Studies* 37 (1996), pp. 305–306.",
-  "Coordinates: English Wikipedia’s articles on each place. Zenobia and Viminacium: Wikidata. Rhabdios and Sura: Pleiades.",
+  "On Italy: J. A. S. Evans, \"The Dates of Procopius' Works\", *Greek, Roman, and Byzantine Studies* 37 (1996), pp. 305–306.",
+  "Coordinates: English Wikipedia's articles on each place. Zenobia and Viminacium: Wikidata. Rhabdios and Sura: Pleiades.",
 ]
-map = "Map joined from “Relief Map of Mediterranean Sea” by Nzeemin, CC BY-SA 4.0; “Near East topographic map” and “Middle East topographic map” by Sémhur, CC BY-SA 4.0; and NASA Earth Observatory elevation data by Reto Stöckli, public domain. Changes: colours softened; modern borders, the Suez Canal and large reservoirs removed; rivers along the borders redrawn."
+map = "Map joined from \"Relief Map of Mediterranean Sea\" by Nzeemin, CC BY-SA 4.0; \"Near East topographic map\" and \"Middle East topographic map\" by Sémhur, CC BY-SA 4.0; and NASA Earth Observatory elevation data by Reto Stöckli, public domain. Changes: colours softened; modern borders, the Suez Canal and large reservoirs removed; rivers along the borders redrawn."
 licence = "CC BY-SA 4.0"     # the map requires this licence for the video
