@@ -37,6 +37,17 @@ others can check them.
 **What the circle sizes mean.** They show how long Procopius's passage about a place is in H. B. Dewing's translation: long is over
 2,000 words, medium is 400 to 1,200, short is under 400. No passage falls between these groups.
 
+## The Russian version, and other languages
+
+[`translation_ru.toml`](translation_ru.toml) holds the Russian text: each line has the English words of `video.toml` on the left and the
+Russian on the right. The places, their order, the circles and the photos still come from `video.toml`, so a correction there reaches both
+versions. If you change a text in `video.toml`, change the left side of its line in the translation as well. Until then the Russian video
+shows that text in English, and the script says so.
+
+For another language, copy the file to `translation_xx.toml`, translate the right side, and run the script with `xx` in place of `ru`. To have
+GitHub build it too, add `xx` to the `language` line in `.github/workflows/on-buildings-map.yml`. If some names
+need another position, the tables at the end of the file move them.
+
 ## Build it on your own computer
 
 You need [Python](https://www.python.org/) 3.11 or newer and [ffmpeg](https://ffmpeg.org/). Once:
@@ -54,12 +65,16 @@ python make_video.py preview
 python make_video.py
 ```
 
+For the Russian version, add `ru`: `python make_video.py preview ru`, then `python make_video.py ru`.
+
 The first command takes under a minute. It makes `output/preview.jpg`, with one frame of every shot, and tells you if names overlap or
 a caption is too long. The second makes the finished video (MP4, and WebM for Commons) and a credits file. That takes several minutes, or longer on an older computer.
 
 ## The other files
 
-- `list_of_forts.txt`: the names that scroll past in the shot `forts`
+- `translation_ru.toml`: the Russian text
+- `list_of_forts.txt`: the names that scroll past in the shot `forts` (`list_of_forts_ru.txt` in the Russian version, from S. P. Kondratiev's
+  translation of 1939)
 - `photos/`: the photos, as on Commons
 - `map/`: the map, cut into tiles
 - `fine_tuning.toml`: positions and timings set by hand. They are used only for shots whose places have not changed. You can ignore it.
