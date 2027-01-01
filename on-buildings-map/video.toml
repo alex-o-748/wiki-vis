@@ -257,7 +257,7 @@ places = [
 
 [[shot.photo]]
 file = "Justiniana Prima - Caričin grad.jpg"
-caption = "Ruins of Justiniana Prima, Serbia"
+caption = "Ruins of Justiniana Prima"
 credit = "Justiniana Prima: Maja1407, CC BY-SA 4.0"
 crop = [0, 0.06, 1, 0.98]     # left, top, right, bottom, as parts of the picture
 place = "Justiniana Prima"     # the circle it opens from
@@ -370,7 +370,7 @@ places = [
 [[shot.photo]]
 file = "Sangarius Bridge (40056210301).jpg"
 commons = "Sangarius Bridge, a 430 m late Roman bridge over the river Sangarius built by the East Roman Emperor Justinian I to improve communications between the capital Constantinople and the eastern provinces of his empire, Turkey (40056210301).jpg"     # its name on Commons, if different
-caption = "Sangarius Bridge, Turkey"
+caption = "Sangarius Bridge"
 credit = "Sangarius Bridge: Carole Raddato, CC BY-SA 2.0"
 crop = [0, 0.04, 1, 1]     # left, top, right, bottom, as parts of the picture
 place = "Sangarius Bridge"     # the circle it opens from

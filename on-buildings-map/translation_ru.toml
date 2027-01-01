@@ -12,32 +12,32 @@
 
 [text]
 # Заглавие
-"Geography of Procopius’s *On Buildings*" = "География трактата Прокопия «О постройках»"
+"Geography of Procopius’s *On Buildings*" = "География трактата «О постройках» Прокопия Кесарийского"
 "Building works of Justinian I, in the order they appear in the text" = "Строительство Юстиниана I в том порядке, в каком о нём рассказано"
 
 # Подписи и источники, по порядку сцен
-"In Book I of *On Buildings*, the longest account is of Hagia Sophia." = "В книге I трактата «О постройках» подробнее всего описан храм Святой Софии."
+"In Book I of *On Buildings*, the longest account is of Hagia Sophia." = "В первой книге трактата подробнее всего описан собор Святой Софии."
 "Procopius, *Buildings* I.1.20–78" = "Прокопий, *О постройках* I.1.20–78"
 
 "On this map, a larger circle means a longer account." = "Чем больше круг на карте, тем длиннее описание."
 "Accounts compared by length in H. B. Dewing’s translation" = "Объём описаний сравнивается по английскому переводу Х. Б. Дьюинга"
 
-"Book II starts at the Persian frontier, about 1,100 km or 700 miles away." = "Книга II начинается у персидской границы, примерно в 1100 км оттуда."
+"Book II starts at the Persian frontier, about 1,100 km or 700 miles away." = "Книга II начинается у персидской границы, примерно в 1100 км от Константинополя."
 "Procopius, *Buildings* II.1.1–3." = "Прокопий, *О постройках* II.1.1–3."
 
 "There, the fortress city of Dara gets an even longer account." = "Там находится город-крепость Дара, описанный ещё подробнее."
 "Procopius, *Buildings* II.1.4–3.26" = "Прокопий, *О постройках* II.1.4–3.26"
 
-"Dara stood close to the border." = "Дара стояла недалеко от границы."
+"Dara stood close to the border." = "Дара находилась недалеко от границы."
 "Procopius, *Wars* I.10.14 (28 stades)" = "Прокопий, *Война с персами* I.10.14 (28 стадиев)"
 
 "In 527 Procopius became adviser to Belisarius, commander of the troops at Dara." = "В 527 году Прокопий стал советником Велизария, командовавшего войсками в Даре."
 "Procopius, *Wars* I.12.24" = "Прокопий, *Война с персами* I.12.24"
 
-"From Dara he goes on through Mesopotamia and Osroene, fortress by fortress." = "От Дары он ведёт рассказ по Месопотамии и Осроене, от крепости к крепости."
+"From Dara he goes on through Mesopotamia and Osroene, fortress by fortress." = "От Дары он ведёт рассказ о постройках Месопотамии и Осроены, от крепости к крепости."
 "Procopius, *Buildings* II.3.27–7.18. Lines follow the order of the text." = "Прокопий, *О постройках* II.3.27–7.18. Линии показывают порядок изложения."
 
-"Near the Euphrates, Zenobia gets a longer account than Resafa." = "У Евфрата Зенобия описана подробнее, чем Ресафа."
+"Near the Euphrates, Zenobia gets a longer account than Resafa." = "Зенобия описана подробнее, чем Ресафа."
 "Procopius, *Buildings* II.8.8–25, II.9.3–9" = "Прокопий, *О постройках* II.8.8–25, II.9.3–9"
 
 "In Syria, the longest account is of Antioch, burned by the Persians in 540." = "В Сирии подробнее всего описана Антиохия, сожжённая персами в 540 году."
@@ -55,19 +55,19 @@
 "Book IV starts near Justinian’s birthplace, with a new city: Justiniana Prima." = "Книга IV начинается у места рождения Юстиниана, с нового города — Юстинианы Примы."
 "Procopius, *Buildings* IV.1.17–27" = "Прокопий, *О постройках* IV.1.17–27"
 
-"Thermopylae, the famous and strategically important pass into central Greece, gets a longer account." = "Фермопилы, знаменитый и стратегически важный проход в Среднюю Грецию, описаны подробнее."
+"Thermopylae, the famous and strategically important pass into central Greece, gets a longer account." = "Подробно описаны Фермопилы, знаменитый и стратегически важный проход в центральную Грецию."
 "Procopius, *Buildings* IV.2.1–15" = "Прокопий, *О постройках* IV.2.1–15"
 
-"Hundreds of forts are only listed by name." = "Сотни крепостей просто перечислены по названиям."
+"Hundreds of forts are only listed by name." = "Сотни крепостей на Балканах просто перечислены по названиям."
 "Procopius, *Buildings* IV.4.3, IV.11.20. Names as in Dewing’s translation." = "Прокопий, *О постройках* IV.4.3, IV.11.20. Названия — по переводу Кондратьева."
 
 "He then follows the Danube, fort by fort, down to its delta." = "Затем он следует вдоль Дуная, от крепости к крепости, до самой дельты."
 "Procopius, *Buildings* IV.5.1–7.20" = "Прокопий, *О постройках* IV.5.1–7.20"
 
-"The longest account in Book IV is of the Chersonese and its wall." = "Самое длинное описание в книге IV посвящено Херсонесу Фракийскому и его стене."
+"The longest account in Book IV is of the Chersonese and its wall." = "Самое длинное описание в книге IV посвящено Херсонесу Фракийскому и его стенам."
 "Procopius, *Buildings* IV.10.2–28. Today the Gallipoli peninsula." = "Прокопий, *О постройках* IV.10.2–28. Ныне Галлипольский полуостров."
 
-"Book V crosses to Asia Minor, starting with a church at Ephesus." = "Книга V переходит в Малую Азию и начинается с церкви в Эфесе."
+"Book V crosses to Asia Minor, starting with a church at Ephesus." = "Книга V переходит в Малую Азию и начинается с Эфеса."
 "Procopius, *Buildings* V.1.4–6" = "Прокопий, *О постройках* V.1.4–6"
 
 "The Sangarius Bridge was still unfinished at the time of writing." = "Когда писался трактат, мост через Сангарий ещё не был достроен."
@@ -199,14 +199,13 @@
 
 # Подписи к фотографиям
 "Ruins at Dara" = "Развалины Дары"
-"Possibly Belisarius. Mosaic, San Vitale, Ravenna" = "Возможно, Велизарий. Мозаика, Сан-Витале, Равенна"
+"Possibly Belisarius. Mosaic, San Vitale, Ravenna" = "Велизарий (предположительно). Мозаика, Сан-Витале, Равенна"
 "Zenobia: north gate and praetorium" = "Зенобия: северные ворота и преторий"
 "City wall of Resafa, from inside" = "Городская стена Ресафы, вид изнутри"
 "Iron Gate, Antioch: a flood dam he describes. Engraving, about 1800" = "Железные ворота, Антиохия: описанная им плотина от наводнений. Гравюра, около 1800 года"
 "Ruins of Chersonesus, his Cherson" = "Развалины Херсонеса, у Прокопия — Херсон"
-"Ruins of Justiniana Prima, Serbia" = "Развалины Юстинианы Примы, Сербия"
+"Ruins of Justiniana Prima" = "Развалины Юстинианы Примы"
 "Ruins of the Basilica of Saint John, Ephesus" = "Развалины базилики Святого Иоанна, Эфес"
-"Sangarius Bridge, Turkey" = "Мост через Сангарий, Турция"
 "Jerusalem on the Madaba mosaic map. The frame marks the Nea Church." = "Иерусалим на мозаичной карте из Мадабы. Рамкой отмечена церковь Неа."
 "Saint Catherine’s Monastery, Sinai" = "Монастырь Святой Екатерины, Синай"
 "Ruins at Leptis Magna, Libya" = "Развалины Лептис-Магны, Ливия"
