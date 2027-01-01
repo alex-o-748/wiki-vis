@@ -4,7 +4,7 @@
 #     python make_video.py ru              готовое видео
 #
 # Чтобы исправить перевод, измените текст справа от знака =. Слова в *звёздочках* выделяются курсивом.
-# Левую часть менять не нужно: она должна буквально совпадать с текстом в video.toml. Порядок мест, координаты, размеры кругов и
+# Левую часть менять не нужно: она должна совпадать с текстом в video.toml (форма кавычек не важна). Порядок мест, координаты, размеры кругов и
 # фотографии берутся из video.toml.
 #
 # If a text in video.toml changes, its line here no longer fits. The video then shows the English, and the script says what to translate.
@@ -13,7 +13,7 @@
 [text]
 # Заглавие
 "Geography of Procopius’s *On Buildings*" = "География трактата Прокопия «О постройках»"
-"Building works of Justinian I, in the order of the text" = "Строительство Юстиниана I в том порядке, в каком о нём рассказано"
+"Building works of Justinian I, in the order they appear in the text" = "Строительство Юстиниана I в том порядке, в каком о нём рассказано"
 
 # Подписи и источники, по порядку сцен
 "In Book I of *On Buildings*, the longest account is of Hagia Sophia." = "В книге I трактата «О постройках» подробнее всего описан храм Святой Софии."
@@ -22,13 +22,13 @@
 "On this map, a larger circle means a longer account." = "Чем больше круг на карте, тем длиннее описание."
 "Accounts compared by length in H. B. Dewing’s translation" = "Объём описаний сравнивается по английскому переводу Х. Б. Дьюинга"
 
-"Book II starts at the Persian frontier, about 1,100 km away." = "Книга II начинается у персидской границы, примерно в 1100 км оттуда."
-"Procopius, *Buildings* II.1.1–3. Distance in a straight line." = "Прокопий, *О постройках* II.1.1–3. Расстояние по прямой."
+"Book II starts at the Persian frontier, about 1,100 km or 700 miles away." = "Книга II начинается у персидской границы, примерно в 1100 км оттуда."
+"Procopius, *Buildings* II.1.1–3." = "Прокопий, *О постройках* II.1.1–3."
 
 "There, the fortress city of Dara gets an even longer account." = "Там находится город-крепость Дара, описанный ещё подробнее."
 "Procopius, *Buildings* II.1.4–3.26" = "Прокопий, *О постройках* II.1.4–3.26"
 
-"Dara stood about 5 km from the border." = "Дара стояла примерно в 5 км от границы."
+"Dara stood close to the border." = "Дара стояла недалеко от границы."
 "Procopius, *Wars* I.10.14 (28 stades)" = "Прокопий, *Война с персами* I.10.14 (28 стадиев)"
 
 "In 527 Procopius became adviser to Belisarius, commander of the troops at Dara." = "В 527 году Прокопий стал советником Велизария, командовавшего войсками в Даре."
@@ -43,10 +43,10 @@
 "In Syria, the longest account is of Antioch, burned by the Persians in 540." = "В Сирии подробнее всего описана Антиохия, сожжённая персами в 540 году."
 "Procopius, *Buildings* II.10.2–25; *Wars* II.9" = "Прокопий, *О постройках* II.10.2–25; *Война с персами* II.9"
 
-"Book III goes north to Armenia, where more frontier cities get new walls." = "Книга III ведёт на север, в Армению, где пограничные города получают новые стены."
+"Book III goes north to Armenia, where more frontier cities get new fortifications." = "Книга III ведёт на север, в Армению, где пограничные города получают новые укрепления."
 "Procopius, *Buildings* III.2.2–4.20" = "Прокопий, *О постройках* III.2.2–4.20"
 
-"At Theodosiopolis, he writes, Justinian repeated the defences of Dara." = "В Феодосиополе, пишет он, Юстиниан повторил укрепления Дары."
+"At Theodosiopolis Justinian repeated the defences of Dara." = "В Феодосиополе Юстиниан повторил укрепления Дары."
 "Procopius, *Buildings* III.5.2–12" = "Прокопий, *О постройках* III.5.2–12"
 
 "Around the Black Sea it reaches Crimea, “at the extremity of the Roman Empire”." = "Вдоль Чёрного моря рассказ доходит до Крыма, «на краю пределов римской державы»."
@@ -55,7 +55,7 @@
 "Book IV starts near Justinian’s birthplace, with a new city: Justiniana Prima." = "Книга IV начинается у места рождения Юстиниана, с нового города — Юстинианы Примы."
 "Procopius, *Buildings* IV.1.17–27" = "Прокопий, *О постройках* IV.1.17–27"
 
-"Thermopylae, the pass into central Greece, gets a longer account." = "Фермопилы, проход в Среднюю Грецию, описаны подробнее."
+"Thermopylae, the famous and strategically important pass into central Greece, gets a longer account." = "Фермопилы, знаменитый и стратегически важный проход в Среднюю Грецию, описаны подробнее."
 "Procopius, *Buildings* IV.2.1–15" = "Прокопий, *О постройках* IV.2.1–15"
 
 "Hundreds of forts are only listed by name." = "Сотни крепостей просто перечислены по названиям."
@@ -70,7 +70,7 @@
 "Book V crosses to Asia Minor, starting with a church at Ephesus." = "Книга V переходит в Малую Азию и начинается с церкви в Эфесе."
 "Procopius, *Buildings* V.1.4–6" = "Прокопий, *О постройках* V.1.4–6"
 
-"The Sangarius Bridge was still unfinished when he wrote." = "Мост через Сангарий ещё не был достроен, когда он писал."
+"The Sangarius Bridge was still unfinished at the time of writing." = "Когда писался трактат, мост через Сангарий ещё не был достроен."
 "Procopius, *Buildings* V.3.8–11" = "Прокопий, *О постройках* V.3.8–11"
 
 "The longest account in Book V is of the Nea Church in Jerusalem." = "Самое длинное описание в книге V — церковь Неа в Иерусалиме."
@@ -82,13 +82,13 @@
 "Book VI follows the coast of Africa west from Alexandria." = "Книга VI идёт вдоль берега Африки от Александрии на запад."
 "Procopius, *Buildings* VI.1.1–2.23" = "Прокопий, *О постройках* VI.1.1–2.23"
 
-"Leptis Magna, largely buried in sand, was given a smaller wall." = "Лептис-Магну, почти занесённую песком, обнесли более короткой стеной."
+"Leptis Magna was given a wall." = "Лептис-Магну обнесли стеной."
 "Procopius, *Buildings* VI.4.1–3" = "Прокопий, *О постройках* VI.4.1–3"
 
 "The book ends at Septum, now Ceuta: “the threshold of the Empire”." = "Книга кончается Септой, ныне Сеутой, — порогом империи."
 "Procopius, *Buildings* VI.7.14–16" = "Прокопий, *О постройках* VI.7.14–16"
 
-"Italy, which Justinian had also conquered, gets no account." = "Италия, тоже завоёванная Юстинианом, не описана."
+"Italy, which Justinian also conquered, gets no account." = "Италия, тоже завоёванная Юстинианом, не описана."
 "Procopius, *Buildings* II.10.1. J. A. S. Evans, *Greek, Roman, and Byzantine Studies* 37 (1996), pp. 305–306." = "Прокопий, *О постройках* II.10.1. J. A. S. Evans, *Greek, Roman, and Byzantine Studies* 37 (1996), с. 305–306."
 
 "Outside Constantinople, no city gets as long an account as Dara." = "Кроме Константинополя, ни один город не описан так подробно, как Дара."
