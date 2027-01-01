@@ -1,9 +1,16 @@
-# Builds the video on GitHub whenever something in on-buildings-map changes. The result is under "Actions", at the bottom of the run.
+# Builds the video on GitHub when something in on-buildings-map changes on main. A pull request gets only the preview, which is quick.
+# The result is under "Actions", at the bottom of the run. To build the video from another branch, use "Run workflow" there.
 name: Build the On Buildings video
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths: ["on-buildings-map/**", "!on-buildings-map/README.md"]
+  pull_request:
+    paths: ["on-buildings-map/**", "!on-buildings-map/README.md"]
+concurrency:     # a newer change stops the build of the older one
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 defaults:
   run:
     working-directory: on-buildings-map
@@ -30,7 +37,9 @@ jobs:
           name: preview-${{ matrix.language }}
           path: on-buildings-map/output/preview*.jpg
       - run: python make_video.py $ARGUMENT
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: video-${{ matrix.language }}
           path: on-buildings-map/output/*.*

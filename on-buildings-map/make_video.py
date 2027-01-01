@@ -52,15 +52,17 @@ def read(name):
     except tomllib.TOMLDecodeError as e: raise SystemExit(f"\n{name} cannot be read: {e}.\nUsually a quote mark, a comma or a bracket is missing on that line or the one before.\n")
 
 OWN = ["Book", "Length of account", "long", "medium", "short", "Sources", "Map and images", "All from Wikimedia Commons.", "Licence of the video", "MAP", "PHOTOS AND PICTURES (cropped and resized)", "SOURCES", "PLACES, in the order of the video"]      # words that are not in video.toml
-TRANSLATION = read(f"translation_{LANG}.toml") if LANG else {}; WORDS = TRANSLATION.get("text", {})
+TRANSLATION = read(f"translation_{LANG}.toml") if LANG else {}
+def same(s): return s.translate(str.maketrans("’‘“”", "''\"\""))      # curly and straight quotes count as the same
+WORDS = {same(k): x for k, x in TRANSLATION.get("text", {}).items()}
 def moved(what, name, usual): return TRANSLATION.get(what, {}).get(name, usual)      # names that need another position in this language
-def tr(s): return WORDS.get(s, s).replace(" — ", "\u00a0— ")                              # everything a viewer reads goes through here; names are translated only when they are drawn
+def tr(s): return WORDS.get(same(s), s).replace(" — ", "\u00a0— ")                              # everything a viewer reads goes through here; names are translated only when they are drawn
 def untranslated(d):
     """Texts without a translation (they are shown in English), and translations of texts that are no longer there."""
     if not LANG: return []
     c = d["closing"]; used = OWN + [d["title"], d.get("subtitle", ""), *c["sources"], c["map"]] + [s[k] for s in d["shot"] for k in ("caption", "source")]
     used += [q[k] for s in d["shot"] for what in ("places", "photo", "regions", "marks") for q in s.get(what, []) for k in ("name", "below", "caption", "credit") if k in q]
-    f = f"translation_{LANG}.toml"; return [f"{f} has no line for “{x}”, so it is shown in English." for x in dict.fromkeys(used) if x and x not in WORDS] + [f"{f} has a line that nothing uses any more: “{x}”." for x in WORDS if x not in used]
+    f = f"translation_{LANG}.toml"; return [f"{f} has no line for “{x}”, so it is shown in English." for x in dict.fromkeys(used) if x and same(x) not in WORDS] + [f"{f} has a line that nothing uses any more: “{x}”." for x in WORDS if x not in map(same, used)]
 
 class Video:
     """Everything in video.toml with its time on the clock. Shots that were not changed keep the positions in fine_tuning.toml."""
