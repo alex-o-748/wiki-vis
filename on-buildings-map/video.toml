@@ -220,7 +220,7 @@ places = [
 [[shot]]
 id = "black-sea"
 book = "III"
-seconds = 7
+seconds = 8.4
 caption = "Around the Black Sea it reaches Crimea, \"at the extremity of the Roman Empire\"."
 source = "Procopius, *Buildings* III.7.1–10"
 places = [
@@ -229,6 +229,7 @@ places = [
   { name = "Sebastopolis", lat = 43.0036, lon = 41.0192, size = "short", passage = "III.7.8–9", coordinates = "Wikipedia: Sukhumi" },
   { name = "Bosporus", lat = 45.3619, lon = 36.4711, size = "short", passage = "III.7.10", coordinates = "Wikipedia: Kerch" },
   { name = "Cherson", lat = 44.6117, lon = 33.4933, size = "short", passage = "III.7.10", coordinates = "Wikipedia: Chersonesus" },
+  { name = "Anchialus", lat = 42.5683, lon = 27.6167, size = "short", passage = "III.7.18–23", coordinates = "Wikipedia: Pomorie" },
 ]
 regions = [     # names in capitals; placed by eye, without borders
   { name = "BLACK SEA", lat = 43.3, lon = 36.6 },
@@ -249,7 +250,6 @@ seconds = 6.2
 caption = "Book IV starts near Justinian's birthplace, with a new city: Justiniana Prima."
 source = "Procopius, *Buildings* IV.1.17–27"
 places = [
-  { name = "Anchialus", lat = 42.5683, lon = 27.6167, size = "short", passage = "III.7.18–23", coordinates = "Wikipedia: Pomorie" },
   { name = "Justiniana Prima", lat = 42.9532, lon = 21.67, size = "short", passage = "IV.1.17–27", coordinates = "Wikipedia: Justiniana Prima" },
   { name = "Serdica", lat = 42.7, lon = 23.33, size = "short", passage = "IV.1.31", coordinates = "Wikipedia: Sofia" },
   { name = "Naissus", lat = 43.3208, lon = 21.8958, size = "short", passage = "IV.1.31", coordinates = "Wikipedia: Niš" },
