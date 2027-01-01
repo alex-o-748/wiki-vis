@@ -173,37 +173,37 @@ camera = [
 
 [black-sea]
 follows = "theodosiopolis"
-made_for = ["Trapezus", "Petra", "Sebastopolis", "Bosporus", "Cherson"]
-seconds = 7
-line_reaches = [0.5, 1.4, 2, 3.1, 3.8]
-name_side = ["below", "right", "left", "right", "left"]
-names_leave = [0, 0, 0, 0, 0]     # after (or before, if negative) the end of the shot
-long_legs = { "Trapezus" = 1.6, "Bosporus" = 1.1 }
+made_for = ["Trapezus", "Petra", "Sebastopolis", "Bosporus", "Cherson", "Anchialus"]
+seconds = 8.4
+line_reaches = [0.5, 1.4, 2, 3.1, 3.8, 7.3]
+name_side = ["below", "right", "left", "right", "left", "right"]
+names_leave = [-1.4, -1.4, -1.4, -1.4, -1.4, 0.4]     # after (or before, if negative) the end of the shot
+long_legs = { "Trapezus" = 1.6, "Bosporus" = 1.1, "Anchialus" = 1.6 }
 camera = [
   [2.4, 4502.33, 678.667038, 1740],
   [6.6, 4502.33, 678.667038, 1715],
 ]
-regions = [[1.4, 0]]     # appears, leaves
+regions = [[1.4, -1.4]]     # appears, leaves
 [[black-sea.photo]]
 appears = 3.8
-leaves = 0.2
+leaves = -1.2
 position = [1340, 60]
 width = 520
 
 [justiniana-prima]
 follows = "black-sea"
-made_for = ["Anchialus", "Justiniana Prima", "Serdica", "Naissus"]
+made_for = ["Justiniana Prima", "Serdica", "Naissus"]
 seconds = 6.2
-line_reaches = [0.3, 2.6, 4.2, 4.6]
-name_side = ["right", "below", "below", "above"]
-names_leave = [-4.4, 0.8, 0.8, 0.8]     # after (or before, if negative) the end of the shot
-long_legs = { "Anchialus" = 1.6, "Justiniana Prima" = 1.9 }
+line_reaches = [1.2, 3, 3.5]
+name_side = ["below", "below", "above"]
+names_leave = [0.8, 0.8, 0.8]     # after (or before, if negative) the end of the shot
+long_legs = { "Justiniana Prima" = 1.9 }
 camera = [
-  [2.6, 2963, 705.521887, 640],
+  [1.2, 2963, 705.521887, 640],
   [5.6, 2963, 705.521887, 628],
 ]
 [[justiniana-prima.photo]]
-appears = 2.8
+appears = 1.4
 leaves = 0.1
 position = [1270, 90]
 width = 560
