@@ -11,6 +11,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [en, ru]     # en is video.toml itself; the others need a translation_xx.toml
+    env:
+      ARGUMENT: ${{ matrix.language != 'en' && matrix.language || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,13 +24,13 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install -r requirements.txt && playwright install --with-deps chromium
-      - run: python make_video.py preview
+      - run: python make_video.py preview $ARGUMENT
       - uses: actions/upload-artifact@v4
         with:
-          name: preview
-          path: on-buildings-map/output/preview.jpg
-      - run: python make_video.py
+          name: preview-${{ matrix.language }}
+          path: on-buildings-map/output/preview*.jpg
+      - run: python make_video.py $ARGUMENT
       - uses: actions/upload-artifact@v4
         with:
-          name: video
+          name: video-${{ matrix.language }}
           path: on-buildings-map/output/*.*
