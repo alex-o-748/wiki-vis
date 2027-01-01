@@ -9,7 +9,7 @@
 
 You should not need to change this file. The places, their order and sizes, the captions and the photos are in video.toml.
 """
-import base64, functools, glob, hashlib, html, json, math, os, re, shutil, subprocess, sys, time, tomllib, urllib.parse, urllib.request
+import base64, functools, glob, hashlib, html, json, math, multiprocessing, os, re, shutil, subprocess, sys, time, tomllib, urllib.parse, urllib.request
 from concurrent.futures import ProcessPoolExecutor
 import cv2, numpy as np
 
@@ -429,7 +429,8 @@ def mp4_part(i):
 def webm_part(i): return subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{WORK}/part{i}.mp4", "-an", "-c:v", "libvpx-vp9", "-crf", "31", "-b:v", "0", "-row-mt", "1", "-tile-columns", "2", "-cpu-used", "4", "-threads", "2", f"{WORK}/part{i}.webm"]).returncode
 def render(v, ext):
     t0 = time.time(); print(f"making the {ext.upper()} ({v.end:.0f} seconds of video), which takes several minutes ...", flush=True)
-    with ProcessPoolExecutor(WORKERS) as ex: codes = list(ex.map(mp4_part if ext == "mp4" else webm_part, range(PARTS)))
+    fresh = multiprocessing.get_context("spawn")           # Linux would copy this process instead, and OpenCV can then freeze
+    with ProcessPoolExecutor(WORKERS, mp_context=fresh) as ex: codes = list(ex.map(mp4_part if ext == "mp4" else webm_part, range(PARTS)))
     if any(codes): raise SystemExit(f"ffmpeg failed: {codes}")
     open(f"{WORK}/list_{ext}.txt", "w").writelines(f"file 'part{i}.{ext}'\n" for i in range(PARTS)); name = f"{v.d['file_name']}{SUFFIX}.{ext}"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{WORK}/list_{ext}.txt", "-c", "copy"] + (["-movflags", "+faststart"] if ext == "mp4" else []) + [f"{OUT}/{name}"], check=True); print(f"output/{name} is ready ({(time.time() - t0) / 60:.1f} minutes)", flush=True)
