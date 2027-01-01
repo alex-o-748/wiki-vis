@@ -1,0 +1,507 @@
+# THE VIDEO. This is the file to edit.
+#
+# The video is a list of shots, in the order below. To change it, change this file and run:
+#
+#     python make_video.py preview      a picture with one frame of every shot, in about a minute
+#     python make_video.py              the finished video
+#
+# What you can do here:
+#   - Change the sequence    move a whole [[shot]] block, or move a line inside "places". The red line follows this order.
+#   - Resize a circle        set size to "long", "medium" or "short" (how long the passage is; the rules are below).
+#   - Add or remove a place  add or delete a line in "places".
+#   - Swap a photo           change file to the name of any file on Wikimedia Commons (it is downloaded for you), delete the
+#                            crop line, and change the caption and the credit. The credit goes on the closing page by itself.
+#   - Change the text        caption, source. Put *asterisks* around words in italics.
+#   - Change the pace        seconds.
+#
+# The camera, the timing of the line and the position of names and photos adjust by themselves. Shots you have not touched keep
+# the positions set by hand in fine_tuning.toml. You never have to open that file.
+#
+# Sizes, measured in H. B. Dewing's translation: long = over 2,000 words, medium = 400 to 1,200, short = under 400.
+# No passage falls between these groups.
+
+title = "Geography of Procopius’s *On Buildings*"
+subtitle = "Building works of Justinian I, in the order of the text"
+file_name = "Geography_of_On_Buildings"
+books = ["I", "II", "III", "IV", "V", "VI"]     # the marker at the bottom right
+title_seconds = 4.6
+closing_seconds = 10
+
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "hagia-sophia"
+book = "I"
+seconds = 6.4
+caption = "In Book I of *On Buildings*, the longest account is of Hagia Sophia."
+source = "Procopius, *Buildings* I.1.20–78"
+places = [
+  { name = "Hagia Sophia", below = "Constantinople", lat = 41.0083, lon = 28.98, size = "long", passage = "I.1.20–78", coordinates = "Wikipedia: Hagia Sophia" },
+]
+
+[[shot.photo]]
+file = "Hagia Sophia Mars 2013.jpg"
+caption = "Hagia Sophia"
+credit = "Hagia Sophia: Arild Vågen, CC BY-SA 3.0"
+crop = [0.06, 0.08, 0.99, 0.92]     # left, top, right, bottom, as parts of the picture
+place = "Hagia Sophia"     # the circle it opens from
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "circle-size"
+book = "I"
+seconds = 5
+caption = "On this map, a larger circle means a longer account."
+source = "Accounts compared by length in H. B. Dewing’s translation"
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "persian-frontier"
+book = "II"
+seconds = 5.5
+caption = "Book II starts at the Persian frontier, about 1,100 km away."
+source = "Procopius, *Buildings* II.1.1–3. Distance in a straight line."
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "dara"
+book = "II"
+seconds = 5.7
+caption = "There, the fortress city of Dara gets an even longer account."
+source = "Procopius, *Buildings* II.1.4–3.26"
+places = [
+  { name = "Dara", lat = 37.1778, lon = 40.9411, size = "long", passage = "II.1.4–3.26", coordinates = "Wikipedia: Dara (Mesopotamia)" },
+]
+
+[[shot.photo]]
+file = "Dara P1.JPG"
+caption = "Ruins at Dara"
+credit = "Dara: Nevit Dilmen, stitched by Marku1988, CC BY-SA 3.0"
+crop = [0, 0, 1, 0.96]     # left, top, right, bottom, as parts of the picture
+place = "Dara"     # the circle it opens from
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "border"
+book = "II"
+seconds = 4.4
+caption = "Dara stood about 5 km from the border."
+source = "Procopius, *Wars* I.10.14 (28 stades)"
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "ROMAN EMPIRE", lat = 36.7, lon = 40.1 },
+  { name = "PERSIAN EMPIRE", lat = 36.62, lon = 42.45 },
+]
+marks = [     # a grey dot with a name
+  { name = "Nisibis (Persian)", lat = 37.075, lon = 41.2153, coordinates = "Wikipedia: Nusaybin" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "belisarius"
+book = "II"
+seconds = 6.6
+caption = "In 527 Procopius became adviser to Belisarius, commander of the troops at Dara."
+source = "Procopius, *Wars* I.12.24"
+
+[[shot.photo]]
+file = "Belisarius mosaic.jpg"
+caption = "Possibly Belisarius. Mosaic, San Vitale, Ravenna"
+credit = "Mosaic, Ravenna: Petar Milošević, CC BY-SA 4.0"
+crop = [0.14, 0.08, 0.93, 0.84]     # left, top, right, bottom, as parts of the picture
+place = "Dara"     # the circle it opens from
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "mesopotamia"
+book = "II"
+seconds = 6.6
+caption = "From Dara he goes on through Mesopotamia and Osroene, fortress by fortress."
+source = "Procopius, *Buildings* II.3.27–7.18. Lines follow the order of the text."
+places = [
+  { name = "Amida", lat = 37.91, lon = 40.24, size = "short", passage = "II.3.27", coordinates = "Wikipedia: Diyarbakır" },
+  { name = "Rhabdios", lat = 37.2221, lon = 41.6091, size = "medium", passage = "II.4.1–13", coordinates = "Pleiades 874663" },
+  { name = "Theodosiopolis", lat = 36.8503, lon = 40.0706, size = "short", passage = "II.5.1", coordinates = "Wikipedia: Ras al-Ayn" },
+  { name = "Constantina", lat = 37.2306, lon = 39.7653, size = "medium", passage = "II.5.2–11", coordinates = "Wikipedia: Viranşehir" },
+  { name = "Circesium", lat = 35.1558, lon = 40.43, size = "medium", passage = "II.6.1–11", coordinates = "Wikipedia: Circesium" },
+  { name = "Thannourios", lat = 36.4218, lon = 40.8665, size = "short", passage = "II.6.14–16", coordinates = "Wikipedia: Tell Tuneinir" },
+  { name = "Edessa", lat = 37.15, lon = 38.7825, size = "medium", passage = "II.7.2–16", coordinates = "Wikipedia: Edessa" },
+  { name = "Carrhae", lat = 36.8708, lon = 39.025, size = "short", passage = "II.7.17", coordinates = "Wikipedia: Harran" },
+  { name = "Callinicum", lat = 35.95, lon = 39.01, size = "short", passage = "II.7.17", coordinates = "Wikipedia: Raqqa" },
+  { name = "Batnae", lat = 36.975, lon = 38.4244, size = "short", passage = "II.7.18", coordinates = "Wikipedia: Suruç" },
+]
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "MESOPOTAMIA", lat = 35.95, lon = 41.95 },
+  { name = "OSROENE", lat = 36.42, lon = 38.55 },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "euphrates"
+book = "II"
+seconds = 5.8
+caption = "Near the Euphrates, Zenobia gets a longer account than Resafa."
+source = "Procopius, *Buildings* II.8.8–25, II.9.3–9"
+places = [
+  { name = "Zenobia", lat = 35.6894, lon = 39.8225, size = "medium", passage = "II.8.8–25", coordinates = "Wikidata: Halabiye" },
+  { name = "Sura", lat = 35.8974, lon = 38.7795, size = "short", passage = "II.9.1–2", coordinates = "Pleiades 668376" },
+  { name = "Resafa", lat = 35.6278, lon = 38.7564, size = "short", passage = "II.9.3–9", coordinates = "Wikipedia: Resafa" },
+]
+
+[[shot.photo]]
+file = "Halabiya,N-wall.jpg"
+caption = "Zenobia: north gate and praetorium"
+credit = "Zenobia: Bertramz, public domain"
+crop = [0, 0.14, 1, 0.95]     # left, top, right, bottom, as parts of the picture
+place = "Zenobia"     # the circle it opens from
+
+[[shot.photo]]
+file = "Rasafa Sergiopolis. Mura lato sud e angolo s-w dall'interno - DecArch - 2-222.jpg"
+caption = "City wall of Resafa, from inside"
+credit = "Resafa: Marina Milella, CC BY-SA 4.0"
+crop = [0, 0.06, 1, 0.96]     # left, top, right, bottom, as parts of the picture
+place = "Resafa"     # the circle it opens from
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "syria"
+book = "II"
+seconds = 7
+caption = "In Syria, the longest account is of Antioch, burned by the Persians in 540."
+source = "Procopius, *Buildings* II.10.2–25; *Wars* II.9"
+places = [
+  { name = "Hierapolis", lat = 36.5275, lon = 37.9553, size = "short", passage = "II.9.12–17", coordinates = "Wikipedia: Manbij" },
+  { name = "Zeugma", lat = 37.0586, lon = 37.8658, size = "short", passage = "II.9.18–20", coordinates = "Wikipedia: Zeugma (Commagene)" },
+  { name = "Antioch", lat = 36.2047, lon = 36.1817, size = "medium", passage = "II.10.2–25", coordinates = "Wikipedia: Antioch" },
+  { name = "Chalcis", lat = 35.9875, lon = 37.0428, size = "short", passage = "II.11.1, 8", coordinates = "Wikipedia: Qinnasrin" },
+  { name = "Cyrrhus", lat = 36.7442, lon = 36.9592, size = "short", passage = "II.11.2–7", coordinates = "Wikipedia: Cyrrhus" },
+  { name = "Palmyra", lat = 34.5514, lon = 38.2681, size = "short", passage = "II.11.10–12", coordinates = "Wikipedia: Palmyra" },
+]
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "SYRIA", lat = 35.5, lon = 37.15 },
+]
+
+[[shot.photo]]
+file = "RUINS OF IRON GATE, ANTIOCH ANTAKYA, TURKEY (cropped).jpg"
+caption = "Iron Gate, Antioch: a flood dam he describes. Engraving, about 1800"
+credit = "Antioch: M. Picquenot after L.-F. Cassas, public domain"
+crop = [0.01, 0.02, 0.99, 0.985]     # left, top, right, bottom, as parts of the picture
+place = "Antioch"     # the circle it opens from
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "armenia"
+book = "III"
+seconds = 6.4
+caption = "Book III goes north to Armenia, where more frontier cities get new walls."
+source = "Procopius, *Buildings* III.2.2–4.20"
+places = [
+  { name = "Martyropolis", lat = 38.1422, lon = 41.0014, size = "medium", passage = "III.2.2–14", coordinates = "Wikipedia: Silvan, Diyarbakır" },
+  { name = "Satala", lat = 40.0261, lon = 39.5947, size = "short", passage = "III.4.2–5", coordinates = "Wikipedia: Satala" },
+  { name = "Sebasteia", lat = 39.7506, lon = 37.015, size = "short", passage = "III.4.11", coordinates = "Wikipedia: Sivas" },
+  { name = "Nicopolis", lat = 40.3, lon = 37.8333, size = "short", passage = "III.4.11", coordinates = "Wikipedia: Nicopolis (Armenia)" },
+  { name = "Melitene", lat = 38.3502, lon = 38.3167, size = "short", passage = "III.4.15–20", coordinates = "Wikipedia: Malatya" },
+]
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "ARMENIA", lat = 39.25, lon = 39.9 },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "theodosiopolis"
+book = "III"
+seconds = 5.4
+caption = "At Theodosiopolis, he writes, Justinian repeated the defences of Dara."
+source = "Procopius, *Buildings* III.5.2–12"
+places = [
+  { name = "Theodosiopolis", lat = 39.9086, lon = 41.2769, size = "medium", passage = "III.5.2–12", coordinates = "Wikipedia: Erzurum" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "black-sea"
+book = "III"
+seconds = 7
+caption = "Around the Black Sea it reaches Crimea, “at the extremity of the Roman Empire”."
+source = "Procopius, *Buildings* III.7.1–10"
+places = [
+  { name = "Trapezus", lat = 41.005, lon = 39.7225, size = "short", passage = "III.7.1–2", coordinates = "Wikipedia: Trabzon" },
+  { name = "Petra", lat = 41.7683, lon = 41.7533, size = "short", passage = "III.7.7", coordinates = "Wikipedia: Petra, Lazica" },
+  { name = "Sebastopolis", lat = 43.0036, lon = 41.0192, size = "short", passage = "III.7.8–9", coordinates = "Wikipedia: Sukhumi" },
+  { name = "Bosporus", lat = 45.3619, lon = 36.4711, size = "short", passage = "III.7.10", coordinates = "Wikipedia: Kerch" },
+  { name = "Cherson", lat = 44.6117, lon = 33.4933, size = "short", passage = "III.7.10", coordinates = "Wikipedia: Chersonesus" },
+]
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "BLACK SEA", lat = 43.3, lon = 36.6 },
+]
+
+[[shot.photo]]
+file = "Chersonesos columns.jpg"
+caption = "Ruins of Chersonesus, his Cherson"
+credit = "Chersonesus: Dmitry A. Mottl, CC BY-SA 3.0"
+crop = [0, 0.03, 1, 0.99]     # left, top, right, bottom, as parts of the picture
+place = "Cherson"     # the circle it opens from
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "justiniana-prima"
+book = "IV"
+seconds = 6.2
+caption = "Book IV starts near Justinian’s birthplace, with a new city: Justiniana Prima."
+source = "Procopius, *Buildings* IV.1.17–27"
+places = [
+  { name = "Anchialus", lat = 42.5683, lon = 27.6167, size = "short", passage = "III.7.18–23", coordinates = "Wikipedia: Pomorie" },
+  { name = "Justiniana Prima", lat = 42.9532, lon = 21.67, size = "short", passage = "IV.1.17–27", coordinates = "Wikipedia: Justiniana Prima" },
+  { name = "Serdica", lat = 42.7, lon = 23.33, size = "short", passage = "IV.1.31", coordinates = "Wikipedia: Sofia" },
+  { name = "Naissus", lat = 43.3208, lon = 21.8958, size = "short", passage = "IV.1.31", coordinates = "Wikipedia: Niš" },
+]
+
+[[shot.photo]]
+file = "Justiniana Prima - Caričin grad.jpg"
+caption = "Ruins of Justiniana Prima, Serbia"
+credit = "Justiniana Prima: Maja1407, CC BY-SA 4.0"
+crop = [0, 0.06, 1, 0.98]     # left, top, right, bottom, as parts of the picture
+place = "Justiniana Prima"     # the circle it opens from
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "greece"
+book = "IV"
+seconds = 5.4
+caption = "Thermopylae, the pass into central Greece, gets a longer account."
+source = "Procopius, *Buildings* IV.2.1–15"
+places = [
+  { name = "Thermopylae", lat = 38.8053, lon = 22.5628, size = "medium", passage = "IV.2.1–15", coordinates = "Wikipedia: Thermopylae" },
+  { name = "Corinth", lat = 37.9053, lon = 22.8802, size = "short", passage = "IV.2.24", coordinates = "Wikipedia: Corinth" },
+  { name = "Athens", lat = 37.9842, lon = 23.7281, size = "short", passage = "IV.2.24", coordinates = "Wikipedia: Athens" },
+  { name = "Larissa", lat = 39.6417, lon = 22.4167, size = "short", passage = "IV.3.9–10", coordinates = "Wikipedia: Larissa" },
+  { name = "Pallene", lat = 40.1937, lon = 23.3278, size = "short", passage = "IV.3.21–25", coordinates = "Wikipedia: Potidaea" },
+]
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "GREECE", lat = 39.25, lon = 21.55 },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "forts"
+book = "IV"
+seconds = 6
+caption = "Hundreds of forts are only listed by name."
+source = "Procopius, *Buildings* IV.4.3, IV.11.20. Names as in Dewing’s translation."
+list = "list_of_forts.txt"     # names that scroll past in three columns
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "THRACE", lat = 43.05, lon = 25.9 },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "danube"
+book = "IV"
+seconds = 6.4
+caption = "He then follows the Danube, fort by fort, down to its delta."
+source = "Procopius, *Buildings* IV.5.1–7.20"
+places = [
+  { name = "Singidunum", lat = 44.8178, lon = 20.4569, size = "short", passage = "IV.5.12–16", coordinates = "Wikipedia: Belgrade" },
+  { name = "Viminacium", lat = 44.7328, lon = 21.2306, size = "short", passage = "IV.5.17", coordinates = "Wikidata: Viminacium" },
+  { name = "Pontes", lat = 44.6238, lon = 22.667, size = "short", passage = "IV.6.8–18", coordinates = "Wikipedia: Trajan's Bridge" },
+  { name = "Bononia", lat = 43.9931, lon = 22.8722, size = "short", passage = "IV.6.24", coordinates = "Wikipedia: Vidin" },
+  { name = "Ratiaria", lat = 43.8169, lon = 22.9078, size = "short", passage = "IV.6.24", coordinates = "Wikipedia: Ratiaria" },
+  { name = "Oescus", lat = 43.7, lon = 24.4833, size = "short", passage = "IV.6.33", coordinates = "Wikipedia: Oescus" },
+  { name = "Trasmariscas", lat = 44.05, lon = 26.6167, size = "short", passage = "IV.7.7–9", coordinates = "Wikipedia: Tutrakan" },
+  { name = "Dorostolus", lat = 44.1172, lon = 27.2606, size = "short", passage = "IV.7.10", coordinates = "Wikipedia: Silistra" },
+  { name = "Ibida", lat = 44.8544, lon = 28.5905, size = "short", passage = "IV.7.19", coordinates = "Wikipedia: Libida" },
+  { name = "Aegissus", lat = 45.1775, lon = 28.8036, size = "short", passage = "IV.7.20", coordinates = "Wikipedia: Tulcea" },
+  { name = "Halmyris", lat = 45.0249, lon = 29.1977, size = "short", passage = "IV.7.20", coordinates = "Wikipedia: Halmyris" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "chersonese"
+book = "IV"
+seconds = 6.6
+caption = "The longest account in Book IV is of the Chersonese and its wall."
+source = "Procopius, *Buildings* IV.10.2–28. Today the Gallipoli peninsula."
+places = [
+  { name = "Long Walls", lat = 41.2, lon = 28.3333, size = "short", passage = "IV.9.6–13", coordinates = "Wikipedia: Anastasian Wall" },
+  { name = "Perinthus", lat = 40.9713, lon = 27.9529, size = "short", passage = "IV.9.14–16", coordinates = "Wikipedia: Perinthus" },
+  { name = "Rhaedestus", lat = 40.9833, lon = 27.5167, size = "short", passage = "IV.9.17–21", coordinates = "Wikipedia: Bisanthe" },
+  { name = "Chersonese", lat = 40.5167, lon = 26.75, size = "medium", passage = "IV.10.2–28", coordinates = "Wikipedia: Bolayır" },
+  { name = "Aenus", lat = 40.7222, lon = 26.0833, size = "short", passage = "IV.11.1–5", coordinates = "Wikipedia: Enez" },
+]
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "THRACE", lat = 41.45, lon = 27.0 },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "ephesus"
+book = "V"
+seconds = 5.9
+caption = "Book V crosses to Asia Minor, starting with a church at Ephesus."
+source = "Procopius, *Buildings* V.1.4–6"
+places = [
+  { name = "Ephesus", lat = 37.9411, lon = 27.3419, size = "short", passage = "V.1.4–6", coordinates = "Wikipedia: Ephesus" },
+  { name = "Tenedos", lat = 39.8219, lon = 26.0289, size = "medium", passage = "V.1.7–16", coordinates = "Wikipedia: Tenedos" },
+]
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "ASIA MINOR", lat = 38.9, lon = 28.6 },
+]
+
+[[shot.photo]]
+file = "Saint-John in Ephesus (7).JPG"
+caption = "Ruins of the Basilica of Saint John, Ephesus"
+credit = "Ephesus: José Luiz Bernardes Ribeiro, CC BY-SA 3.0"
+crop = [0, 0.05, 1, 1]     # left, top, right, bottom, as parts of the picture
+place = "Ephesus"     # the circle it opens from
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "sangarius-bridge"
+book = "V"
+seconds = 5.4
+caption = "The Sangarius Bridge was still unfinished when he wrote."
+source = "Procopius, *Buildings* V.3.8–11"
+places = [
+  { name = "Helenopolis", lat = 40.7234, lon = 29.5022, size = "medium", passage = "V.2.1–13", coordinates = "Wikipedia: Helenopolis (Bithynia)" },
+  { name = "Nicaea", lat = 40.429, lon = 29.7195, size = "short", passage = "V.3.1–6", coordinates = "Wikipedia: Nicaea" },
+  { name = "Nicomedia", lat = 40.7625, lon = 29.9175, size = "short", passage = "V.3.7", coordinates = "Wikipedia: Nicomedia" },
+  { name = "Sangarius Bridge", lat = 40.7374, lon = 30.3729, size = "short", passage = "V.3.8–11", coordinates = "Wikipedia: Sangarius Bridge" },
+]
+
+[[shot.photo]]
+file = "Sangarius Bridge (40056210301).jpg"
+commons = "Sangarius Bridge, a 430 m late Roman bridge over the river Sangarius built by the East Roman Emperor Justinian I to improve communications between the capital Constantinople and the eastern provinces of his empire, Turkey (40056210301).jpg"     # its name on Commons, if different
+caption = "Sangarius Bridge, Turkey"
+credit = "Sangarius Bridge: Carole Raddato, CC BY-SA 2.0"
+crop = [0, 0.04, 1, 1]     # left, top, right, bottom, as parts of the picture
+place = "Sangarius Bridge"     # the circle it opens from
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "jerusalem"
+book = "V"
+seconds = 6.9
+caption = "The longest account in Book V is of the Nea Church in Jerusalem."
+source = "Procopius, *Buildings* V.6.1–26"
+places = [
+  { name = "Caesarea", lat = 38.7225, lon = 35.4875, size = "short", passage = "V.4.7–14", coordinates = "Wikipedia: Kayseri" },
+  { name = "Mopsuestia", lat = 36.9578, lon = 35.6239, size = "short", passage = "V.5.4–7", coordinates = "Wikipedia: Mopsuestia" },
+  { name = "Adana", lat = 37.0, lon = 35.3213, size = "short", passage = "V.5.8–13", coordinates = "Wikipedia: Adana" },
+  { name = "Tarsus", lat = 36.9165, lon = 34.8951, size = "short", passage = "V.5.14–20", coordinates = "Wikipedia: Tarsus, Mersin" },
+  { name = "Nea Church", below = "Jerusalem", lat = 31.7734, lon = 35.2316, size = "medium", passage = "V.6.1–26", coordinates = "Wikipedia: New Church of the Theotokos" },
+  { name = "Mount Gerizim", lat = 32.2009, lon = 35.2733, size = "medium", passage = "V.7.1–17", coordinates = "Wikipedia: Mount Gerizim" },
+]
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "PALESTINE", lat = 31.2, lon = 34.35 },
+]
+
+[[shot.photo]]
+file = "Madaba map Nea.jpg"
+caption = "Jerusalem on the Madaba mosaic map. The frame marks the Nea Church."
+credit = "Madaba map: Deror avi, public domain"
+crop = [0, 0.05, 0.97, 0.86]     # left, top, right, bottom, as parts of the picture
+place = "Nea Church"     # the circle it opens from
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "sinai"
+book = "V"
+seconds = 6.8
+caption = "At Mount Sinai he describes a church and a fortress, today Saint Catherine’s Monastery."
+source = "Procopius, *Buildings* V.8.1–9"
+places = [
+  { name = "Mount Sinai", lat = 28.5556, lon = 33.9761, size = "short", passage = "V.8.1–9", coordinates = "Wikipedia: Saint Catherine's Monastery" },
+]
+
+[[shot.photo]]
+file = "Katharinenkloster Sinai BW 2.jpg"
+caption = "Saint Catherine’s Monastery, Sinai"
+credit = "Sinai: Berthold Werner, CC BY-SA 3.0"
+crop = [0, 0.12, 1, 0.98]     # left, top, right, bottom, as parts of the picture
+place = "Mount Sinai"     # the circle it opens from
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "african-coast"
+book = "VI"
+seconds = 5.6
+caption = "Book VI follows the coast of Africa west from Alexandria."
+source = "Procopius, *Buildings* VI.1.1–2.23"
+places = [
+  { name = "Alexandria", lat = 31.1975, lon = 29.8925, size = "short", passage = "VI.1.1–5", coordinates = "Wikipedia: Alexandria" },
+  { name = "Taphosiris", lat = 30.9462, lon = 29.5187, size = "short", passage = "VI.1.12–13", coordinates = "Wikipedia: Taposiris Magna" },
+  { name = "Teuchira", lat = 32.5322, lon = 20.5722, size = "short", passage = "VI.2.4", coordinates = "Wikipedia: Tocra" },
+  { name = "Bernice", lat = 32.1167, lon = 20.0667, size = "short", passage = "VI.2.5–6", coordinates = "Wikipedia: Benghazi" },
+  { name = "Ptolemais", lat = 32.7069, lon = 20.9529, size = "short", passage = "VI.2.9–11", coordinates = "Wikipedia: Ptolemais, Cyrenaica" },
+]
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "LIBYA", lat = 29.6, lon = 24.6 },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "leptis-magna"
+book = "VI"
+seconds = 6
+caption = "Leptis Magna, largely buried in sand, was given a smaller wall."
+source = "Procopius, *Buildings* VI.4.1–3"
+places = [
+  { name = "Leptis Magna", lat = 32.6392, lon = 14.2906, size = "medium", passage = "VI.4.1–11", coordinates = "Wikipedia: Leptis Magna" },
+  { name = "Sabratha", lat = 32.7922, lon = 12.4842, size = "short", passage = "VI.4.13", coordinates = "Wikipedia: Sabratha" },
+]
+
+[[shot.photo]]
+file = "Leptis Magna (29) (8288918733).jpg"
+caption = "Ruins at Leptis Magna, Libya"
+credit = "Leptis Magna: joepyrek, CC BY-SA 2.0"
+crop = [0, 0.1, 1, 1]     # left, top, right, bottom, as parts of the picture
+place = "Leptis Magna"     # the circle it opens from
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "septum"
+book = "VI"
+seconds = 8
+caption = "The book ends at Septum, now Ceuta: “the threshold of the Empire”."
+source = "Procopius, *Buildings* VI.7.14–16"
+places = [
+  { name = "Carthage", lat = 36.8528, lon = 10.3233, size = "short", passage = "VI.5.8–11", coordinates = "Wikipedia: Carthage" },
+  { name = "Vaga", lat = 36.7333, lon = 9.1833, size = "short", passage = "VI.5.12–14", coordinates = "Wikipedia: Béja" },
+  { name = "Hadrumetum", lat = 35.8333, lon = 10.6333, size = "short", passage = "VI.6.1–7", coordinates = "Wikipedia: Sousse" },
+  { name = "Aurès", lat = 35.3181, lon = 6.6369, size = "short", passage = "VI.7.2–8", coordinates = "Wikipedia: Aurès Mountains" },
+  { name = "Forum Traiani", lat = 39.9948, lon = 8.8096, size = "short", passage = "VI.7.12–13", coordinates = "Wikipedia: Fordongianus" },
+  { name = "Septum", lat = 35.8883, lon = -5.3156, size = "short", passage = "VI.7.14–16", coordinates = "Wikipedia: Ceuta" },
+]
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "AFRICA", lat = 35.75, lon = 3.0 },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "italy"
+seconds = 6.8
+caption = "Italy, which Justinian had also conquered, gets no account."
+source = "Procopius, *Buildings* II.10.1. J. A. S. Evans, *Greek, Roman, and Byzantine Studies* 37 (1996), pp. 305–306."
+view = "whole map"
+names = ["Hagia Sophia", "Dara", "Antioch", "Cherson", "Justiniana Prima", "Thermopylae", "Nea Church", "Mount Sinai", "Alexandria", "Leptis Magna", "Carthage", "Septum"]     # the places named in this view
+regions = [     # names in capitals; placed by eye, without borders
+  { name = "ITALY", lat = 42.9, lon = 11.7, large = true },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "ending"
+seconds = 9.6
+caption = "Outside Constantinople, no city gets as long an account as Dara."
+source = "Accounts compared by length in H. B. Dewing’s translation. The map shows a selection of the places described."
+view = "whole map"
+
+# ----------------------------------------------------------------------------------------------------
+# The closing page. Photo credits are added to it from the shots above.
+[closing]
+sources = [
+  "Procopius, *Buildings*, trans. H. B. Dewing, Loeb Classical Library, 1940; *History of the Wars*, Books I and II, trans. H. B. Dewing, 1914.",
+  "On Italy: J. A. S. Evans, “The Dates of Procopius’ Works”, *Greek, Roman, and Byzantine Studies* 37 (1996), pp. 305–306.",
+  "Coordinates: English Wikipedia’s articles on each place. Zenobia and Viminacium: Wikidata. Rhabdios and Sura: Pleiades.",
+]
+map = "Map joined from “Relief Map of Mediterranean Sea” by Nzeemin, CC BY-SA 4.0; “Near East topographic map” and “Middle East topographic map” by Sémhur, CC BY-SA 4.0; and NASA Earth Observatory elevation data by Reto Stöckli, public domain. Changes: colours softened; modern borders, the Suez Canal and large reservoirs removed; rivers along the borders redrawn."
+licence = "CC BY-SA 4.0"     # the map requires this licence for the video

@@ -1,0 +1,30 @@
+# Builds the video on GitHub whenever something in on-buildings-map changes. The result is under "Actions", at the bottom of the run.
+name: Build the On Buildings video
+on:
+  workflow_dispatch:
+  push:
+    paths: ["on-buildings-map/**", "!on-buildings-map/README.md"]
+defaults:
+  run:
+    working-directory: on-buildings-map
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt && playwright install --with-deps chromium
+      - run: python make_video.py preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: on-buildings-map/output/preview.jpg
+      - run: python make_video.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: on-buildings-map/output/*.*
