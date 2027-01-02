@@ -298,7 +298,8 @@ class Film:
                 if x < cx + cw + 8 and cx < x + w_ + 8 and y < cy + ch + 8 and cy < y + h_ + 8: al *= 1 - a
             if al > .003: labels.append((n, x, y, w_, h_, al))
         near = ease((NAMES_FROM * 1.25 - w / METRE) / (NAMES_FROM * .35)) * ease((t - v.ts) / 1.)
-        for q in v.streets: label(q["key"], scr(q["xy"]), "centre", near * (ease((t - q["on"]) / 1.) if q["on"] else 1), always=True)
+        named = {p["name"]: a for p, _, a in dots}              # a name on the plan goes while a place of the same name is pointed out
+        for q in v.streets: label(q["key"], scr(q["xy"]), "centre", (1 - named.get(q["name"], 0)) * near * (ease((t - q["on"]) / 1.) if q["on"] else 1), always=True)
         for q, xy, u, a in lines:
             if q["at"] is not None and "label" in q: label(q["key"], scr(q["at"]), q["side"], a * ease((u - .55) / .3), 6)
         for p, xy, a in dots:
