@@ -89,6 +89,7 @@ All four are from Wikimedia Commons:
 
 Changes: the old maps are bent slightly so that their streets and the river lie at modern coordinates. Kelly's and Bacon's maps have a
 plain background tint and a blue river. Booth's colours are his own; where his four sheets do not quite meet, the gap is left plain.
+Close views use `post-office-1888-centre.jpg`, an enlarged and sharpened copy of the middle of Kelly's map.
 
 ## Licence
 
