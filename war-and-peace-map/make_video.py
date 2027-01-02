@@ -484,7 +484,7 @@ def preview(v):
     film = Film(v); w, h, cols = 640, 360, 4; out = []
     for i, s in enumerate(v.shots):
         t = s["end"] - .75; f = cv2.resize(film.frame(t), (w, h), interpolation=cv2.INTER_AREA); f[:, -3:] = f[-3:] = 120; tag = f"{i + 1}. {s['id']}  {int(s['start'] // 60)}:{int(s['start'] % 60):02d}"
-        cv2.rectangle(f, (0, h - 24), (12 + 10 * len(tag), h - 3), (60, 60, 60), -1); cv2.putText(f, tag.encode("ascii", "replace").decode(), (6, h - 9), cv2.FONT_HERSHEY_SIMPLEX, .5, (255, 255, 255), 1, cv2.LINE_AA); out.append(f)
+        cv2.rectangle(f, (0, 0), (12 + 10 * len(tag), 15), (60, 60, 60), -1); cv2.putText(f, tag.encode("ascii", "replace").decode(), (6, 12), cv2.FONT_HERSHEY_SIMPLEX, .5, (255, 255, 255), 1, cv2.LINE_AA); out.append(f)
     out += [np.full((h, w, 3), 255, np.uint8)] * (-len(out) % cols); save(OUT + f"/preview{SUFFIX}.jpg", np.vstack([np.hstack(out[i:i + cols]) for i in range(0, len(out), cols)])); print(f"one frame of every shot: output/preview{SUFFIX}.jpg")
 
 # ---------------------------------------------------------------- output
