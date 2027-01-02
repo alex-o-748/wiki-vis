@@ -64,6 +64,8 @@ The first command takes under a minute. It makes `output/preview.jpg`, with two 
 a caption is too long. The second makes the finished video (MP4, and WebM for Commons) and a credits file. That takes several minutes, or
 longer on an older computer.
 
+The Russian text is in [`translation_ru.toml`](translation_ru.toml): `python make_video.py preview ru`, then `python make_video.py ru`.
+
 For another language, make a file `translation_xx.toml` with a table `[text]`: the English words of `video.toml` on the left, the
 translation on the right. Then run the script with `xx` at the end: `python make_video.py preview xx`. To have GitHub build it too, add
 `xx` to the `language` line in `.github/workflows/sherlock-holmes-map.yml`.

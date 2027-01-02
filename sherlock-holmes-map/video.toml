@@ -187,7 +187,7 @@ side = "right"
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
 id = "doctors"
-seconds = 10
+seconds = 10.8
 caption = "A young doctor cannot pay the “enormous rents” of the specialists’ quarter. A stranger does, moves in, and is found hanged."
 source = "Arthur Conan Doyle, “The Resident Patient”, 1893. Upper Wimpole Street: Richard Burnip, Gresham College lecture, 2012."
 camera = [[0.36, 51.5160, -0.1410, 2.9], [1.0, 51.5160, -0.1413, 2.8]]

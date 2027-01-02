@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [en]     # en is video.toml itself; any other needs a translation_xx.toml
+        language: [en, ru]   # en is video.toml itself; any other needs a translation_xx.toml
     env:
       ARGUMENT: ${{ matrix.language != 'en' && matrix.language || '' }}
     steps:
