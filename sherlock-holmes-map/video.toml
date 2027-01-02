@@ -33,7 +33,7 @@ caption = "Sherlock Holmes lives at 221B Baker Street. The street was real, but 
 source = "Sally Bushell and Rebecca Hutcheon, *Cartographica*, 2026. Map: Post Office Directory, 1888."
 camera = [[0.34, 51.5219, -0.1488, 3.95], [1.0, 51.5219, -0.1493, 3.75]]
 marks = [{ kind = "home", lat = 51.52333, lon = -0.15833, from = 0.12, stays = "pattern" }]
-labels = [{ text = "221B Baker Street", lat = 51.52333, lon = -0.15833, side = "left", gap = 12, from = 0.2, stays = "all-stories" }]
+labels = [{ text = "221B Baker Street", lat = 51.52333, lon = -0.15833, side = "left", gap = 12, from = 0.2, stays = "window" }]
 
 [[shot.photo]]
 file = "Sherlock Holmes - The Man with the Twisted Lip.jpg"
@@ -58,22 +58,9 @@ dots_appear = [0.2, 0.9]
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
-id = "all-stories"
-seconds = 9.2
-caption = "In 34 of the 60 stories, part of the case happens elsewhere in London, at a named street or district."
-source = "Arthur Conan Doyle, 1887–1927. Red: the main London scene of each story. Grey: other places."
-camera = [[1.0, 51.4643, -0.0820, 51.6]]
-dots = "all"
-others = true
-names = [21, 3, 5, 9, 28, 1, 27, 10, 20, 2, 12, 11, 15, 23, 33]
-marks = [{ kind = "arrow-up", lat = 51.5610, lon = -0.339 }]
-labels = [{ text = "Harrow Weald", lat = 51.5598, lon = -0.339, gap = 10, style = "name" }]
-
-# ----------------------------------------------------------------------------------------------------
-[[shot]]
 id = "pattern"
-seconds = 9.2
-caption = "Twenty are in the centre, eleven south of the Thames, three in the north-west and none in the East End."
+seconds = 13.2
+caption = "34 of the 60 stories have a scene elsewhere in London: 20 in the centre, 11 south of the Thames, 3 in the north-west and none in the East End."
 source = "Counted from the stories, one main scene for each. Compare Franco Moretti, *Atlas of the European Novel, 1800–1900*, 1998, p. 136."
 camera = [[0.3, 51.4800, -0.0950, 50.0], [1.0, 51.4800, -0.0950, 49.0]]
 dots = "all"
@@ -83,7 +70,9 @@ groups = [     # these dots light up, one group after another: from, to, numbers
   [0.55, 0.76, [3, 21, 32]],
   [0.76, 1.00, []],
 ]
+marks = [{ kind = "arrow-up", lat = 51.5610, lon = -0.339, from = 0.57 }]
 labels = [
+  { text = "Harrow Weald", lat = 51.5598, lon = -0.339, side = "left", gap = 10, style = "name", from = 0.57 },
   { text = "20", below = "in the centre", lat = 51.5130, lon = -0.2120, side = "left", style = "count", from = 0.06 },
   { text = "11", below = "south of the Thames", lat = 51.4370, lon = -0.1420, side = "left", style = "count", from = 0.32 },
   { text = "3", below = "in the north-west", lat = 51.5640, lon = -0.2050, side = "left", style = "count", from = 0.57 },
@@ -148,30 +137,19 @@ source = "Holmes to Watson. Arthur Conan Doyle, *The Sign of the Four*, 1890."
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
-id = "dog"
-seconds = 9.2
-caption = "After a murder in Upper Norwood, a dog follows the smell of creosote back across south London to the river."
-source = "Arthur Conan Doyle, *The Sign of the Four*, 1890. Solid line: streets named in the novel. Dotted line: not named."
-camera = [[0.26, 51.4545, -0.1000, 21.6], [1.0, 51.4545, -0.1000, 21.1]]
-dots = [2]
-dots_appear = [0.2, 0.2]
-lines = [{ route = "villa", from = 0.02, to = 0.24, stays = "boat" }, { route = "dog", from = 0.3, to = 0.93, stays = "boat" }]
-labels = [{ text = "Upper Norwood", below = "the murder", story = 2, side = "right", from = 0.22 }, { text = "the dog’s trail", lat = 51.4620, lon = -0.0940, style = "quote", from = 0.5 }]
-
-# ----------------------------------------------------------------------------------------------------
-[[shot]]
 id = "boat"
-seconds = 9
-caption = "The killers flee by steam launch, and the police chase them down the Thames to Plumstead Marshes."
+seconds = 10.6
+caption = "After a murder in Upper Norwood, the killers flee by steam launch. The police chase them down the Thames to Plumstead Marshes."
 source = "Arthur Conan Doyle, *The Sign of the Four*, 1890. Picture: “A Night with the Thames Police”, *The Strand Magazine*, 1891."
 camera = [[0.3, 51.4773, -0.0140, 20.6], [1.0, 51.4777, -0.0140, 20.2]]
 dots = [2]
 dot_style = "small"
-lines = [{ route = "boat", from = 0.2, to = 0.93 }]
+lines = [{ route = "villa", from = 0.02, to = 0.24 }, { route = "boat", from = 0.3, to = 0.93 }]
 marks = [{ kind = "end", lat = 51.511, lon = 0.096, from = 0.9 }]
 labels = [
-  { text = "Westminster", lat = 51.5019, lon = -0.1232, side = "right", gap = 12, style = "name", from = 0.2 },
-  { text = "the Tower", below = "the chase begins", lat = 51.5059, lon = -0.0760, side = "below", gap = 16, nudge = [-14, 4], style = "name", from = 0.3 },
+  { text = "to Upper Norwood", lat = 51.4430, lon = -0.0975, side = "right", gap = 16, style = "name", from = 0.2 },
+  { text = "Westminster", lat = 51.5019, lon = -0.1232, side = "right", gap = 12, style = "name", from = 0.3 },
+  { text = "the Tower", below = "the chase begins", lat = 51.5059, lon = -0.0760, side = "below", gap = 16, nudge = [-14, 4], style = "name", from = 0.4 },
   { text = "Plumstead Marshes", lat = 51.511, lon = 0.096, side = "below", gap = 16, from = 0.72 },
 ]
 
@@ -231,59 +209,17 @@ side = "right"
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
-id = "government"
-seconds = 10.4
-caption = "A state letter vanishes from a minister’s house. Of three spies, Holmes suspects the one who lives “only a few minutes’ walk” away."
-source = "Arthur Conan Doyle, “The Second Stain”, 1904"
-camera = [[0.36, 51.5005, -0.1300, 3.3], [1.0, 51.5005, -0.1298, 3.2]]
-dots = [24]
-dots_appear = [0.55, 0.55]
-lines = [{ route = "stain", from = 0.55, to = 0.85 }]
-marks = [{ kind = "person", lat = 51.5050, lon = -0.1250, from = 0.32 }, { kind = "arrow-left", lat = 51.4990, lon = -0.1500, from = 0.42 }]
-labels = [
-  { text = "GOVERNMENT", lat = 51.5025, lon = -0.1345, side = "centre", style = "area", from = 0.32 },
-  { text = "Whitehall Terrace", below = "the minister’s house", lat = 51.5050, lon = -0.1250, side = "left", gap = 14, from = 0.32 },
-  { text = "the other two spies", below = "“in the extreme West End”", lat = 51.4990, lon = -0.1495, side = "right", gap = 12, style = "name", from = 0.44 },
-  { text = "Westminster", below = "the third spy’s house", story = 24, side = "left", gap = 16, from = 0.58 },
-]
-
-# ----------------------------------------------------------------------------------------------------
-[[shot]]
-id = "hotels"
-seconds = 10.4
-caption = "The heir of the Baskervilles stays near Charing Cross. Holmes has 23 hotels there searched, and his enemy is in one of them."
-source = "Arthur Conan Doyle, *The Hound of the Baskervilles*, 1902"
-camera = [[0.34, 51.5078, -0.1161, 2.3], [1.0, 51.5078, -0.1165, 2.2]]
-marks = [{ kind = "end", lat = 51.50745, lon = -0.12566, from = 0.3 }, { kind = "person", lat = 51.5074, lon = -0.1246, from = 0.55 }]
-labels = [
-  { text = "HOTELS", lat = 51.5095, lon = -0.1270, side = "centre", style = "area", from = 0.3 },
-  { text = "Northumberland Hotel", below = "the heir", lat = 51.50745, lon = -0.12566, side = "left", gap = 14, from = 0.3 },
-  { text = "Craven Street", below = "his enemy’s hotel", lat = 51.5074, lon = -0.1246, side = "right", gap = 14, from = 0.57 },
-]
-
-[[shot.photo]]
-file = "Hotel Metropole aan Trafalgar Square in Londen London, Hotel Metropole (titel op object), RP-F-F01134-E.jpg"
-caption = "Hotel Metropole, by Trafalgar Square"
-credit = "Hotel Metropole, c. 1880–1910: Rijksmuseum, CC0"
-lat = 51.5065
-lon = -0.1240
-from = 0.3
-side = "right"
-crop = [0.196, 0.262, 0.800, 0.772]
-
-# ----------------------------------------------------------------------------------------------------
-[[shot]]
 id = "money"
-seconds = 9.2
+seconds = 10
 caption = "In the City, London’s financial centre, offices closed at midday on Saturday. In two stories, robbers wait for that day."
 source = "Arthur Conan Doyle, “The Red-Headed League”, 1891; “The Stock-Broker’s Clerk”, 1893. Karl Baedeker, *London and its Environs*, 1889."
-camera = [[0.38, 51.5152, -0.0987, 3.7], [1.0, 51.5152, -0.0985, 3.6]]
+camera = [[0.5, 51.5152, -0.0987, 3.7], [1.0, 51.5152, -0.0985, 3.6]]
 dots = [4, 13]
-dots_appear = [0.28, 0.42]
+dots_appear = [0.36, 0.5]
 labels = [
-  { text = "THE CITY", lat = 51.5160, lon = -0.0905, side = "centre", style = "area", from = 0.34 },
-  { text = "Aldersgate", below = "“The Red-Headed League”", story = 4, side = "right", from = 0.34 },
-  { text = "Lombard Street", below = "“The Stock-Broker’s Clerk”", story = 13, side = "right", from = 0.44 },
+  { text = "THE CITY", lat = 51.5160, lon = -0.0905, side = "centre", style = "area", from = 0.42 },
+  { text = "Aldersgate", below = "“The Red-Headed League”", story = 4, side = "right", from = 0.42 },
+  { text = "Lombard Street", below = "“The Stock-Broker’s Clerk”", story = 13, side = "right", from = 0.52 },
 ]
 
 [[shot.photo]]
@@ -291,7 +227,7 @@ file = "Redh-10.jpg"
 caption = "“It’s no use, John Clay”. Drawing by Sidney Paget, 1891"
 credit = "Sherlock Holmes, 1891, and the other drawings of scenes from the stories: Sidney Paget, public domain"
 story = 4
-from = 0.34
+from = 0.42
 side = "left"
 
 # ----------------------------------------------------------------------------------------------------
@@ -449,9 +385,9 @@ labels = [
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
 id = "grounds"
-seconds = 9.2
-caption = "Six suburban houses in the stories are described in almost the same words: each stands “in its own grounds”."
-source = "Arthur Conan Doyle, 1890–1904. The other two houses are in Hampstead and Chiswick. Map: G. W. Bacon, 1880s."
+seconds = 12.6
+caption = "Each of six suburban houses stands “in its own grounds”. Holmes fears lonely country houses, where no neighbour would hear a scream."
+source = "Arthur Conan Doyle, 1890–1904; “The Copper Beeches”, 1892. The other two houses: Hampstead and Chiswick. Map: G. W. Bacon, 1880s."
 camera = [[0.3, 51.4400, -0.0400, 21.0], [1.0, 51.4400, -0.0400, 20.4]]
 dots = [2, 15, 20]
 pale = [1, 10, 12, 23, 27, 33, 34]
@@ -462,15 +398,6 @@ labels = [
   { text = "Beckenham", below = "“standing back from the road in its own grounds”", story = 15, side = "right", from = 0.5 },
   { text = "Lee", below = "“stood within its own grounds”", lat = 51.4522, lon = 0.0086, side = "right", gap = 14, from = 0.1 },
 ]
-
-# ----------------------------------------------------------------------------------------------------
-[[shot]]
-id = "lonely"
-seconds = 9.2
-caption = "Holmes fears lonely country houses more than “the lowest and vilest alleys in London”, where neighbours would hear a scream."
-source = "Arthur Conan Doyle, “The Copper Beeches”, 1892. Map: G. W. Bacon, 1880s."
-camera = [[0.18, 51.4440, -0.0400, 18.6], [0.95, 51.5085, -0.1080, 13.8]]
-
 
 # ---------------------------------------------------------------------------------------------------- 7. HOLMES'S LONDON AND BOOTH'S LONDON
 [[shot]]
@@ -538,7 +465,6 @@ dots_appear = [0.3, 0.8]
 lines = [
   { route = "walk", from = 0, to = 0, style = "past" },
   { route = "cab", from = 0.3, to = 0.7, style = "past" },
-  { route = "dog", from = 0.35, to = 0.75, style = "past" },
   { route = "boat", from = 0.35, to = 0.8, style = "past" },
   { route = "busts-1", from = 0.3, to = 0.55, style = "past" },
   { route = "busts-2", from = 0.55, to = 0.85, style = "past" },
