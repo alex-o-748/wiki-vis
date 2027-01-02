@@ -82,10 +82,32 @@ source = "Notes by A. G. Dostoevskaya, 1907, in V. E. Kholshevnikov (1976), p. 3
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
+id = "area"
+part = "I"
+seconds = 10.0
+caption = "In the 1860s the area around the Haymarket was the city’s poorest and most crowded, with its worst slums."
+source = "S. J. Young, *Mapping St Petersburg*, after J. H. Bater (1976), pp. 166–207"
+view = [59.9338, 30.3150, 4300]
+places = [
+  { name = "Haymarket", below = "Sennaya Square", lat = 59.92702, lon = 30.31827, side = "right", until = "crowd", coordinates = "Middle of the square on the plan. Wikipedia: Sennaya Square" },
+  { name = "Winter Palace", below = "the tsar’s residence", lat = 59.9404, lon = 30.3138, side = "right", coordinates = "Wikipedia: Winter Palace" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "crowd"
+part = "I"
+seconds = 9.0
+caption = "The novel speaks of a “working class population crowded in these streets and alleys in the heart of Petersburg”."
+source = "*Crime and Punishment*, part I, chapter 1"
+view = [59.9272, 30.3152, 1500]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
 id = "taverns"
 part = "I"
 seconds = 8.0
-caption = "The 16 houses of this lane held 18 taverns and drinking houses, a newspaper reported in 1865."
+caption = "The 16 houses of Stolyarny Lane held 18 taverns and drinking houses, a newspaper reported in 1865."
 source = "*Peterburgsky Listok*, 1865, in E. P. Sarukhanyan (1972), p. 169"
 view = [59.92732, 30.3154, 1000]
 [[shot.photo]]
@@ -272,23 +294,6 @@ credit = "Illustration: Nikolay Karazin, 1893, public domain"
 width = 520
 
 # ----------------------------------------------------------------------------------------------------
-# Svidrigailov's last night. To leave it out, delete this block.
-[[shot]]
-id = "svidrigailov"
-part = "VI"
-seconds = 11.0
-caption = "Svidrigailov spends his last night across the river, and shoots himself in front of a house with a tower."
-source = "*Crime and Punishment*, part VI, chapter 6; N. P. Antsiferov, *Dostoevsky’s Petersburg* (1923)"
-view = [59.9553, 30.2955, 4700]
-places = [
-  { name = "Tuchkov Bridge", lat = 59.94908, lon = 30.28566, side = "left", coordinates = "Middle of the old bridge on the plan. Wikipedia: Tuchkov Bridge (today’s bridge)" },
-  { name = "House with a tower", lat = 59.95434, lon = 30.29313, side = "left", coordinates = "Corner of Bolshoy Prospekt and Syezzhinskaya Street on the plan, which names the police house of the Petersburg Part there" },
-]
-walks = [
-  { name = "Svidrigailov’s last night", style = "walk", points = [[59.94772, 30.28405], [59.95045, 30.28728], [59.95224, 30.28968], [59.95266, 30.29041], [59.95434, 30.29313], [59.95555, 30.29533], [59.95739, 30.29826], [59.95917, 30.30118], [59.96148, 30.30495], [59.96316, 30.30767], [59.96148, 30.30495], [59.95917, 30.30118], [59.95739, 30.29826], [59.95555, 30.29533], [59.95434, 30.29313]], starts = 2.8, seconds = 6.4 },
-]
-
-# ----------------------------------------------------------------------------------------------------
 [[shot]]
 id = "kneeling"
 part = "VI"
@@ -329,6 +334,8 @@ sources = [
   "V. E. Kholshevnikov, in A. M. Dokusov (ed.), *Literary Memorial Places of Leningrad* (in Russian), Leningrad, 1976.",
   "B. N. Tikhomirov, in *Dostoevsky: Materials and Studies* 13 (1996), pp. 232–246; *“Lazarus! Come forth”: a commentary on the novel* (2005); and in *The Unknown Dostoevsky* 2016, no. 4, pp. 61–78 (all in Russian).",
   "A. Lindenmeyr, “Raskolnikov’s City and the Napoleonic Plan”, in R. Peace (ed.), *Crime and Punishment: A Casebook*, Oxford University Press, 2006, pp. 37–49.",
+  "S. J. Young, “Crime and Punishment: an introduction”, *Mapping St Petersburg*, University College London, mappingpetersburg.org.",
+  "J. H. Bater, *St. Petersburg: Industrialization and Change*, London, 1976, pp. 166–207.",
   "E. P. Sarukhanyan, *Dostoevsky in Petersburg* (in Russian), Leningrad, 1972.",
   "Coordinates: Wikipedia’s articles on each place, adjusted to the plan.",
 ]
