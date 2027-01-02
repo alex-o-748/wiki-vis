@@ -46,7 +46,7 @@ street = [
   { name = "Sadovaya Street", lat = 59.92356, lon = 30.30968, angle = 36 },
   { name = "Ekateringofsky Prospekt", lat = 59.9241, lon = 30.30584, angle = 0 },
   { name = "Srednyaya Podyacheskaya", lat = 59.9255, lon = 30.30403, angle = 89 },
-  { name = "Ekaterininsky Canal", kind = "water", lat = 59.92612, lon = 30.31086, angle = -14 },
+  { name = "Ekaterininsky Canal", kind = "water", lat = 59.92604, lon = 30.31145, angle = -14 },
   { name = "Ekaterininsky Canal", kind = "water", lat = 59.92508, lon = 30.30161, angle = -49 },
   { name = "Fontanka", kind = "water", lat = 59.92359, lon = 30.32269, angle = 36 },
   { name = "Moyka", kind = "water", lat = 59.93083, lon = 30.30508, angle = 18 },
@@ -282,7 +282,7 @@ source = "*Crime and Punishment*, part VI, chapter 6; N. P. Antsiferov, *Dostoev
 view = [59.9553, 30.2955, 4700]
 places = [
   { name = "Tuchkov Bridge", lat = 59.94908, lon = 30.28566, side = "left", coordinates = "Middle of the old bridge on the plan. Wikipedia: Tuchkov Bridge (today’s bridge)" },
-  { name = "House with a tower", lat = 59.95434, lon = 30.29313, side = "left", coordinates = "Corner of Bolshoy Prospekt and Syezzhinskaya Street, read from the plan" },
+  { name = "House with a tower", lat = 59.95434, lon = 30.29313, side = "left", coordinates = "Corner of Bolshoy Prospekt and Syezzhinskaya Street on the plan, which names the police house of the Petersburg Part there" },
 ]
 walks = [
   { name = "Svidrigailov’s last night", style = "walk", points = [[59.94772, 30.28405], [59.95045, 30.28728], [59.95224, 30.28968], [59.95266, 30.29041], [59.95434, 30.29313], [59.95555, 30.29533], [59.95739, 30.29826], [59.95917, 30.30118], [59.96148, 30.30495], [59.96316, 30.30767], [59.96148, 30.30495], [59.95917, 30.30118], [59.95739, 30.29826], [59.95555, 30.29533], [59.95434, 30.29313]], starts = 2.8, seconds = 6.4 },

@@ -24,13 +24,19 @@
    "file": "whole.jpg",
    "x": 0,
    "y": 0,
-   "scale": 0.235858
+   "scale": 0.299982
+  },
+  {
+   "file": "middle.jpg",
+   "x": 6203,
+   "y": 4000,
+   "scale": 0.499926
   },
   {
    "file": "centre.jpg",
    "x": 7400,
    "y": 6800,
-   "scale": 0.600227
+   "scale": 1.0
   }
  ]
 }

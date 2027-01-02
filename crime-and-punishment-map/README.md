@@ -86,15 +86,15 @@ It is the [plan of Saint Petersburg by M. I. Musnitsky, 1868](https://commons.wi
 public domain. It was matched to today's coordinates with bridges, squares and churches that are still in place. The median error at
 these points is 13 metres, and the largest 35.
 
-**The pictures in `map/` are made from a small copy of the plan (3,840 pixels wide), so close views are soft.** To use the full size,
-download the original file from that page (30 MB) and run this once. Nothing else has to change, because all positions are kept as
-latitude and longitude.
+The pictures in `map/` are cut from the full-size file (16,281 pixels wide). To cut them again, for example after changing which parts
+are kept sharp, download the original from that page (30 MB) and run this. All positions are kept as latitude and longitude, so
+nothing else has to change.
 
 ```
 python make_video.py plan "Plan of Saint-Petersburg by Musnitsky, 1868.jpg"
 ```
 
-Changes to the plan: colours softened; in the small copy, the noise of its compression removed from the centre.
+Changes to the plan: colours softened.
 
 ## Licence
 
