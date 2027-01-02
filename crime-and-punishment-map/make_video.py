@@ -22,6 +22,7 @@ WORK = OUT + "/work" + SUFFIX; LAYERS = WORK + "/layers"       # everything in o
 W, H, FPS = 1920, 1080, 30
 PANEL, PANEL0 = 830, 700                                       # the white caption strip starts here (PANEL0 under the title)
 RED, GREY = (36, 36, 179), (88, 74, 62)                        # blue, green, red
+TOP, SIDE = 24, 40                                               # the space above and beside a picture
 DOT = 13                                                       # radius of the circle that marks a place
 NAMES_FROM = 2600                                              # street names show when the view is narrower than this, in metres
 PARTS = ["I", "II", "III", "IV", "V", "VI"]
@@ -144,15 +145,19 @@ class Video:
         return v.index[name]
     def until(v, q, s): return v.shots[v.find(q["until"], s)]["end"] if "until" in q else s["end"]
     def camera_keys(v):
-        """A view is [latitude, longitude, metres from left to right]. The camera goes there at the start of the shot, then hardly moves."""
-        as_view = lambda q: (px(q[0], q[1]), q[2] * METRE); c, w = as_view(v.d["title_view"]); v.cam = [(0., c, w), (v.ts - .6, c, w * .975)]
+        """A view is [latitude, longitude, metres from left to right]. The camera goes there at the start of the shot, then hardly moves.
+        Beside a picture, the middle of the view is the middle of the map that stays free."""
+        def as_view(q, s={}):
+            p = s.get("photo", [None])[0]; off = (card(p)[1] + 24 + SIDE) / 2 * (-1 if p.get("side") == "left" else 1) if p else 0
+            return px(q[0], q[1]) + np.array([off / W * q[2] * METRE, 0]), q[2] * METRE
+        c, w = as_view(v.d["title_view"]); v.cam = [(0., c, w), (v.ts - .6, c, w * .975)]
         for s in v.shots:
             if s.get("view"):
-                c, w = as_view(s["view"]); far = zoomlength(v.cam[-1][1], v.cam[-1][2], c, w); sec = s.get("camera_seconds", min(.62 * s["seconds"], max(1.5, 1.1 + .9 * far))); t0 = max(v.cam[-1][0], s["start"] - .25)
+                c, w = as_view(s["view"], s); far = zoomlength(v.cam[-1][1], v.cam[-1][2], c, w); sec = s.get("camera_seconds", min(.62 * s["seconds"], max(1.5, 1.1 + .9 * far))); t0 = max(v.cam[-1][0], s["start"] - .25)
                 if t0 > v.cam[-1][0] + .01: v.cam.append((t0, v.cam[-1][1], v.cam[-1][2] * .997))
                 v.cam.append((t0 + sec, c, w))
             if s.get("view_end"):
-                c, w = as_view(s["view_end"]); v.cam.append((s["end"] - .5, c, w))
+                c, w = as_view(s["view_end"], s); v.cam.append((s["end"] - .5, c, w))
         v.cam.append((v.end, v.cam[-1][1], v.cam[-1][2] * .985))
     def camera(v, t):
         for (t0, c0, w0), (t1, c1, w1) in zip(v.cam, v.cam[1:]):
@@ -195,6 +200,11 @@ def photo(name, commons=None):
         if cv2.imdecode(np.frombuffer(data, np.uint8), 1) is None: stop(f"“{name}” is not a picture that can be used.")
         open(path, "wb").write(data)
     im = cv2.imdecode(np.fromfile(path, np.uint8), 1); return im if im is not None else stop(f"the picture “{name}” cannot be read.")
+def card(c):
+    """A picture cut to its crop, and the width it gets in the video: as large as the map allows, or "width"."""
+    im = photo(c["file"], c.get("commons")); h_, w_ = im.shape[:2]; x0, y0, x1, y1 = c.get("crop", (0, 0, 1, 1)); im = im[int(y0 * h_):int(y1 * h_), int(x0 * w_):int(x1 * w_)]
+    if not im.size: stop(f"the crop of “{c['file']}” leaves nothing. It is left, top, right, bottom, each between 0 and 1.")
+    return im, int(min(c.get("width", 1040), (PANEL - c.get("top", TOP) - 92) * im.shape[1] / im.shape[0]))
 def closing(d, v):
     cap = lambda s: '<p style="margin-bottom:10px">' + s + "</p>"; credits_ = dict.fromkeys(markup(tr(c["credit"]).rstrip(".")) for c in v.cards)
     return ('<div class="abs" id="fit" style="left:120px;top:54px;width:1680px;font-size:28px;line-height:1.36">\n <div class="h" style="font-size:54px;padding-bottom:6px;margin-bottom:18px">' + tr("Sources") + '</div>\n ' + "\n ".join(cap(markup(tr(s))) for s in d["closing"]["sources"])
@@ -223,9 +233,7 @@ def layers(v):
         if q.get("kind", "street") not in look: stop(f"the kind of “{q['name']}” can be {', '.join(look)}.")
         small[q["key"]] = f'<div class="turn" style="display:inline-block;transform:rotate({-q["angle"]}deg);white-space:nowrap;line-height:1.1;{look[q.get("kind", "street")]};{halo("rgba(255,255,255,.95)")}">{markup(tr(q["name"]))}</div>'
     for c in v.cards:
-        im = photo(c["file"], c.get("commons")); h_, w_ = im.shape[:2]; x0, y0, x1, y1 = c.get("crop", (0, 0, 1, 1)); im = im[int(y0 * h_):int(y1 * h_), int(x0 * w_):int(x1 * w_)]
-        if not im.size: stop(f"the crop of “{c['file']}” leaves nothing. It is left, top, right, bottom, each between 0 and 1.")
-        ar = im.shape[0] / im.shape[1]; w = int(min(c.get("width", 620), (PANEL - c.get("top", 48) - 130) / ar)); im = cv2.resize(im, (w, round(w * ar)), interpolation=cv2.INTER_AREA if w < im.shape[1] else cv2.INTER_CUBIC)
+        im, w = card(c); ar = im.shape[0] / im.shape[1]; im = cv2.resize(im, (w, round(w * ar)), interpolation=cv2.INTER_AREA if w < im.shape[1] else cv2.INTER_CUBIC)
         b64 = base64.b64encode(cv2.imencode(".png", im)[1].tobytes()).decode()
         small[c["key"]] = f'<div style="padding:10px;background:#f8f9fa;border:2px solid #a2a9b1;width:{w + 24}px"><img src="data:image/png;base64,{b64}" style="display:block;width:{w}px"><div style="font-size:27px;line-height:1.25;padding:8px 2px 0">{markup(tr(c["caption"]))}</div></div>'
     css = font_css() + CSS; known = json.load(open(LAYERS + "/made.json")) if os.path.exists(LAYERS + "/made.json") else {}; made = {k: hashlib.sha1((css + x).encode()).hexdigest() for k, x in (full | small).items() if x}
@@ -287,8 +295,8 @@ class Film:
         for q in v.cards:
             a = min(ease((t - q["on"]) / .7), 1 - ease((t - q["off"] + .1) / .5))
             if a > 0:
-                h_, w_ = s.get(q["key"])[0].shape[:2]; k = .6 + .4 * a if q["frm"] is not None else 1; x = 56 if q.get("side") == "left" else W - 56 - w_
-                y = q.get("top", 48) if q["slot"] == 0 else 48 + 24 + max(s.get(o["key"])[0].shape[0] for o in v.cards if o["shot"] == q["shot"] and o["slot"] == 0); m = np.array([x + w_ / 2, min(y, PANEL - 14 - h_) + h_ / 2])
+                h_, w_ = s.get(q["key"])[0].shape[:2]; k = .6 + .4 * a if q["frm"] is not None else 1; x = SIDE if q.get("side") == "left" else W - SIDE - w_
+                y = q.get("top", TOP) if q["slot"] == 0 else TOP + 24 + max(s.get(o["key"])[0].shape[0] for o in v.cards if o["shot"] == q["shot"] and o["slot"] == 0); m = np.array([x + w_ / 2, min(y, PANEL - 14 - h_) + h_ / 2])
                 m = scr(q["frm"]) + (m - scr(q["frm"])) * a if q["frm"] is not None else m; cards.append((q["key"], m[0] - w_ * k / 2, m[1] - h_ * k / 2, w_ * k, h_ * k, a, k))
         def label(n, p, side, al, r=0, d=(0, 0), always=False):
             h_, w_ = s.get(n)[0].shape[:2]

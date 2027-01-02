@@ -11,6 +11,7 @@
 #   caption     the large text. *words between asterisks* become italic.
 #   source      the small text under it
 #   view        where the camera goes: latitude, longitude, and the width of the view in metres. Without it, the camera stays.
+#               Beside a picture, the point is put in the middle of the map that stays free.
 #   view_end    where the camera drifts to by the end of the shot
 #   places      a red circle with a name:
 #                   lat, lon    its position. "python make_video.py where 59.9258 30.3136" gives the pixel of the plan, and the other way round.
@@ -26,6 +27,7 @@
 #                   starts, seconds    when the line starts to be drawn in its shot, and how long that takes
 #   show        names of walks from earlier shots that are shown again
 #   photo       a picture in a [[shot.photo]] block below the shot. "file" is its name on Wikimedia Commons; a new one is downloaded by itself.
+#               It is shown as large as the map allows; "width" makes it narrower.
 
 title = "Saint Petersburg in *Crime and Punishment*"
 subtitle = "Raskolnikov’s walks on a plan of 1868"
@@ -56,6 +58,33 @@ street = [
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
+id = "area"
+part = "I"
+seconds = 10.0
+caption = "In the 1860s the area around the Haymarket was the city’s poorest and most crowded, with its worst slums."
+source = "S. J. Young, *Mapping St Petersburg*, after J. H. Bater (1976), pp. 166–207"
+view = [59.9338, 30.3160, 4300]
+places = [
+  { name = "Haymarket", below = "Sennaya Square", lat = 59.92702, lon = 30.31827, side = "right", until = "crowd", coordinates = "Middle of the square on the plan. Wikipedia: Sennaya Square" },
+  { name = "Winter Palace", below = "the tsar’s residence", lat = 59.9404, lon = 30.3138, side = "right", coordinates = "Wikipedia: Winter Palace" },
+]
+[[shot.photo]]
+file = "Perrot View of Sennaya Square 1841.jpg"
+caption = "The Haymarket in 1841, by Ferdinand Perrot"
+credit = "Haymarket in 1841: Ferdinand Perrot, public domain"
+starts = 1.6
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "crowd"
+part = "I"
+seconds = 9.0
+caption = "The novel speaks of a “working class population crowded in these streets and alleys in the heart of Petersburg”."
+source = "*Crime and Punishment*, part I, chapter 1"
+view = [59.9272, 30.3152, 1500]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
 id = "opening"
 part = "I"
 seconds = 10.0
@@ -79,28 +108,12 @@ part = "I"
 seconds = 7.6
 caption = "Dostoevsky’s widow later gave the full names: Stolyarny Lane and Kokushkin Bridge."
 source = "Notes by A. G. Dostoevskaya, 1907, in V. E. Kholshevnikov (1976), p. 389"
-
-# ----------------------------------------------------------------------------------------------------
-[[shot]]
-id = "area"
-part = "I"
-seconds = 10.0
-caption = "In the 1860s the area around the Haymarket was the city’s poorest and most crowded, with its worst slums."
-source = "S. J. Young, *Mapping St Petersburg*, after J. H. Bater (1976), pp. 166–207"
-view = [59.9338, 30.3150, 4300]
-places = [
-  { name = "Haymarket", below = "Sennaya Square", lat = 59.92702, lon = 30.31827, side = "right", until = "crowd", coordinates = "Middle of the square on the plan. Wikipedia: Sennaya Square" },
-  { name = "Winter Palace", below = "the tsar’s residence", lat = 59.9404, lon = 30.3138, side = "right", coordinates = "Wikipedia: Winter Palace" },
-]
-
-# ----------------------------------------------------------------------------------------------------
-[[shot]]
-id = "crowd"
-part = "I"
-seconds = 9.0
-caption = "The novel speaks of a “working class population crowded in these streets and alleys in the heart of Petersburg”."
-source = "*Crime and Punishment*, part I, chapter 1"
-view = [59.9272, 30.3152, 1500]
+view = [59.92665, 30.3120, 1000]
+[[shot.photo]]
+file = "Stolyarny Lane SPB 01.jpg"
+caption = "Stolyarny Lane in 2014"
+credit = "Stolyarny Lane: Florstein, CC BY-SA 4.0"
+starts = 1.8
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
@@ -109,11 +122,12 @@ part = "I"
 seconds = 8.0
 caption = "The 16 houses of Stolyarny Lane held 18 taverns and drinking houses, a newspaper reported in 1865."
 source = "*Peterburgsky Listok*, 1865, in E. P. Sarukhanyan (1972), p. 169"
-view = [59.92732, 30.3154, 1000]
+view = [59.92705, 30.3119, 1000]
 [[shot.photo]]
-file = "Stolyarny Lane SPB 01.jpg"
-caption = "Stolyarny Lane in 2014"
-credit = "Stolyarny Lane: Florstein, CC BY-SA 4.0"
+file = "Karazin2.jpg"
+caption = "A tavern in the novel. Illustration by Nikolay Karazin, 1893"
+credit = "Illustrations: Nikolay Karazin, 1893, public domain"
+starts = 1.4
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
@@ -134,7 +148,7 @@ part = "I"
 seconds = 9.4
 caption = "The pawnbroker lives in “a huge house” by the canal, “exactly seven hundred and thirty” steps from his gate."
 source = "*Crime and Punishment*, part I, chapter 1"
-view = [59.92622, 30.3104, 1500]
+view = [59.9262, 30.3057, 2050]
 places = [
   { name = "Raskolnikov’s house", below = "traditional address", lat = 59.92796, lon = 30.3114, side = "above", until = "detour", coordinates = "Corner of Stolyarny Lane and Srednyaya Meshchanskaya Street, as in Wikipedia: Дом Раскольникова" },
   { name = "Pawnbroker’s house", below = "most accepted address", lat = 59.92459, lon = 30.30313, side = "left", until = "addresses", coordinates = "Wikipedia: Дом старухи-процентщицы (59.92472, 30.30306), moved onto the building on the plan" },
@@ -143,7 +157,7 @@ places = [
 file = "Екатерининский канал Ф. Ф. Баганца.jpg"
 caption = "The canal in the early 1860s, by Fyodor Baganz"
 credit = "Canal: watercolour by Fyodor Baganz, early 1860s, public domain"
-width = 560
+width = 820
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
@@ -188,14 +202,15 @@ part = "I"
 seconds = 10.0
 caption = "Later, going home by the Haymarket, out of his way, he hears that she will be alone at seven the next evening."
 source = "*Crime and Punishment*, part I, chapter 5"
-view = [59.9268, 30.3188, 1300]
+view = [59.9270, 30.3144, 1500]
 places = [
   { name = "Haymarket", below = "Sennaya Square", lat = 59.92702, lon = 30.31827, side = "left", coordinates = "Middle of the square on the plan. Wikipedia: Sennaya Square" },
 ]
 [[shot.photo]]
-file = "Perrot View of Sennaya Square 1841.jpg"
-caption = "The Haymarket in 1841, by Ferdinand Perrot"
-credit = "Haymarket in 1841: Ferdinand Perrot, public domain"
+file = "Bryullov A Sennaya Square 1822 cropped.jpg"
+crop = [0, 0.16, 1, 1]
+caption = "The Haymarket around 1822, by Alexander Brullov"
+credit = "Haymarket around 1822: Alexander Brullov, public domain"
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
@@ -243,7 +258,7 @@ part = "I"
 seconds = 8.0
 caption = "Most researchers place the murder in this house. Four other addresses have been proposed."
 source = "B. N. Tikhomirov (2016), pp. 61–74"
-view = [59.9253, 30.3070, 1000]
+view = [59.9250, 30.3034, 1100]
 [[shot.photo]]
 file = "Грибоедова 104.jpg"
 caption = "Griboyedov Canal Embankment 104, in 2015"
@@ -257,7 +272,7 @@ part = "II"
 seconds = 9.2
 caption = "After the murder, on Voznesensky Bridge, he sees a woman throw herself into the canal. She is pulled out alive."
 source = "*Crime and Punishment*, part II, chapter 6"
-view = [59.9264, 30.3112, 1000]
+view = [59.9264, 30.3080, 1000]
 places = [
   { name = "Voznesensky Bridge", lat = 59.92649, lon = 30.30796, side = "left", until = "street-singers", coordinates = "Wikipedia: Вознесенский мост (Санкт-Петербург)" },
 ]
@@ -286,12 +301,11 @@ part = "V"
 seconds = 8.6
 caption = "Near the same bridge, the widowed Katerina Ivanovna makes her children sing and dance for money."
 source = "*Crime and Punishment*, part V, chapter 5"
-view = [59.9264, 30.3112, 1000]
+view = [59.9264, 30.3080, 1000]
 [[shot.photo]]
 file = "Karazin3.jpg"
 caption = "Illustration by Nikolay Karazin, 1893"
-credit = "Illustration: Nikolay Karazin, 1893, public domain"
-width = 520
+credit = "Illustrations: Nikolay Karazin, 1893, public domain"
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
@@ -300,7 +314,7 @@ part = "VI"
 seconds = 9.0
 caption = "Raskolnikov kneels in the middle of the Haymarket and kisses the earth, as Sonya told him to."
 source = "*Crime and Punishment*, part VI, chapter 8"
-view = [59.9268, 30.3200, 1100]
+view = [59.9268, 30.3190, 1100]
 places = [
   { name = "Haymarket", below = "Sennaya Square", lat = 59.92702, lon = 30.31827, side = "left", coordinates = "Middle of the square on the plan. Wikipedia: Sennaya Square" },
 ]
