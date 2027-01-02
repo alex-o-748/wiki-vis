@@ -1,0 +1,575 @@
+# THE VIDEO. Everything a viewer sees is listed here, in order: places, journeys, captions, sources and pictures.
+#
+# After a change, run one of these in this folder (README.md explains what to install):
+#     python make_video.py preview        a picture with one frame of every shot, in about a minute
+#     python make_video.py                the finished video, in several minutes
+#
+# A shot is a block that starts with [[shot]]. To leave a shot out, delete its block. To change the order, move whole blocks.
+#   id          a short name for the shot. It is not shown.
+#   year        one of the "years" below. It is marked at the bottom right. Leave it out when a shot is about the whole novel.
+#   seconds     how long the shot lasts. The script says when this is too short for the caption.
+#   caption     the large text. *words between asterisks* become italic.
+#   source      the small text under it
+#   view        where the camera goes: latitude, longitude, and the width of the view in KILOMETRES.
+#               About 3000 shows Europe, 300 a battlefield, 10 a whole city, 5 a quarter. Without it, the camera stays.
+#   view_end    where the camera drifts to by the end of the shot
+#   plan        which plan of Moscow is shown from here on: "1805" or "1813"
+#   places      a red circle with a name:
+#                   lat, lon    are on today's map. On a city the script moves the place to where the old plan draws it.
+#                   side        where the name stands: "right" (usual), "left", "above" or "below"
+#                   below       a second, smaller line under the name
+#                   quiet       true: a small name and a grey circle, for places that only help to find the way
+#                   hidden      true: only the circle is shown
+#                   chapters    a number of chapters. The circle gets larger with it. "army = true" makes it blue.
+#                   until       the last shot in which the place is shown. Without it, the place goes when its own shot ends.
+#   routes      a line, drawn from the first point to the last:
+#                   style       "journey" (red), "walk" (red, with sharp corners, for streets), "army" and "retreat" (a band as wide as the army is large),
+#                               "dashes" (grey: a distance, or what the novel passes over) or "street" (wide and pale: a street that is pointed out)
+#                   points      latitude and longitude of every point
+#                   men         for an army: thousands of men at every point. The band is as wide as the army is large; without this line it has one width.
+#                   straight    true: straight lines, because the novel does not say which way they went
+#                   starts, seconds    when the line starts to be drawn in its shot, and how long that takes
+#                   label, label_at, label_side    a name for the line, and where it stands
+#   show        names of routes from earlier shots that are shown again
+#   photo       a picture in a [[shot.photo]] block below the shot. "file" is its name in the photos folder, "commons" its name on Wikimedia Commons.
+#                   crop        the part that is used: left, top, right, bottom, each between 0 and 1
+
+title = "*War and Peace* on the map"
+subtitle = "The two capitals and the battlefields of Leo Tolstoy’s novel"
+file_name = "War_and_Peace_on_the_map"
+title_seconds = 5.0
+closing_seconds = 10.0
+title_view = [54.6, 23.0, 3600]
+years = ["1805", "1807", "1809", "1811", "1812", "1813"]
+
+# ----------------------------------------------------------------------------------------------------
+# Names written on the maps. They show when the camera is at the right distance, and give way to the names of places.
+# "views" is the narrowest and the widest view, in kilometres, in which a name is shown. "angle" is in degrees, counter-clockwise.
+name = [
+  { name = "Baltic Sea", kind = "sea", lat = 56.3, lon = 18.7, angle = 55, views = [900, 3600] },
+  { name = "Black Sea", kind = "sea", lat = 43.6, lon = 34.0, views = [1500, 3600] },
+  { name = "North Sea", kind = "sea", lat = 56.2, lon = 3.4, views = [2300, 3600] },
+  { name = "RUSSIA", kind = "country", lat = 58.4, lon = 35.4, views = [2300, 3600] },
+  { name = "AUSTRIA", kind = "country", lat = 47.2, lon = 18.6, views = [1500, 3600] },
+  { name = "PRUSSIA", kind = "country", lat = 52.9, lon = 14.4, views = [1500, 3600] },
+  { name = "FRANCE", kind = "country", lat = 47.0, lon = 2.6, views = [1500, 3600] },
+  { name = "Danube", kind = "water", lat = 47.86, lon = 17.75, angle = -14, views = [200, 700] },
+  { name = "Niemen", kind = "water", lat = 55.13, lon = 22.75, angle = -6, views = [300, 900] },
+
+  { name = "Neva", kind = "water", lat = 59.9372, lon = 30.2912, angle = 25, views = [4, 13] },
+  { name = "Neva", kind = "water", lat = 59.9468, lon = 30.3275, angle = 25, views = [4, 22] },
+  { name = "Nevsky Prospekt", lat = 59.9327, lon = 30.3412, angle = -13, views = [4, 22] },
+  { name = "Vasilyevsky Island", kind = "area", lat = 59.9443, lon = 30.2700, views = [5, 13] },
+  { name = "Winter Palace", lat = 59.9404, lon = 30.3138, views = [4, 22] },
+  { name = "Fontanka", kind = "water", lat = 59.9255, lon = 30.3328, angle = 38, views = [4, 8] },
+
+  { name = "Kremlin", kind = "area", lat = 55.7512, lon = 37.6176, views = [3, 14] },
+  { name = "Moskva", kind = "water", lat = 55.7257, lon = 37.5930, angle = 61, views = [4, 13] },
+  { name = "Moskva", kind = "water", lat = 55.7478, lon = 37.6180, angle = 12, views = [3, 7] },
+  { name = "Povarskaya", lat = 55.7548, lon = 37.5939, angle = -33, views = [3, 7.5] },
+  { name = "Arbat", lat = 55.7495, lon = 37.5903, angle = 30, views = [3, 7.5] },
+  { name = "Vozdvizhenka", lat = 55.7528, lon = 37.6071, angle = -10, views = [3, 6] },
+  { name = "Prechistenka", lat = 55.7414, lon = 37.5943, angle = 37, views = [3, 8] },
+  { name = "Tverskaya", lat = 55.7604, lon = 37.6078, angle = -59, views = [3, 8] },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "capitals"
+seconds = 9.0
+caption = "*War and Peace* moves between Russia’s two capitals, Petersburg and Moscow, and the battlefields of the wars with Napoleon."
+source = "Quotations: translation by Louise and Aylmer Maude. Dates: Old Style, as in the novel, 12 days behind the Western calendar."
+view = [54.9, 25.0, 3300]
+places = [
+  { name = "Saint Petersburg", below = "the tsar’s residence", lat = 59.9375, lon = 30.3086, side = "left" },
+  { name = "Moscow", below = "the old capital", lat = 55.7558, lon = 37.6178 },
+  { name = "Austerlitz", below = "1805", lat = 49.1281, lon = 16.7625, side = "left" },
+  { name = "Borodino", below = "1812", lat = 55.5269, lon = 35.8211, side = "left" },
+]
+
+[[shot]]
+id = "soiree"
+year = "1805"
+seconds = 9.5
+caption = "It opens in July 1805 at a Petersburg party, with talk of war. We never learn where in the city."
+source = "Vol. I, part 1, ch. 1"
+view = [59.9440, 30.3220, 9]
+
+[[shot]]
+id = "povarskaya"
+year = "1805"
+seconds = 9.5
+caption = "Moscow has addresses. The Rostovs’ house on Povarskaya, one of its aristocratic streets, is “so well known to all Moscow”."
+source = "Vol. I, part 1, ch. 10; V. Belinsky, “Petersburg and Moscow” (1845)"
+view = [55.7530, 37.5990, 5.6]
+places = [ { name = "The Rostovs", below = "Povarskaya Street", lat = 55.7573, lon = 37.5883, side = "left", coordinates = "Povarskaya 52, by tradition. The novel names only the street" } ]
+routes = [ { name = "povarskaya", style = "street", points = [[55.7586, 37.5856], [55.7573, 37.5879], [55.7554, 37.5924], [55.7536, 37.5970], [55.7524, 37.6008]], seconds = 1.6 } ]
+[[shot.photo]]
+file = "rostovs-house.jpg"
+commons = "Москва. Усадьба графини Н.М.Соллогуб (Дом Ростовых) на Поварской. 1900-егг ГИМ e1.jpg"
+crop = [0.015, 0.05, 0.985, 0.97]
+caption = "The house that tradition calls the Rostovs’, early 1900s"
+credit = "House on Povarskaya, 1900s: unknown author, State Historical Museum, public domain"
+place = "The Rostovs"
+
+[[shot]]
+id = "to-war"
+year = "1805"
+seconds = 9.5
+caption = "By October Nikolai Rostov and Andrei Bolkonsky are with the army at Braunau in Austria, some 1,900 km from Moscow."
+source = "Vol. I, part 1, ch. 25 and 28; part 2, ch. 1–4. The way is not described"
+view = [54.7, 24.0, 3500]
+places = [
+  { name = "Petersburg", lat = 59.9375, lon = 30.3086, side = "left" },
+  { name = "Moscow", lat = 55.7558, lon = 37.6178 },
+  { name = "Bald Hills", below = "the Bolkonskys’ estate (fictional)", lat = 54.89, lon = 33.02, side = "left", coordinates = "Fictional. 60 versts beyond Smolensk, 3 versts from the Moscow road (volume III, part 2, chapter 4)" },
+  { name = "Braunau", lat = 48.2583, lon = 13.0353, side = "right", until = "schongraben" },
+]
+routes = [
+  { name = "Nikolai to the war", style = "journey", straight = true, points = [[55.7558, 37.6178], [48.2583, 13.0353]], label = "Nikolai", label_at = [53.6, 32.5], label_side = "right" },
+  { name = "Andrei to the war", style = "journey", straight = true, points = [[59.9375, 30.3086], [54.89, 33.02], [48.2583, 13.0353]], label = "Andrei", label_at = [57.3, 31.8], label_side = "left" },
+]
+
+[[shot]]
+id = "schongraben"
+year = "1805"
+seconds = 10.0
+caption = "At Schöngrabern “four thousand hungry, exhausted men” hold up the French. Captain Tushin’s forgotten battery sets the village on fire."
+source = "Vol. I, part 2, ch. 14–21"
+view = [48.55, 16.1, 560]
+places = [
+  { name = "Vienna", lat = 48.2083, lon = 16.3725, quiet = true, side = "below", until = "austerlitz" },
+  { name = "Schöngrabern", lat = 48.6142, lon = 16.0197, side = "above", until = "austerlitz" },
+]
+routes = [ { name = "the retreat of 1805", style = "journey", points = [[48.2583, 13.0353], [48.17, 13.9], [48.2167, 14.475], [48.17, 15.1], [48.4108, 15.6103], [48.6142, 16.0197]], label = "Kutuzov’s army", label_at = [48.19, 14.1], label_side = "below", until = "austerlitz" } ]
+[[shot.photo]]
+file = "tushins-battery.jpg"
+commons = "Artillery battery of Captain Tushin at the Battle of Schöngrabern.jpg"
+crop = [0.02, 0.08, 0.98, 0.92]
+caption = "Tushin’s battery, by Nikolai Karazin, 1893"
+credit = "Tushin’s battery and the death of Petya Rostov: N. N. Karazin, 1893, public domain"
+place = "Schöngrabern"
+
+[[shot]]
+id = "austerlitz"
+year = "1805"
+seconds = 10.0
+caption = "At Austerlitz Andrei lies wounded under “the lofty sky”. Beside it Napoleon, his hero, seems a “small, insignificant creature”."
+source = "Vol. I, part 3, ch. 16 and 19"
+view = [49.0, 17.35, 380]
+places = [
+  { name = "Olmütz", lat = 49.5939, lon = 17.2508, quiet = true },
+  { name = "Austerlitz", below = "20 November", lat = 49.1281, lon = 16.7625, side = "below" },
+]
+routes = [ { name = "to Austerlitz", style = "journey", points = [[48.6142, 16.0197], [48.8556, 16.0488], [49.1925, 16.6083], [49.2775, 16.9989], [49.5939, 17.2508], [49.33, 17.13], [49.1281, 16.7625]] } ]
+[[shot.photo]]
+file = "austerlitz.jpg"
+commons = "Austerlitz-lejeune.jpg"
+caption = "The field on the eve of the battle, by Louis-François Lejeune, 1808"
+credit = "Austerlitz: Louis-François Lejeune, 1808, public domain"
+place = "Austerlitz"
+
+[[shot]]
+id = "tilsit"
+year = "1807"
+seconds = 10.0
+caption = "At Tilsit the tsar treats Napoleon “as an equal”. “Then why those severed arms and legs and those dead men?” thinks Nikolai."
+source = "Vol. II, part 2, ch. 21"
+view = [54.8, 23.2, 560]
+places = [
+  { name = "Friedland", below = "defeat in June", lat = 54.4333, lon = 21.0333, side = "below" },
+  { name = "Tilsit", below = "the emperors meet, 13 June", lat = 55.0808, lon = 21.8864, side = "left" },
+]
+[[shot.photo]]
+file = "tilsit.jpg"
+commons = "Наполеон и Александр в Тильзите.jpeg"
+crop = [0.02, 0.08, 0.975, 0.91]
+caption = "The two emperors on the Niemen, by Alexei Kivshenko, 1893"
+credit = "Tilsit: A. D. Kivshenko, 1893, public domain"
+place = "Tilsit"
+
+[[shot]]
+id = "ball"
+year = "1809"
+seconds = 10.5
+caption = "On New Year’s Eve Natasha goes to her first great ball, in a mansion on the English Quay. There she dances with Andrei."
+source = "Vol. II, part 3, ch. 14–17. The way is not described"
+view = [59.9440, 30.3365, 10.5]
+places = [
+  { name = "Taurida Gardens", lat = 59.9458, lon = 30.3747, side = "left", nudge = [0, -34], until = "five-places" },
+  { name = "English Quay", lat = 59.9344, lon = 30.2922, side = "left", until = "five-places" },
+]
+routes = [ { name = "to the ball", style = "journey", straight = true, points = [[59.9458, 30.3747], [59.9344, 30.2922]], seconds = 4.5 } ]
+[[shot.photo]]
+file = "first-ball.jpg"
+commons = "Ростова пастернак.jpeg"
+crop = [0.06, 0.12, 0.95, 0.86]
+caption = "By Leonid Pasternak, 1893"
+credit = "Natasha’s first ball, Andrei at Mytishchi and the shooting of the prisoners: L. O. Pasternak, 1893, public domain"
+side = "left"
+width = 350
+[[shot.photo]]
+file = "english-quay.jpg"
+commons = "Paterssen View of English Embankment from Vasilyevsky Island part1 1799.jpg"
+caption = "The English Quay across the Neva in 1799"
+credit = "English Quay: Benjamin Patersen, 1799, public domain"
+width = 440
+
+[[shot]]
+id = "five-places"
+seconds = 10.0
+caption = "The Petersburg scenes name only five places in the city. The Neva, Nevsky Prospekt and the Winter Palace are never named."
+source = "Counted in the whole text of the novel, in Russian and in the Maude translation"
+view = [59.9480, 30.3300, 19.5]
+places = [
+  { name = "Horse Guards’ barracks", below = "Pierre’s drinking party", lat = 59.9171, lon = 30.3108, side = "left", coordinates = "No. 58 on the plan of 1804" },
+  { name = "Moyka", below = "the policeman tied to a bear", lat = 59.9307, lon = 30.3091, side = "below" },
+  { name = "Stone Island", below = "the tsar’s palace", lat = 59.9797, lon = 30.3044, side = "right", coordinates = "Wikipedia: Kamenny Island Palace" },
+]
+
+[[shot]]
+id = "fifty-places"
+seconds = 10.0
+caption = "In Moscow the novel names more than fifty streets, squares, churches, gates and bridges, most of them in the story of 1812."
+source = "Counted in the whole text of the novel, in Russian and in the Maude translation"
+view = [55.7525, 37.6120, 12.5]
+places = [
+  { name = "Kremlin", lat = 55.7517, lon = 37.6176, hidden = true },
+  { name = "Ivan the Great Bell Tower", lat = 55.7508, lon = 37.6181, hidden = true },
+  { name = "Assumption Cathedral", lat = 55.7510, lon = 37.6169, hidden = true },
+  { name = "Troitskaya Gate", lat = 55.7521, lon = 37.6147, hidden = true },
+  { name = "Kutafya Gate", lat = 55.7523, lon = 37.6135, hidden = true },
+  { name = "Borovitskaya Gate", lat = 55.7495, lon = 37.6132, hidden = true },
+  { name = "Red Square", lat = 55.7539, lon = 37.6208, hidden = true },
+  { name = "Lobnoye Mesto", lat = 55.7533, lon = 37.6225, hidden = true },
+  { name = "Saint Basil’s Cathedral", lat = 55.7525, lon = 37.6231, hidden = true },
+  { name = "Iverskaya Chapel", lat = 55.7556, lon = 37.6180, hidden = true },
+  { name = "Gostiny Dvor", lat = 55.7536, lon = 37.6256, hidden = true },
+  { name = "Ilyinka", lat = 55.7550, lon = 37.6261, hidden = true },
+  { name = "Varvarka", lat = 55.7528, lon = 37.6281, hidden = true },
+  { name = "Nikolskaya", lat = 55.7577, lon = 37.6235, hidden = true },
+  { name = "Okhotny Ryad", lat = 55.7577, lon = 37.6166, hidden = true },
+  { name = "Mokhovaya", lat = 55.7545, lon = 37.6120, hidden = true },
+  { name = "Vozdvizhenka", lat = 55.7528, lon = 37.6065, hidden = true },
+  { name = "Znamenka", lat = 55.7503, lon = 37.6044, hidden = true },
+  { name = "Arbat Square", lat = 55.7519, lon = 37.6011, hidden = true },
+  { name = "Arbat", lat = 55.7492, lon = 37.5886, hidden = true },
+  { name = "Saint Nicholas on the Arbat", lat = 55.7507, lon = 37.5951, hidden = true },
+  { name = "Old Konyushennaya", lat = 55.7481, lon = 37.5939, hidden = true },
+  { name = "Sivtsev Vrazhek", lat = 55.7468, lon = 37.5915, hidden = true },
+  { name = "Povarskaya", lat = 55.7557, lon = 37.5915, hidden = true },
+  { name = "Nikitskaya", lat = 55.7572, lon = 37.6010, hidden = true },
+  { name = "Nikitsky Boulevard", lat = 55.7553, lon = 37.5996, hidden = true },
+  { name = "Prechistensky Boulevard", lat = 55.7486, lon = 37.6019, hidden = true },
+  { name = "Tverskoy Boulevard", lat = 55.7608, lon = 37.6005, hidden = true },
+  { name = "Tverskaya", lat = 55.7627, lon = 37.6085, hidden = true },
+  { name = "Petrovka", lat = 55.7638, lon = 37.6165, hidden = true },
+  { name = "English Club", lat = 55.7668, lon = 37.6130, hidden = true },
+  { name = "Lubyanka", lat = 55.7610, lon = 37.6275, hidden = true },
+  { name = "Myasnitskaya", lat = 55.7638, lon = 37.6360, hidden = true },
+  { name = "Maroseyka", lat = 55.7578, lon = 37.6361, hidden = true },
+  { name = "Pokrovka", lat = 55.7603, lon = 37.6492, hidden = true },
+  { name = "Foundling Hospital", lat = 55.7497, lon = 37.6367, hidden = true },
+  { name = "Moskvoretsky Bridge", lat = 55.7485, lon = 37.6240, hidden = true },
+  { name = "Yauza Bridge", lat = 55.7488, lon = 37.6453, side = "right" },
+  { name = "Kamenny Bridge", lat = 55.7467, lon = 37.6122, hidden = true },
+  { name = "Bolotnaya Square", lat = 55.7455, lon = 37.6190, hidden = true },
+  { name = "Ordynka", lat = 55.7378, lon = 37.6244, side = "right" },
+  { name = "Kaluga Street", lat = 55.7290, lon = 37.6125, hidden = true },
+  { name = "Crimean Ford", lat = 55.7339, lon = 37.5989, hidden = true },
+  { name = "Zubov Rampart", lat = 55.7388, lon = 37.5862, hidden = true },
+  { name = "Virgin’s Field", lat = 55.7313, lon = 37.5707, side = "left" },
+  { name = "Khamovniki", lat = 55.7294, lon = 37.5839, hidden = true },
+  { name = "Podnovinsky Boulevard", lat = 55.7531, lon = 37.5836, hidden = true },
+  { name = "Kudrino", lat = 55.7588, lon = 37.5844, hidden = true },
+  { name = "Presnya", lat = 55.7616, lon = 37.5712, hidden = true },
+  { name = "Patriarch’s Ponds", lat = 55.7639, lon = 37.5919, hidden = true },
+  { name = "Sadovaya", lat = 55.7740, lon = 37.6080, hidden = true },
+  { name = "Carriage Row", lat = 55.7719, lon = 37.6110, hidden = true },
+  { name = "Sukharev Tower", lat = 55.7728, lon = 37.6322, side = "right" },
+  { name = "Dorogomilov Bridge", lat = 55.7453, lon = 37.5733, hidden = true },
+  { name = "Dorogomilov Gate", lat = 55.7467, lon = 37.5548, side = "left" },
+  { name = "Three Hills Gate", lat = 55.7635, lon = 37.5624, side = "left" },
+  { name = "Razgulyay", lat = 55.7697, lon = 37.6700, hidden = true },
+  { name = "Rogozhskaya Gate", lat = 55.7466, lon = 37.6800, hidden = true },
+  { name = "Slobodskoy Palace", lat = 55.7658, lon = 37.6845, side = "below" },
+]
+
+[[shot]]
+id = "quarter"
+year = "1811"
+seconds = 10.5
+caption = "The families live a kilometre apart, in the old nobles’ quarter. In Moscow Pierre feels “at home”, “as in an old dressing gown”."
+source = "Vol. II, part 5, ch. 1, 6, 7; V. Belinsky (1845); P. Kropotkin, *Memoirs* (1899), p. 2"
+view = [55.7525, 37.5965, 4.8]
+routes = [
+  { name = "distance 1", style = "dashes", straight = true, points = [[55.7573, 37.5883], [55.7530, 37.6051]], label = "about 1 km", label_at = [55.7556, 37.5975], label_side = "above", starts = 3.4, seconds = 1.2 },
+  { name = "distance 2", style = "dashes", straight = true, points = [[55.7530, 37.6051], [55.7481, 37.5938]], label = "about 1 km", label_at = [55.7499, 37.6007], label_side = "right", starts = 4.4, seconds = 1.2 },
+  { name = "distance 3", style = "dashes", straight = true, points = [[55.7481, 37.5938], [55.7573, 37.5883]], label = "about 1 km", label_at = [55.7527, 37.5908], label_side = "left", starts = 5.4, seconds = 1.2 },
+]
+places = [
+  { name = "The Rostovs", below = "Povarskaya", lat = 55.7573, lon = 37.5883, side = "left", coordinates = "Povarskaya 52, by tradition. The novel names only the street" },
+  { name = "The Bolkonskys", below = "Vozdvizhenka", lat = 55.7530, lon = 37.6051, side = "right", coordinates = "Vozdvizhenka 9 (A. Vaskin, 2013). The novel names only the street" },
+  { name = "Natasha’s godmother", below = "Old Konyushennaya", lat = 55.7481, lon = 37.5938, side = "below", coordinates = "Middle of the lane. The novel names only the street", until = "troika" },
+]
+
+[[shot]]
+id = "troika"
+year = "1812"
+seconds = 10.5
+caption = "Early in 1812 Anatole Kuragin comes to carry off Natasha. His troika races round the quarter to her door, but the plan fails."
+source = "Vol. II, part 5, ch. 16–18"
+view = [55.7515, 37.5925, 4.6]
+routes = [ { name = "troika", style = "walk", points = [[55.7577, 37.5981], [55.7565, 37.5985], [55.7555, 37.5995], [55.7544, 37.6005], [55.7533, 37.6009], [55.7521, 37.6010], [55.7514, 37.5983], [55.7506, 37.5951], [55.7497, 37.5910], [55.7486, 37.5857], [55.7480, 37.5829], [55.7506, 37.5831], [55.7531, 37.5837], [55.7546, 37.5839], [55.7531, 37.5836], [55.7506, 37.5830], [55.7481, 37.5828], [55.7486, 37.5857], [55.7498, 37.5910], [55.7501, 37.5931], [55.7491, 37.5937], [55.7481, 37.5938]] } ]
+places = [
+  { name = "Nikitsky Boulevard", lat = 55.7577, lon = 37.5981, side = "right" },
+  { name = "Podnovinsky Boulevard", lat = 55.7546, lon = 37.5839, side = "left" },
+]
+
+[[shot]]
+id = "comet"
+year = "1812"
+seconds = 9.8
+caption = "Pierre, in love with Natasha, looks with joy at the comet that was “said to portend all kinds of woes”."
+source = "Vol. II, part 5, ch. 22"
+view = [55.7500, 37.6010, 4.4]
+places = [ { name = "Arbat Square", below = "the comet stands over Prechistensky Boulevard", lat = 55.7519, lon = 37.6011, side = "left" } ]
+routes = [ { name = "Prechistensky Boulevard", style = "street", points = [[55.7517, 37.6011], [55.7500, 37.6019], [55.7472, 37.6019], [55.7449, 37.6023]], seconds = 1.5 } ]
+[[shot.photo]]
+file = "comet.jpg"
+commons = "Comet of 1812.jpg"
+crop = [0.045, 0.015, 0.925, 0.945]
+caption = "The comet of 1811, in a French print of 1853"
+credit = "Comet: *Le Magasin pittoresque*, 1853, public domain"
+
+[[shot]]
+id = "niemen"
+year = "1812"
+seconds = 10.8
+caption = "On 12 June more than 400,000 men under Napoleon start to cross the Niemen. That evening the tsar is at a ball near Vilna."
+source = "Vol. III, part 1, ch. 1–3. Width of the band: number of men, after C. J. Minard (1869)"
+view = [55.3, 29.9, 1650]
+places = [
+  { name = "Niemen", below = "near Kovno", lat = 54.8972, lon = 23.8861, side = "left" },
+  { name = "Vilna", lat = 54.6872, lon = 25.2800, side = "below" },
+  { name = "Moscow", lat = 55.7558, lon = 37.6178, side = "right", quiet = true },
+]
+routes = [ { name = "to Smolensk", style = "army", points = [[54.8972, 23.8861], [54.6872, 25.2800], [55.1386, 27.6906], [55.1917, 30.2056], [54.7828, 32.0453]], men = [422, 400, 270, 175, 145], label = "Napoleon’s army", label_at = [55.6, 30.4], label_side = "above", until = "borodino" } ]
+
+[[shot]]
+id = "smolensk"
+year = "1812"
+seconds = 10.5
+caption = "Andrei once swore not to serve again, “not even if Bonaparte were here at Smolensk”. Now he marches past his own avenue."
+source = "Vol. II, part 2, ch. 11; vol. III, part 2, ch. 4–5"
+view = [55.0, 33.6, 420]
+places = [
+  { name = "Smolensk", below = "burned in August", lat = 54.7828, lon = 32.0453, side = "below" },
+  { name = "Bald Hills", below = "the Bolkonskys’ estate (fictional)", lat = 54.93, lon = 33.02, side = "above", nudge = [-70, 0], coordinates = "Fictional. 60 versts beyond Smolensk, 3 versts from the Moscow road (volume III, part 2, chapter 4)" },
+]
+routes = [
+  { name = "to Dorogobuzh", style = "army", points = [[54.7828, 32.0453], [54.87, 32.75], [54.9167, 33.3000]], men = [145, 145, 145], starts = 4.5, until = "borodino" },
+  { name = "Andrei’s regiment", style = "journey", points = [[54.7828, 32.0453], [54.87, 32.75], [54.9167, 33.3000], [55.2107, 34.2912]], starts = 3.2, label = "Andrei", label_at = [55.03, 34.18], label_side = "right", until = "borodino" },
+]
+
+[[shot]]
+id = "borodino"
+year = "1812"
+seconds = 10.5
+caption = "At Borodino Andrei is fatally wounded. Tolstoy rode over the field, drew its plan for the novel, and set 21 chapters there."
+source = "Vol. III, part 2, ch. 19–39; L. Opulskaya’s notes to the novel (1974), vol. 6, p. 416"
+view = [55.5, 35.55, 330]
+places = [
+  { name = "Borodino", below = "26 August", lat = 55.5269, lon = 35.8211, side = "above" },
+  { name = "Moscow", lat = 55.7558, lon = 37.6178, side = "above", quiet = true },
+]
+routes = [
+  { name = "to Borodino", style = "journey", points = [[54.9167, 33.3000], [55.2107, 34.2912], [55.4267, 34.8211], [55.5533, 35.0000], [55.5269, 35.8211]], seconds = 3.0 },
+  { name = "to Moscow", style = "army", points = [[54.9167, 33.3000], [55.2107, 34.2912], [55.4267, 34.8211], [55.5533, 35.0000], [55.5269, 35.8211], [55.5167, 36.0333], [55.7558, 37.6178]], men = [145, 138, 132, 127, 127, 100, 100] },
+]
+[[shot.photo]]
+file = "tolstoy-1868.jpg"
+commons = "Tolstoy 1868.jpg"
+crop = [0.12, 0.12, 0.88, 0.80]
+caption = "Leo Tolstoy in 1868"
+credit = "Leo Tolstoy, 1868: unknown photographer, public domain"
+side = "left"
+width = 420
+
+[[shot]]
+id = "departure"
+year = "1812"
+seconds = 10.5
+caption = "On 1 September the Rostovs leave Moscow with carts full of wounded men. Natasha does not know that Andrei is among them."
+source = "Vol. III, part 3, ch. 16–17"
+view = [55.7640, 37.6090, 7.2]
+places = [
+  { name = "The Rostovs", below = "Povarskaya", lat = 55.7573, lon = 37.5883, side = "right" },
+  { name = "Sukharev Tower", below = "Natasha sees Pierre, in disguise", lat = 55.7728, lon = 37.6322, side = "right", starts = 6.4 },
+]
+routes = [ { name = "the Rostovs leave", style = "walk", points = [[55.7573, 37.5883], [55.7584, 37.5860], [55.7589, 37.5845], [55.7605, 37.5853], [55.7627, 37.5863], [55.7637, 37.5879], [55.7650, 37.5894], [55.7663, 37.5910], [55.7678, 37.5928], [55.7693, 37.5948], [55.7706, 37.5966], [55.7713, 37.5984], [55.7721, 37.6007], [55.7729, 37.6032], [55.7734, 37.6054], [55.7740, 37.6080], [55.7743, 37.6104], [55.7745, 37.6147], [55.7746, 37.6182], [55.7745, 37.6208], [55.7744, 37.6232], [55.7743, 37.6251], [55.7741, 37.6270], [55.7736, 37.6291], [55.7731, 37.6321], [55.7743, 37.6323], [55.7761, 37.6324], [55.7798, 37.6328], [55.7832, 37.6336], [55.7859, 37.6342], [55.7878, 37.6348]] } ]
+
+[[shot]]
+id = "poklonny"
+year = "1812"
+seconds = 11.0
+caption = "Next day Napoleon waits on Poklonny Hill, a plan of Moscow before him. No one comes. His cavalry rides in by the Arbat."
+source = "Vol. III, part 3, ch. 19–20 and 26"
+view = [55.7440, 37.5780, 12]
+places = [
+  { name = "Poklonny Hill", lat = 55.7317, lon = 37.5067, side = "below" },
+  { name = "Kremlin", below = "shots at the gate", lat = 55.7523, lon = 37.6135, side = "above" },
+]
+routes = [ { name = "Murat", style = "army", points = [[55.7395, 37.5300], [55.7463, 37.5525], [55.7452, 37.5641], [55.7452, 37.5752], [55.7478, 37.5825], [55.7498, 37.5910], [55.7514, 37.5983], [55.7521, 37.6010], [55.7529, 37.6061], [55.7523, 37.6125]], starts = 5.0, seconds = 4.4, label = "Murat’s cavalry", label_at = [55.7440, 37.5640], label_side = "below" } ]
+[[shot.photo]]
+file = "poklonny-hill.jpg"
+commons = "In front of Moscow - Waiting for the boyards deputation.jpg"
+caption = "Waiting for the boyars’ deputation, by Vasily Vereshchagin, 1891–92"
+credit = "Waiting for the deputation: V. V. Vereshchagin, 1891–92, public domain"
+width = 380
+
+[[shot]]
+id = "fire"
+year = "1812"
+seconds = 10.5
+caption = "Then Moscow burns: of 9,275 houses only 2,322 are left. On this plan of 1813 the burned blocks are brown."
+source = "Vol. III, part 3, ch. 26, 33; S. Bakhrushin, *Moscow in 1812* (1913), p. 33"
+view = [55.7530, 37.6120, 9.4]
+plan = "1813"
+
+[[shot]]
+id = "pierre"
+year = "1812"
+seconds = 11.0
+caption = "Pierre stays in the city to kill Napoleon. He is arrested on Povarskaya and sees prisoners shot on the Virgin’s Field."
+source = "Vol. III, part 3, ch. 27, 33–34; vol. IV, part 1, ch. 9–11. Straight lines between places"
+view = [55.7480, 37.6020, 10.6]
+places = [
+  { name = "Patriarch’s Ponds", lat = 55.7639, lon = 37.5919, side = "left" },
+  { name = "Povarskaya", below = "arrest", lat = 55.7573, lon = 37.5879, side = "left" },
+  { name = "Crimean Ford", below = "prison", lat = 55.7340, lon = 37.5982, side = "right" },
+  { name = "Virgin’s Field", below = "execution", lat = 55.7313, lon = 37.5707, side = "left" },
+]
+routes = [ { name = "Pierre", style = "journey", straight = true, points = [[55.7639, 37.5919], [55.7573, 37.5879], [55.7388, 37.5862], [55.7340, 37.5982], [55.7313, 37.5707]] } ]
+[[shot.photo]]
+file = "prisoners-shot.jpg"
+commons = "French troops are sooting down Russian arsonists at Fire of Moscow (1812).jpg"
+crop = [0.03, 0.075, 0.965, 0.935]
+caption = "The French shoot “arsonists” in Moscow, by Leonid Pasternak, 1893"
+credit = "Natasha’s first ball, Andrei at Mytishchi and the shooting of the prisoners: L. O. Pasternak, 1893, public domain"
+
+[[shot]]
+id = "calm"
+year = "1812"
+seconds = 10.5
+caption = "Petersburg lives as before, “concerned only about phantoms and reflections of real life”. Official news of Moscow’s fall takes nine days."
+source = "Vol. IV, part 1, ch. 1 and 3"
+view = [59.9640, 30.3200, 12]
+places = [ { name = "Stone Island", below = "the news reaches the tsar", lat = 59.9797, lon = 30.3044, side = "right", coordinates = "Wikipedia: Kamenny Island Palace" } ]
+
+[[shot]]
+id = "yaroslavl"
+year = "1812"
+seconds = 10.5
+caption = "The Rostovs take Andrei as far as Yaroslavl, and Natasha nurses him. His sister comes from Voronezh in time to see him die."
+source = "Vol. III, part 3, ch. 30–32; vol. IV, part 1, ch. 14–16"
+view = [54.95, 37.0, 1900]
+places = [
+  { name = "Moscow", lat = 55.7558, lon = 37.6178, side = "left" },
+  { name = "Yaroslavl", lat = 57.6264, lon = 39.8933, side = "above" },
+  { name = "Voronezh", lat = 51.6717, lon = 39.2106, side = "right" },
+]
+routes = [
+  { name = "the Rostovs and Andrei", style = "journey", points = [[55.7558, 37.6178], [55.9167, 37.7667], [56.3103, 38.1306], [57.6264, 39.8933]], label = "Natasha and Andrei", label_at = [56.75, 38.5], label_side = "left" },
+  { name = "Princess Marya", style = "journey", points = [[51.6717, 39.2106], [52.6031, 39.5708], [54.6300, 39.7425], [56.1286, 40.4066], [56.8500, 41.3667], [57.6264, 39.8933]], label = "Princess Marya", label_at = [54.6, 39.95], label_side = "right" },
+]
+[[shot.photo]]
+file = "mytishchi.jpg"
+commons = "Nataly Rostova and Andrey Bolkonsky in Mytishchi.jpg"
+crop = [0.03, 0.09, 0.97, 0.91]
+caption = "On the way, at Mytishchi, by Leonid Pasternak, 1893"
+credit = "Natasha’s first ball, Andrei at Mytishchi and the shooting of the prisoners: L. O. Pasternak, 1893, public domain"
+side = "left"
+width = 560
+
+[[shot]]
+id = "retreat"
+year = "1812"
+seconds = 11.0
+caption = "In October the French leave, with Pierre as their prisoner. Of the 422,000 men who crossed the Niemen, 10,000 return."
+source = "Vol. IV, parts 2–4; C. J. Minard’s chart of the army’s losses (1869)"
+view = [55.1, 28.2, 1500]
+show = ["to Smolensk", "to Dorogobuzh", "to Moscow"]
+places = [
+  { name = "Moscow", below = "100,000", lat = 55.7558, lon = 37.6178, side = "above" },
+  { name = "Kovno", below = "422,000 go in, 10,000 come back", lat = 54.8972, lon = 23.8861, side = "above", nudge = [170, -26] },
+  { name = "Near Smolensk", below = "Petya dies, Pierre is free", lat = 54.90, lon = 33.55, side = "below", nudge = [90, 4], coordinates = "Shamshevo, a fictional village after Dorogobuzh (volume IV, part 3, chapters 3–15)", starts = 6.0 },
+]
+routes = [ { name = "the retreat", style = "retreat", points = [[55.7558, 37.6178], [55.1222, 36.9406], [55.0167, 36.4667], [55.5167, 36.0333], [55.2107, 34.2912], [54.9167, 33.3000], [54.7828, 32.0453], [54.5092, 30.4258], [54.3400, 29.2700], [54.3247, 28.3544], [54.3167, 26.8500], [54.4833, 26.4000], [54.6872, 25.2800], [54.8972, 23.8861]], men = [100, 98, 96, 87, 55, 37, 24, 20, 50, 28, 12, 14, 8, 10] } ]
+[[shot.photo]]
+file = "petya-rostov.jpg"
+commons = "Petya Rostov dies.jpg"
+crop = [0.025, 0.08, 0.97, 0.92]
+caption = "Petya Rostov is killed in the raid that frees Pierre, by N. Karazin, 1893"
+credit = "Tushin’s battery and the death of Petya Rostov: N. N. Karazin, 1893, public domain"
+side = "left"
+width = 460
+
+[[shot]]
+id = "return"
+year = "1813"
+seconds = 10.0
+caption = "In January 1813 Pierre comes back to the burned city. The Bolkonskys’ house still stands, and there he finds Natasha."
+source = "Vol. IV, part 4, ch. 14–15; A. Vaskin (2013). The plan shows the whole block as burned"
+view = [55.7525, 37.6020, 5.2]
+places = [ { name = "The Bolkonskys", below = "Vozdvizhenka", lat = 55.7530, lon = 37.6051, side = "above", coordinates = "Vozdvizhenka 9 (A. Vaskin, 2013). The novel names only the street" } ]
+
+[[shot]]
+id = "left-out"
+year = "1813"
+seconds = 10.5
+caption = "The war goes on to Paris, but the novel does not follow it. One sentence in the epilogue says that Nikolai was there."
+source = "Epilogue, part 1, ch. 5; D. Lieven in *Kritika* 7 (2006), pp. 283–308"
+view = [52.6, 19.8, 3100]
+places = [
+  { name = "Kovno", lat = 54.8972, lon = 23.8861, side = "above", quiet = true },
+  { name = "Leipzig", below = "1813", lat = 51.3400, lon = 12.3750, side = "below", quiet = true },
+  { name = "Paris", below = "1814", lat = 48.8567, lon = 2.3522, side = "above" },
+]
+routes = [ { name = "to Paris", style = "dashes", points = [[54.8972, 23.8861], [52.3000, 18.0000], [51.3400, 12.3750], [50.1, 8.6], [48.8567, 2.3522]] } ]
+
+[[shot]]
+id = "distribution"
+seconds = 13.0
+caption = "Moscow has about as many chapters as all the battlefields and camps together. Petersburg and the Bolkonskys’ estates have 40 each."
+source = "Red: towns and estates. Blue: battlefields and camps. All 361 chapters are counted by their main scene; 28 have no place"
+view = [54.9, 27.6, 3300]
+places = [
+  { name = "Moscow", chapters = 110, lat = 55.7558, lon = 37.6178, side = "right" },
+  { name = "Petersburg", chapters = 40, lat = 59.9375, lon = 30.3086, side = "left" },
+  { name = "The Bolkonskys", below = "two estates", chapters = 40, lat = 54.89, lon = 33.02, side = "below", nudge = [66, 6], coordinates = "Bald Hills and Bogucharovo (both fictional)" },
+  { name = "Otradnoe", chapters = 15, lat = 54.0, lon = 39.9, side = "right", quiet = true, coordinates = "The Rostovs’ estate (fictional), in the province of Ryazan. The exact place is not given" },
+  { name = "Yaroslavl", chapters = 6, lat = 57.6264, lon = 39.8933, side = "right", quiet = true },
+  { name = "Voronezh", chapters = 5, lat = 51.6717, lon = 39.2106, side = "right", quiet = true },
+  { name = "Austria, 1805", chapters = 34, army = true, lat = 49.0, lon = 16.4, side = "right", coordinates = "From Braunau to Austerlitz" },
+  { name = "Prussia, 1807", chapters = 7, army = true, lat = 54.7, lon = 21.4, side = "left", quiet = true, coordinates = "Bartenstein, an army hospital and Tilsit" },
+  { name = "Niemen to Vitebsk", chapters = 15, army = true, lat = 54.95, lon = 27.0, side = "above", quiet = true, nudge = [-30, 0], coordinates = "The Niemen, Vilna, Drissa and Ostrovna" },
+  { name = "Borodino", chapters = 21, army = true, lat = 55.5269, lon = 35.8211, side = "left", nudge = [0, -20] },
+  { name = "Tarutino", chapters = 10, army = true, lat = 55.1222, lon = 36.9406, side = "below", quiet = true, nudge = [8, 0] },
+  { name = "The retreat", chapters = 19, army = true, lat = 54.56, lon = 31.435, side = "left", quiet = true, nudge = [0, 22], coordinates = "Shamshevo (fictional) and Krasnoe" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+# The closing page. Picture credits are added to it from the shots above.
+[closing]
+sources = [
+  "Leo Tolstoy, *War and Peace*, trans. Louise and Aylmer Maude, 1922–23. Chapters are numbered as in this translation. Names and chapters were counted in the text of the novel.",
+  "L. D. Opulskaya, notes to the novel in L. N. Tolstoy, *Collected Works in 12 Volumes* (in Russian), vols 4–7, Moscow, 1973–74.",
+  "V. G. Belinsky, “Petersburg and Moscow” (1845), in *Petersburg: The Physiology of a City*, trans. T. G. Marullo, 2009. P. Kropotkin, *Memoirs of a Revolutionist*, 1899.",
+  "S. V. Bakhrushin, *Moscow in 1812* (in Russian), Moscow, 1913. A. Vaskin, *The Moscow Addresses of Leo Tolstoy* (in Russian), Moscow, 2013.",
+  "C. J. Minard, *Carte figurative des pertes successives en hommes de l’Armée Française dans la campagne de Russie 1812–1813*, Paris, 1869.",
+  "D. Lieven, “Russia and the Defeat of Napoleon (1812–14)”, *Kritika* 7, no. 2 (2006), pp. 283–308.",
+  "Coordinates: Wikipedia’s articles on each place, adjusted to the old plans.",
+]
+map = "Relief: Atlas Abierto, CC BY 4.0; Tschubby and Nzeemin, CC BY-SA 3.0 and 2.0. Plans: Moscow, Courtener brothers, 1805; burned Moscow, A. N. Bulgakov, 1813; Petersburg, A. Savinkov, 1804; all public domain. Changes: joined, colours softened, water tinted; routes and names added."
+licence = "CC BY-SA 4.0"
