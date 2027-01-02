@@ -262,7 +262,7 @@ def levels():
         if os.path.exists(done) and json.load(open(done)) == stamp: continue
         a = cv2.imread(src); print(f"preparing the map {m['file']} ({a.shape[1]} x {a.shape[0]})", flush=True); h, w = a.shape[:2]
         for l in range(m["levels"]): k = 2 ** (-l / 2); np.save(f"{LEVELS}/{name}_{l}.npy", a if not l else cv2.resize(a, (round(w * k), round(h * k)), interpolation=cv2.INTER_AREA))
-        k = cv2.imread(src.rsplit(".", 1)[0] + "-mask.png", 0); k = cv2.resize(k, (w // 8, h // 8), interpolation=cv2.INTER_LINEAR); e = m.get("edge", 90) / m["metres"] / 8      # where the printed map is, with a soft edge
+        k = cv2.imread(src.rsplit(".", 1)[0] + "-mask.png", 0); k = np.full((h // 8, w // 8), 255, np.uint8) if k is None else cv2.resize(k, (w // 8, h // 8), interpolation=cv2.INTER_LINEAR); e = m.get("edge", 90) / m["metres"] / 8      # where the printed map is, with a soft edge
         d = cv2.distanceTransform(cv2.copyMakeBorder((k > 127).astype(np.uint8), 1, 1, 1, 1, cv2.BORDER_CONSTANT), cv2.DIST_L2, 5)[1:-1, 1:-1]; k = (255 * np.clip((d - 1) / max(1., e), 0, 1)).astype(np.uint8)
         np.save(f"{LEVELS}/{name}_mask.npy", k); json.dump(stamp, open(done, "w"))
 @functools.lru_cache(60)
@@ -273,7 +273,13 @@ def cutout(a, c, z, pan, m, k, flags):
     if i1 - i0 < 2 or j1 - j0 < 2: return None
     return cv2.warpAffine(np.asarray(a[j0:j1, i0:i1]), np.array([[s, 0, (i0 - x0) * s], [0, s, (j0 - y0) * s]]), (W, pan), flags=flags, borderMode=cv2.BORDER_CONSTANT)
 def old_map(name, c, z, pan):
-    """An old map in this view, and how much of it covers the frame (1, or a mask)."""
+    """An old map in this view, and how much of it covers the frame (1, or a mask). Close views use the sharper copy of the middle, where there is one."""
+    d = name + "-centre"; g, k = one_map(name, c, z, pan)
+    if g is None or d not in MAPS or z * MAPS[name]["metres"] < .9: return g, k
+    m = MAPS[d]; h, w = level(d, 0).shape[:2]; v = np.array([W, pan]) / z / 2; a = np.array([m["x"], m["y"]]); inside = min(*(c - v - a), *(a + np.array([w, h]) * m["metres"] - c - v)) / (.06 * W / z); u = ease(min(inside, (z * MAPS[name]["metres"] - .9) / .35))
+    if u <= .003: return g, k
+    q, _ = one_map(d, c, z, pan); return (q if u >= .997 else cv2.addWeighted(q, u, g, 1 - u, 0)), k
+def one_map(name, c, z, pan):
     m = MAPS[name]; q = min(max(-2 * math.log2(z * m["metres"] * 1.06), 0), m["levels"] - 1); l = int(q); f = q - l; g = None
     for l_, f_ in ((l, 1.), (l + 1, f)):
         if f_ < .04 or l_ >= m["levels"]: continue
@@ -429,7 +435,7 @@ PARTS = 8; WORKERS = int(os.environ.get("WORKERS", max(1, min(4, os.cpu_count() 
 def mp4_part(i):
     cv2.setNumThreads(1); v = Video(); [l.update(key=f"label{j}") for j, l in enumerate(v.labels)]; film = Film(v); n = round(v.end * FPS); lo, hi = n * i // PARTS, n * (i + 1) // PARTS
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=bicubic+accurate_rnd+full_chroma_int+full_chroma_inp", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                          "-c:v", "libx264", "-preset", "faster", "-crf", "20", "-pix_fmt", "yuv420p", "-threads", "1", f"{WORK}/part{i}.mp4"], stdin=subprocess.PIPE)
+                          "-c:v", "libx264", "-preset", "faster", "-crf", "22", "-pix_fmt", "yuv420p", "-threads", "1", f"{WORK}/part{i}.mp4"], stdin=subprocess.PIPE)
     for k in range(lo, hi): p.stdin.write(film.frame(k / FPS).tobytes())
     p.stdin.close(); return p.wait()
 def webm_part(i): return subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{WORK}/part{i}.mp4", "-an", "-c:v", "libvpx-vp9", "-crf", "31", "-b:v", "0", "-row-mt", "1", "-tile-columns", "2", "-cpu-used", "4", "-threads", "2", f"{WORK}/part{i}.webm"]).returncode

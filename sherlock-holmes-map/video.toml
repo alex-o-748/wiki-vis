@@ -146,7 +146,7 @@ labels = [{ text = "Lyceum Theatre", lat = 51.5116, lon = -0.1197, gap = 14, fro
 id = "cab-south"
 seconds = 7
 caption = "“Our quest does not appear to take us to very fashionable regions.”"
-source = "Arthur Conan Doyle, *The Sign of the Four*, 1890"
+source = "Holmes to Watson. Arthur Conan Doyle, *The Sign of the Four*, 1890."
 
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
@@ -166,20 +166,20 @@ id = "boat"
 seconds = 9
 caption = "The killers flee by steam launch, and the police chase them down the Thames to Plumstead Marshes."
 source = "Arthur Conan Doyle, *The Sign of the Four*, 1890. Picture: “A Night with the Thames Police”, *The Strand Magazine*, 1891."
-camera = [[0.24, 51.4970, -0.0150, 20.6], [1.0, 51.4970, -0.0140, 20.2]]
+camera = [[0.3, 51.4970, -0.0150, 20.6], [1.0, 51.4970, -0.0140, 20.2]]
 dots = [2]
 dot_style = "small"
-lines = [{ route = "boat", from = 0.16, to = 0.93 }]
+lines = [{ route = "boat", from = 0.2, to = 0.93 }]
 marks = [{ kind = "end", lat = 51.511, lon = 0.096, from = 0.9 }]
 labels = [
-  { text = "Westminster", lat = 51.5019, lon = -0.1232, side = "right", gap = 12, style = "name", from = 0.16 },
+  { text = "Westminster", lat = 51.5019, lon = -0.1232, side = "right", gap = 12, style = "name", from = 0.2 },
   { text = "the Tower", below = "the chase begins", lat = 51.5059, lon = -0.0760, side = "below", gap = 16, nudge = [-14, 4], style = "name", from = 0.3 },
   { text = "Plumstead Marshes", lat = 51.511, lon = 0.096, side = "above", gap = 14, from = 0.72 },
 ]
 
 [[shot.photo]]
 file = "The Strand Magazine vol. 1, no. 2, pg. 128 - Police Launch Alert.png"
-caption = "A launch of the Thames Police"
+caption = "The police launch *Alert*, 1891"
 credit = "Police launch, 1891: J. P. Gülich, *The Strand Magazine*, public domain"
 lat = 51.497
 lon = -0.005
@@ -213,14 +213,14 @@ width = 430
 id = "doctors"
 seconds = 10
 caption = "A young doctor cannot pay the “enormous rents” of the specialists’ quarter. A stranger does, moves in, and is found hanged."
-source = "Arthur Conan Doyle, “The Resident Patient”, 1893"
-camera = [[0.26, 51.5168, -0.1425, 2.9], [1.0, 51.5168, -0.1422, 2.8]]
+source = "Arthur Conan Doyle, “The Resident Patient”, 1893. Upper Wimpole Street: Richard Burnip, Gresham College lecture, 2012."
+camera = [[0.36, 51.5168, -0.1425, 2.9], [1.0, 51.5168, -0.1422, 2.8]]
 dots = [14]
-marks = [{ kind = "person", lat = 51.5206, lon = -0.1498, from = 0.5 }]
+marks = [{ kind = "person", lat = 51.5196, lon = -0.1490, from = 0.5 }]
 labels = [
-  { text = "DOCTORS", lat = 51.5192, lon = -0.1468, side = "centre", style = "area", from = 0.2 },
-  { text = "Brook Street", below = "the doctor’s house", story = 14, side = "left", from = 0.28 },
-  { text = "Conan Doyle’s consulting\nroom in 1891", lat = 51.5206, lon = -0.1498, side = "left", gap = 12, style = "name", from = 0.52 },
+  { text = "DOCTORS", lat = 51.5170, lon = -0.1462, side = "centre", style = "area", from = 0.32 },
+  { text = "Brook Street", below = "the doctor’s house", story = 14, side = "left", from = 0.32 },
+  { text = "Upper Wimpole Street", below = "Conan Doyle’s consulting room, 1891", lat = 51.5196, lon = -0.1490, side = "left", gap = 12, from = 0.52 },
 ]
 
 [[shot.photo]]
@@ -228,7 +228,7 @@ file = "The Resident Patient 04, The Strand Magazine, Vol 6.png"
 caption = "Drawing by Sidney Paget, 1893"
 credit = "Sherlock Holmes, 1891, and the other drawings of scenes from the stories: Sidney Paget, public domain"
 story = 14
-from = 0.3
+from = 0.32
 position = [1290, 60]
 width = 520
 
@@ -238,14 +238,14 @@ id = "government"
 seconds = 10.4
 caption = "A state letter vanishes from a minister’s house. Of three spies, Holmes suspects the one who lives “only a few minutes’ walk” away."
 source = "Arthur Conan Doyle, “The Second Stain”, 1904"
-camera = [[0.26, 51.5005, -0.1300, 3.3], [1.0, 51.5005, -0.1298, 3.2]]
+camera = [[0.36, 51.5005, -0.1300, 3.3], [1.0, 51.5005, -0.1298, 3.2]]
 dots = [24]
 dots_appear = [0.55, 0.55]
 lines = [{ route = "stain", from = 0.55, to = 0.85 }]
-marks = [{ kind = "person", lat = 51.5050, lon = -0.1250, from = 0.25 }, { kind = "arrow-left", lat = 51.4990, lon = -0.1500, from = 0.42 }]
+marks = [{ kind = "person", lat = 51.5050, lon = -0.1250, from = 0.32 }, { kind = "arrow-left", lat = 51.4990, lon = -0.1500, from = 0.42 }]
 labels = [
-  { text = "GOVERNMENT", lat = 51.5025, lon = -0.1345, side = "centre", style = "area", from = 0.2 },
-  { text = "Whitehall Terrace", below = "the minister’s house", lat = 51.5050, lon = -0.1250, side = "left", gap = 14, from = 0.28 },
+  { text = "GOVERNMENT", lat = 51.5025, lon = -0.1345, side = "centre", style = "area", from = 0.32 },
+  { text = "Whitehall Terrace", below = "the minister’s house", lat = 51.5050, lon = -0.1250, side = "left", gap = 14, from = 0.32 },
   { text = "the other two spies", below = "“in the extreme West End”", lat = 51.4990, lon = -0.1495, side = "right", gap = 12, style = "name", from = 0.44 },
   { text = "Westminster", below = "the third spy’s house", story = 24, side = "left", gap = 16, from = 0.58 },
 ]
@@ -256,17 +256,17 @@ id = "hotels"
 seconds = 10.4
 caption = "The heir of the Baskervilles stays near Charing Cross. Holmes has 23 hotels there searched, and his enemy is in one of them."
 source = "Arthur Conan Doyle, *The Hound of the Baskervilles*, 1902"
-camera = [[0.26, 51.5072, -0.1228, 2.1], [1.0, 51.5072, -0.1227, 2.0]]
-marks = [{ kind = "end", lat = 51.50745, lon = -0.12566, from = 0.28 }, { kind = "person", lat = 51.5074, lon = -0.1246, from = 0.55 }]
+camera = [[0.34, 51.5072, -0.1228, 2.1], [1.0, 51.5072, -0.1227, 2.0]]
+marks = [{ kind = "end", lat = 51.50745, lon = -0.12566, from = 0.3 }, { kind = "person", lat = 51.5074, lon = -0.1246, from = 0.55 }]
 labels = [
-  { text = "HOTELS", lat = 51.5095, lon = -0.1270, side = "centre", style = "area", from = 0.2 },
+  { text = "HOTELS", lat = 51.5095, lon = -0.1270, side = "centre", style = "area", from = 0.3 },
   { text = "Northumberland Hotel", below = "the heir", lat = 51.50745, lon = -0.12566, side = "left", gap = 14, from = 0.3 },
   { text = "Craven Street", below = "his enemy’s hotel", lat = 51.5074, lon = -0.1246, side = "right", gap = 14, from = 0.57 },
 ]
 
 [[shot.photo]]
 file = "Hotel Metropole aan Trafalgar Square in Londen London, Hotel Metropole (titel op object), RP-F-F01134-E.jpg"
-caption = "Hotel Metropole, Northumberland Avenue"
+caption = "Hotel Metropole, by Trafalgar Square"
 credit = "Hotel Metropole, c. 1880–1910: Rijksmuseum, CC0"
 lat = 51.5065
 lon = -0.1240
@@ -280,21 +280,21 @@ id = "money"
 seconds = 9.2
 caption = "In the City, London’s financial centre, offices closed at midday on Saturday. In two stories, robbers wait for that day."
 source = "Arthur Conan Doyle, “The Red-Headed League”, 1891; “The Stock-Broker’s Clerk”, 1893. Karl Baedeker, *London and its Environs*, 1889."
-camera = [[0.28, 51.5160, -0.1000, 3.7], [1.0, 51.5160, -0.0998, 3.6]]
+camera = [[0.38, 51.5160, -0.1000, 3.7], [1.0, 51.5160, -0.0998, 3.6]]
 dots = [4, 13]
 dots_appear = [0.28, 0.42]
 labels = [
-  { text = "THE CITY", lat = 51.5160, lon = -0.0905, side = "centre", style = "area", from = 0.2 },
-  { text = "Aldersgate", below = "“The Red-Headed League”", story = 4, side = "right", from = 0.3 },
+  { text = "THE CITY", lat = 51.5160, lon = -0.0905, side = "centre", style = "area", from = 0.34 },
+  { text = "Aldersgate", below = "“The Red-Headed League”", story = 4, side = "right", from = 0.34 },
   { text = "Lombard Street", below = "“The Stock-Broker’s Clerk”", story = 13, side = "right", from = 0.44 },
 ]
 
 [[shot.photo]]
 file = "Redh-10.jpg"
-caption = "Holmes waits in the cellar of the bank"
+caption = "“It’s no use, John Clay”. Drawing by Sidney Paget, 1891"
 credit = "Sherlock Holmes, 1891, and the other drawings of scenes from the stories: Sidney Paget, public domain"
 story = 4
-from = 0.3
+from = 0.34
 position = [120, 50]
 width = 450
 
@@ -302,16 +302,16 @@ width = 450
 [[shot]]
 id = "river"
 seconds = 9.6
-caption = "In a room above an opium den, a gentleman changes his clothes. He then begs near the Bank of England."
+caption = "A gentleman secretly earns his living by begging near the Bank of England. He changes his clothes above an opium den."
 source = "Arthur Conan Doyle, “The Man with the Twisted Lip”, December 1891. In June the *Strand* had printed “A Night in an Opium Den”."
-camera = [[0.26, 51.5113, -0.0822, 2.2], [1.0, 51.5113, -0.0820, 2.1]]
+camera = [[0.36, 51.5113, -0.0822, 2.2], [1.0, 51.5113, -0.0820, 2.1]]
 dots = [7]
-lines = [{ route = "beggar", from = 0.5, to = 0.85 }]
-marks = [{ kind = "end", lat = 51.5141, lon = -0.0868, from = 0.8 }]
+lines = [{ route = "beggar", from = 0.55, to = 0.88 }]
+marks = [{ kind = "end", lat = 51.5141, lon = -0.0868, from = 0.3 }]
 labels = [
-  { text = "THE RIVER", lat = 51.5089, lon = -0.0938, side = "centre", style = "area", from = 0.2 },
-  { text = "the opium den", below = "“to the east of London Bridge”", story = 7, side = "left", from = 0.28 },
-  { text = "Threadneedle Street", below = "where he begs", lat = 51.5141, lon = -0.0868, side = "left", gap = 14, from = 0.78 },
+  { text = "THE RIVER", lat = 51.5089, lon = -0.0938, side = "centre", style = "area", from = 0.32 },
+  { text = "the opium den", below = "“to the east of London Bridge”", story = 7, side = "left", from = 0.45 },
+  { text = "Threadneedle Street", below = "where he begs", lat = 51.5141, lon = -0.0868, side = "left", gap = 14, from = 0.32 },
 ]
 
 [[shot.photo]]
@@ -319,7 +319,7 @@ file = "An opium den in London's East End with men lying on wooden b Wellcome V0
 caption = "An opium den in the East End, about 1880"
 credit = "Opium den, c. 1880, after J. C. Dollman: Wellcome Collection, CC BY 4.0"
 story = 7
-from = 0.3
+from = 0.32
 position = [1290, 60]
 width = 520
 
@@ -332,9 +332,9 @@ caption = "A clerk’s body is found beside the Underground line, just outside A
 source = "Arthur Conan Doyle, “The Bruce-Partington Plans”, 1908"
 map = "plain"
 map_changes = [0.08, 0.42]
-camera = [[0.4, 51.5080, -0.1400, 13.4], [1.0, 51.5080, -0.1402, 13.0]]
+camera = [[0.48, 51.5080, -0.1400, 13.4], [1.0, 51.5080, -0.1402, 13.0]]
 dots = [25]
-lines = [{ route = "circle", from = 0.15, to = 0.55, stays = "train", style = "grey" }, { route = "underground", from = 0.15, to = 0.55, stays = "train", style = "grey" }]
+lines = [{ route = "circle", from = 0.2, to = 0.55, stays = "train", style = "grey" }, { route = "underground", from = 0.2, to = 0.55, stays = "train", style = "grey" }]
 labels = [{ text = "Aldgate", below = "the body", story = 25, side = "right", gap = 14, from = 0.4, stays = "train" }]
 
 # ----------------------------------------------------------------------------------------------------
@@ -398,16 +398,16 @@ labels = [{ text = "Stepney", below = "the workshop", lat = 51.5152, lon = -0.04
 id = "home"
 seconds = 10.4
 caption = "From 1891 to 1894 Conan Doyle lived in South Norwood. Four stories from those years are set in the suburbs around him."
-source = "Lucy Munro, “Sherlock Holmes and the Howling Desert of South London”, 2014. The circle is 5 km from his house."
+source = "Lucy Munro, “Sherlock Holmes and the Howling Desert of South London”, 2014. Circle: 5 km from his house. Pale dots: stories of other years."
 map = "plain"
 map_changes = [0.05, 0.4]
-camera = [[0.34, 51.4015, -0.0300, 26.4], [1.0, 51.4015, -0.0300, 25.9]]
+camera = [[0.42, 51.4015, -0.0300, 26.4], [1.0, 51.4015, -0.0300, 25.9]]
 dots = [10, 11, 12, 15]
 pale = [1, 2, 20, 23, 27, 33, 34]
 dots_appear = [0.45, 0.8]
-marks = [{ kind = "ring", lat = 51.4000, lon = -0.0790, km = 5, from = 0.35 }, { kind = "house", lat = 51.4000, lon = -0.0790, from = 0.25 }]
+marks = [{ kind = "ring", lat = 51.4000, lon = -0.0790, km = 5, from = 0.36 }, { kind = "house", lat = 51.4000, lon = -0.0790, from = 0.36 }]
 labels = [
-  { text = "Conan Doyle’s house", below = "1891–1894", lat = 51.4000, lon = -0.0790, side = "below", gap = 14, from = 0.28 },
+  { text = "Conan Doyle’s house", below = "1891–1894", lat = 51.4000, lon = -0.0790, side = "below", gap = 14, from = 0.36 },
   { text = "Streatham", below = "“The Beryl Coronet”, 1892", story = 10, side = "left", from = 0.55 },
   { text = "Norbury", below = "“The Yellow Face”, 1893", story = 12, side = "left", from = 0.55 },
   { text = "Croydon", below = "“The Cardboard Box”, 1893", story = 11, side = "left", from = 0.72 },
@@ -416,11 +416,11 @@ labels = [
 
 [[shot.photo]]
 file = "The Strand Magazine vol. 4, no. 20, pg. 183 - Dr Conan Doyle's House.png"
-caption = "The house in Tennison Road, 1892"
+caption = "Conan Doyle’s house, 1892"
 credit = "Conan Doyle's house, 1892: The Strand Magazine, public domain"
 lat = 51.4000
 lon = -0.0790
-from = 0.3
+from = 0.36
 position = [1450, 46]
 width = 380
 
@@ -473,7 +473,7 @@ id = "lonely"
 seconds = 9.2
 caption = "Holmes fears lonely country houses more than “the lowest and vilest alleys in London”, where neighbours would hear a scream."
 source = "Arthur Conan Doyle, “The Copper Beeches”, 1892. Map: G. W. Bacon, 1880s."
-camera = [[0.18, 51.4440, -0.0400, 18.6], [0.95, 51.5100, -0.1080, 13.2]]
+camera = [[0.18, 51.4440, -0.0400, 18.6], [0.95, 51.5085, -0.1080, 13.8]]
 
 
 # ---------------------------------------------------------------------------------------------------- 7. HOLMES'S LONDON AND BOOTH'S LONDON
@@ -484,13 +484,13 @@ caption = "In 1889 Charles Booth published a map of London coloured by wealth. T
 source = "Charles Booth, *Descriptive Map of London Poverty*, 1889"
 map = "booth"
 map_changes = [0.02, 0.35]
-camera = [[0.3, 51.5060, -0.1080, 11.8], [1.0, 51.5060, -0.1085, 11.5]]
+camera = [[0.3, 51.5085, -0.1080, 13.3], [1.0, 51.5085, -0.1085, 13.0]]
 key = true
 
 [[shot.photo]]
 file = "Portrait of Charles Booth, Social Reformer Wellcome M0013547.jpg"
 caption = "Charles Booth"
-credit = "Charles Booth: Russell & Sons, Wellcome Collection, CC BY 4.0"
+credit = "Charles Booth: Russell and Sons, Wellcome Collection, CC BY 4.0"
 lat = 51.5060
 lon = -0.1080
 from = 0.3
@@ -503,7 +503,7 @@ id = "wealth"
 seconds = 9.6
 caption = "Franco Moretti compared it with Holmes’s London: “fictional crime in the London of wealth, real crime in the London of poverty”."
 source = "Franco Moretti, *Atlas of the European Novel, 1800–1900*, 1998, p. 136. Circles: main scenes of the stories."
-camera = [[1.0, 51.5060, -0.1090, 11.2]]
+camera = [[1.0, 51.5085, -0.1108, 12.7]]
 key = true
 dots = [1, 3, 4, 5, 6, 7, 8, 9, 13, 14, 16, 17, 18, 19, 22, 24, 25, 26, 28, 29, 30, 31]
 dot_style = "booth"
@@ -513,20 +513,20 @@ labels = [{ text = "WEST END", lat = 51.5068, lon = -0.1700, side = "centre", st
 # ----------------------------------------------------------------------------------------------------
 [[shot]]
 id = "zigzag"
-seconds = 13
+seconds = 14
 caption = "But the trail can lead through poor streets. In “The Blue Carbuncle” Holmes walks “through a zigzag of slums to Covent Garden Market”."
 source = "Arthur Conan Doyle, “The Blue Carbuncle”, 1892. Map: Charles Booth, 1889. Dotted line: streets not named."
 key = true
-lines = [{ route = "walk", from = 0.14, to = 0.86, style = "dark" }]
-follow = { route = "walk", from = 0.14, to = 0.9, km = 3.4 }
-marks = [{ kind = "home", lat = 51.52333, lon = -0.15833, from = 0.08 }, { kind = "booth", lat = 51.5125, lon = -0.1225, from = 0.84 }]
+lines = [{ route = "walk", from = 0.24, to = 0.88, style = "dark" }]
+follow = { route = "walk", from = 0.24, to = 0.92, km = 3.4 }
+marks = [{ kind = "home", lat = 51.52333, lon = -0.15833, from = 0.12 }, { kind = "booth", lat = 51.5125, lon = -0.1225, from = 0.86 }]
 labels = [
-  { text = "221B Baker Street", lat = 51.52333, lon = -0.15833, side = "right", gap = 14, from = 0.08 },
-  { text = "“the doctors’ quarter”", lat = 51.5190, lon = -0.1470, side = "right", gap = 14, style = "quote", from = 0.3 },
-  { text = "Oxford Street", lat = 51.5155, lon = -0.1400, side = "above", gap = 12, from = 0.45 },
-  { text = "the Alpha Inn", lat = 51.5182, lon = -0.1262, side = "above", gap = 14, from = 0.6 },
-  { text = "“a zigzag of slums”", lat = 51.5140, lon = -0.1235, side = "right", gap = 16, style = "quote", from = 0.72 },
-  { text = "Covent Garden Market", lat = 51.5125, lon = -0.1225, side = "below", gap = 16, from = 0.82 },
+  { text = "221B Baker Street", lat = 51.52333, lon = -0.15833, side = "left", gap = 14, from = 0.18 },
+  { text = "“the doctors’ quarter”", lat = 51.5190, lon = -0.1470, side = "right", gap = 14, style = "quote", from = 0.36 },
+  { text = "Oxford Street", lat = 51.5155, lon = -0.1400, side = "above", gap = 12, from = 0.5 },
+  { text = "the Alpha Inn", lat = 51.5182, lon = -0.1262, side = "above", gap = 14, from = 0.64 },
+  { text = "“a zigzag of slums”", lat = 51.5140, lon = -0.1235, side = "right", gap = 16, style = "quote", from = 0.75 },
+  { text = "Covent Garden Market", lat = 51.5125, lon = -0.1225, side = "below", gap = 16, from = 0.84 },
 ]
 
 # ----------------------------------------------------------------------------------------------------
