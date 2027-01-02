@@ -318,7 +318,13 @@ class Film:
         def room(l):                                                                                    # street names give way to the names of places
             n, x, y, w_, h_, al = l
             return (n, x, y, w_, h_, 0) if n.startswith("street") and any(x < b[2] - 4 and b[0] + 4 < x + w_ and y < b[3] - 4 and b[1] + 4 < y + h_ for b in busy) else l
-        return int(round(pan)), c, z, dots, lines, cards, [room(l) for l in labels]
+        level = {q["key"] for q in v.streets if min(q["angle"] % 90, -q["angle"] % 90) < 4}; kept = []; out = []
+        for n, x, y, w_, h_, al in map(room, labels):                                                   # and a level or upright street name gives way to one listed before it
+            if n in level:
+                for b in kept: al *= min(1., max(0., (max(b[0] - x - w_, x - b[2], b[1] - y - h_, y - b[3]) + 2) / 12))
+                if al > .003: kept.append((x, y, x + w_, y + h_))
+            out.append((n, x, y, w_, h_, al))
+        return int(round(pan)), c, z, dots, lines, cards, out
     def draw_line(s, f, q, pts, u, al):
         """A walk up to the point it has reached. Red: a walk in the novel. Dashed: a way he does not take. Wide and pale: a street that is pointed out."""
         far = q["far"]; reach = far[-1] * u; n = int(np.searchsorted(far, reach, side="right")); path = [np.asarray(p, float) for p in pts[:n]]
