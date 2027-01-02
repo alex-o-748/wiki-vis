@@ -404,7 +404,7 @@ def render(v, ext):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{WORK}/list_{ext}.txt", "-c", "copy"] + (["-movflags", "+faststart"] if ext == "mp4" else []) + [f"{OUT}/{name}"], check=True); print(f"output/{name} is ready ({(time.time() - t0) / 60:.1f} minutes)", flush=True)
 def credits(v):
     """A text file with every source, picture and place, for the description page on Commons."""
-    c = v.d["closing"]; o = [plain(tr(v.d["title"])), "", f"{tr('Licence of the video')}: {c['licence']}", "", tr("MAP"), plain(tr(c["map"])), "", tr("PICTURES (cropped and resized)")]
+    c = v.d["closing"]; o = [plain(tr(v.d["title"])), "", f"{tr('Licence of the video')}: {c['licence']}", "", tr("MAP"), "[[:File:Plan of Saint-Petersburg by Musnitsky, 1868.jpg]]", "  " + plain(tr(c["map"])), "", tr("PICTURES (cropped and resized)")]
     o += list(dict.fromkeys(f"[[:File:{q.get('commons', q['file'])}]]\n  {plain(tr(q['credit']))}" for q in v.cards)) + ["", tr("SOURCES")] + [plain(tr(s)) for s in c["sources"]] + [""] + [f"{plain(tr(s['caption']))}\n  {plain(tr(s['source']))}" for s in v.shots]
     o += ["", tr("PLACES, in the order of the video")] + list(dict.fromkeys(f"{tr(p['name']):<44} {p['lat']:>9.4f} {p['lon']:>9.4f}   {p.get('coordinates', '')}" for p in v.places))
     open(f"{OUT}/{v.d['file_name']}{SUFFIX}_credits.txt", "w", encoding="utf8").write("\n".join(o) + "\n"); print(f"output/{v.d['file_name']}{SUFFIX}_credits.txt is ready")
