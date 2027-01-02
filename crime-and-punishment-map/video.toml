@@ -22,6 +22,7 @@
 #   walks       a line along streets, drawn from the first point to the last:
 #                   style       "walk" (red), "unused" (grey dashes: a way he does not take) or "street" (wide and pale: a stretch that is pointed out)
 #                   points      the corners, each with latitude and longitude
+#                   wide        the width of a "street" line, if it should not be 26
 #                   starts, seconds    when the line starts to be drawn in its shot, and how long that takes
 #   show        names of walks from earlier shots that are shown again
 #   photo       a picture in a [[shot.photo]] block below the shot. "file" is its name on Wikimedia Commons; a new one is downloaded by itself.
@@ -38,13 +39,13 @@ title_view = [59.9385, 30.3130, 9500]
 # "angle" is in degrees, counter-clockwise. "shown_from" is the shot in which a name first appears.
 street = [
   { name = "Stolyarny Lane", lat = 59.92843, lon = 30.31104, angle = -62, shown_from = "writer" },
-  { name = "Srednyaya Meshchanskaya St", lat = 59.92765, lon = 30.3098, angle = 24 },
+  { name = "Srednyaya Meshchanskaya", lat = 59.92728, lon = 30.30984, angle = 24 },
   { name = "Voznesensky Prospekt", lat = 59.92945, lon = 30.30801, angle = 88 },
-  { name = "Voznesensky Prospekt", lat = 59.92366, lon = 30.30779, angle = 89 },
+  { name = "Voznesensky Prospekt", lat = 59.92327, lon = 30.30779, angle = 89 },
   { name = "Sadovaya Street", lat = 59.92803, lon = 30.32058, angle = 38 },
   { name = "Sadovaya Street", lat = 59.92356, lon = 30.30968, angle = 36 },
   { name = "Ekateringofsky Prospekt", lat = 59.9241, lon = 30.30584, angle = 0 },
-  { name = "Srednyaya Podyacheskaya St", lat = 59.9255, lon = 30.30403, angle = 89 },
+  { name = "Srednyaya Podyacheskaya", lat = 59.9255, lon = 30.30403, angle = 89 },
   { name = "Ekaterininsky Canal", kind = "water", lat = 59.92612, lon = 30.31086, angle = -14 },
   { name = "Ekaterininsky Canal", kind = "water", lat = 59.92508, lon = 30.30161, angle = -49 },
   { name = "Fontanka", kind = "water", lat = 59.92359, lon = 30.32269, angle = 36 },
@@ -67,7 +68,8 @@ places = [
   { name = "Kokushkin Bridge", was = "K. bridge", named_in = "names", lat = 59.92588, lon = 30.31354, side = "left", until = "names", coordinates = "Wikipedia: Кокушкин мост" },
 ]
 walks = [
-  { name = "the lane", style = "street", points = [[59.92888, 30.31058], [59.92787, 30.31165], [59.92671, 30.31285], [59.92603, 30.31343]], starts = 4.4, seconds = 1.6, until = "writer" },
+  { name = "the lane", style = "street", points = [[59.92888, 30.31058], [59.92787, 30.31165], [59.92671, 30.31285], [59.92603, 30.31343]], starts = 3.8, seconds = 1.2, until = "writer" },
+  { name = "the first steps", style = "walk", points = [[59.92729, 30.31229], [59.92671, 30.31285], [59.92605, 30.31339], [59.92592, 30.3135]], starts = 5.6, seconds = 3.4 },
 ]
 
 # ----------------------------------------------------------------------------------------------------
@@ -130,7 +132,7 @@ caption = "Scholars match the 730 steps to the shortest way there. In the whole 
 source = "Kholshevnikov (1976), p. 392; Tikhomirov (2005), p. 53"
 view = [59.9262, 30.3078, 1300]
 walks = [
-  { name = "the shortest way", style = "unused", points = [[59.92784, 30.3116], [59.92745, 30.3098], [59.92708, 30.30819], [59.92685, 30.30796], [59.92624, 30.30793], [59.92624, 30.30749], [59.92653, 30.30555], [59.92674, 30.30374], [59.92634, 30.30366], [59.92479, 30.30365]], starts = 1.6, seconds = 5.0, until = "rehearsal", label = "730 steps", label_at = [59.92648, 30.3059], label_side = "below" },
+  { name = "the shortest way", style = "unused", points = [[59.92784, 30.3116], [59.92745, 30.3098], [59.92708, 30.30819], [59.92685, 30.30796], [59.92624, 30.30793], [59.92624, 30.30749], [59.92653, 30.30555], [59.92674, 30.30374], [59.92634, 30.30366], [59.92479, 30.30365]], starts = 1.6, seconds = 5.0, until = "rehearsal", label = "730 steps", label_at = [59.92635, 30.3057], label_side = "below" },
 ]
 
 # ----------------------------------------------------------------------------------------------------
@@ -209,7 +211,7 @@ places = [
   { name = "Fyodor Stellovsky", below = "Dostoevsky’s publisher", lat = 59.92415, lon = 30.31097, side = "below", coordinates = "Corner of Sadovaya Street and Ekateringofsky Prospekt, read from the plan" },
 ]
 walks = [
-  { name = "to the publisher", style = "street", points = [[59.92671, 30.31285], [59.92605, 30.31339], [59.92559, 30.31384], [59.92538, 30.31421], [59.9249, 30.31307], [59.92433, 30.31156], [59.92422, 30.3112]], starts = 1.6, seconds = 3.6 },
+  { name = "to the publisher", style = "street", points = [[59.92671, 30.31285], [59.92605, 30.31339], [59.92559, 30.31384], [59.92538, 30.31421], [59.9249, 30.31307], [59.92433, 30.31156], [59.92422, 30.3112]], wide = 44, starts = 1.4, seconds = 4.0 },
 ]
 
 # ----------------------------------------------------------------------------------------------------

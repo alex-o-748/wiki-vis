@@ -4,6 +4,7 @@
     python make_video.py                 everything: checks, MP4, WebM and the credits file
     python make_video.py still 12.5 40   single frames, at these seconds
     python make_video.py where 9300 8200 the latitude and longitude of a pixel of the plan, and the other way round
+    python make_video.py plan file.jpg   cuts the plan of 1868, as downloaded from Commons, into the pictures in map/ (see README.md)
     python make_video.py preview ru      any of these in another language: here Russian, from translation_ru.toml
 
 You should not need to change this file. The places, the walks, the captions and the pictures are in video.toml.
@@ -57,10 +58,29 @@ class Plan:
         f, im = next((q for q in reversed(sizes) if q[0] >= z * .97), sizes[0]); k = z / f
         return cv2.warpAffine(im, np.array([[k, 0, W / 2 - (c[0] - px0) * z], [0, k, pan / 2 - (c[1] - py0) * z]]), (W, pan), flags=cv2.INTER_LANCZOS4 if k > 1.05 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
+PIECES_OF_PLAN = (("whole.jpg", .3, (0, 0, 1, 1)), ("middle.jpg", .5, (.381, .3, .798, .675)), ("centre.jpg", 1., (.4545, .51, .7248, .7125)))      # name, size, and left, top, right, bottom
+def make_plan(path):
+    """Soften the colours of the plan and save the parts that the video needs: the whole city small, the centre at full size."""
+    im = cv2.imdecode(np.fromfile(path, np.uint8), 1) if os.path.exists(path) else None
+    if im is None: raise SystemExit(f"\n{path} is not a picture that can be read.\n")
+    FW, FH = PLAN["size"]; k = im.shape[1] / FW; pictures = []
+    if abs(im.shape[0] / FH - k) > .002: raise SystemExit("\nThis is another picture, or a part of the plan: its shape is not that of the file on Commons.\n")
+    def soften(a): a = a.astype(np.float32); g = a.mean(2, keepdims=True); a = g + (a - g) * .8; return np.clip(a + (255 - a) * .26 + .5, 0, 255).astype(np.uint8)
+    for name, size, (x0, y0, x1, y1) in PIECES_OF_PLAN:
+        x0, x1, y0, y1 = (round(v) for v in (x0 * FW, x1 * FW, y0 * FH, y1 * FH)); a = im[round(y0 * k):round(y1 * k), round(x0 * k):round(x1 * k)]
+        if k < .9 and size == 1:                               # a smaller copy has to be enlarged, so take out the noise of its compression first
+            size = .6; a = cv2.resize(cv2.fastNlMeansDenoisingColored(a, None, 5, 9, 3, 11), None, fx=size / k, fy=size / k, interpolation=cv2.INTER_CUBIC).astype(np.float32); a = np.clip(a + .8 * (a - cv2.GaussianBlur(a, (0, 0), 2)), 0, 255).astype(np.uint8)
+        elif size < k: a = cv2.resize(a, (round((x1 - x0) * size), round((y1 - y0) * size)), interpolation=cv2.INTER_AREA)
+        elif size > k and name != "whole.jpg": continue
+        save(f"{HERE}/map/{name}", soften(a), 82 if size < 1 else 88); pictures.append({"file": name, "x": x0, "y": y0, "scale": round(a.shape[1] / (x1 - x0), 6)})
+    for name, _, _ in PIECES_OF_PLAN:
+        if name not in [p["file"] for p in pictures] and os.path.exists(f"{HERE}/map/{name}"): os.remove(f"{HERE}/map/{name}")
+    json.dump(PLAN | {"pictures": pictures}, open(HERE + "/map/plan.json", "w"), indent=1); print("the pictures in map/ are ready:", ", ".join(p["file"] for p in pictures))
+
 # ---------------------------------------------------------------- reading video.toml
 KNOWN = {"the top of the file": ("title subtitle file_name title_seconds closing_seconds title_view street shot closing", "title file_name title_seconds closing_seconds title_view shot closing"),
          "a shot": ("id part seconds caption source view view_end camera_seconds places walks show photo", "seconds caption source"),
-         "a place": ("name was named_in below lat lon side nudge until coordinates quiet", "name lat lon"), "a walk": ("name style points starts seconds until label label_at label_side", "name style points"),
+         "a place": ("name was named_in below lat lon side nudge until coordinates quiet", "name lat lon"), "a walk": ("name style points starts seconds until label label_at label_side wide", "name style points"),
          "a picture": ("file commons caption credit crop place side width top until starts", "file caption credit"), "a street": ("name kind lat lon angle shown_from", "name lat lon angle"), "[closing]": ("sources map licence", "sources map licence")}
 STYLES = ("walk", "unused", "street")
 def keys(what, d, where=""):
@@ -296,7 +316,7 @@ class Film:
         if n < len(pts): k = (reach - far[n - 1]) / max(1e-6, far[n] - far[n - 1]); path.append(path[-1] + (np.asarray(pts[n]) - path[-1]) * k)
         if len(path) < 2 or reach <= 0: return f
         g = f.copy(); one = lambda p: np.array([pt(x) for x in p], np.int32).reshape(-1, 1, 2)
-        if q["style"] == "street": cv2.polylines(g, [one(path)], False, RED, 26, cv2.LINE_AA, 4); return cv2.addWeighted(g, .36 * al, f, 1 - .36 * al, 0)
+        if q["style"] == "street": cv2.polylines(g, [one(path)], False, RED, int(q.get("wide", 26)), cv2.LINE_AA, 4); return cv2.addWeighted(g, .36 * al, f, 1 - .36 * al, 0)
         if q["style"] == "walk": cv2.polylines(g, [one(path)], False, (255, 255, 255), 13, cv2.LINE_AA, 4); cv2.polylines(g, [one(path)], False, RED, 7, cv2.LINE_AA, 4)
         else:
             full = np.array(pts, float); seg = np.hypot(*np.diff(full, axis=0).T); cum = np.r_[0, np.cumsum(seg)]; end = cum[-1] * u; at = lambda d: np.array([np.interp(d, cum, full[:, 0]), np.interp(d, cum, full[:, 1])]); parts = []
@@ -359,17 +379,21 @@ def preview(v):
         t = s["end"] - .75; f = cv2.resize(film.frame(t), (w, h), interpolation=cv2.INTER_AREA); f[:, -3:] = f[-3:] = 120; tag = f"{i + 1}. {s['id']}  {int(s['start'] // 60)}:{int(s['start'] % 60):02d}"
         cv2.rectangle(f, (0, h - 24), (12 + 10 * len(tag), h - 3), (60, 60, 60), -1); cv2.putText(f, tag.encode("ascii", "replace").decode(), (6, h - 9), cv2.FONT_HERSHEY_SIMPLEX, .5, (255, 255, 255), 1, cv2.LINE_AA); out.append(f)
     out += [np.full((h, w, 3), 255, np.uint8)] * (-len(out) % cols); save(OUT + f"/preview{SUFFIX}.jpg", np.vstack([np.hstack(out[i:i + cols]) for i in range(0, len(out), cols)])); print(f"one frame of every shot: output/preview{SUFFIX}.jpg")
-def save(path, im): cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 90])[1].tofile(path)
+def save(path, im, quality=90): cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, quality])[1].tofile(path)
 
 # ---------------------------------------------------------------- output
 PIECES = 4; WORKERS = int(os.environ.get("WORKERS", max(1, min(4, (os.cpu_count() or 2) // 2))))
+def cuts(v):
+    """The frames where the pieces start, and the full frames (key frames) in each piece. Both are put where a shot changes, because a full frame in a still view shows as a faint pulse."""
+    n = round(v.end * FPS); new = [round((s["start"] + .35) * FPS) for s in v.shots]; ends = [0] + [min(new, key=lambda f: abs(f - n * i / PIECES)) for i in range(1, PIECES)] + [n]
+    return ends, [",".join(f"{(f - a) / FPS:.4f}" for f in new if a < f < b) or "0" for a, b in zip(ends, ends[1:])]
 def mp4_piece(i):
-    cv2.setNumThreads(1); v = Video(); film = Film(v); n = round(v.end * FPS); lo, hi = n * i // PIECES, n * (i + 1) // PIECES
+    cv2.setNumThreads(1); v = Video(); film = Film(v); ends, full = cuts(v); lo, hi = ends[i], ends[i + 1]
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=bicubic+accurate_rnd+full_chroma_int+full_chroma_inp", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                          "-c:v", "libx264", "-preset", "faster", "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "2", f"{WORK}/piece{i}.mp4"], stdin=subprocess.PIPE)
+                          "-c:v", "libx264", "-preset", "faster", "-crf", "18", "-g", "9999", "-force_key_frames", full[i], "-pix_fmt", "yuv420p", "-threads", "2", f"{WORK}/piece{i}.mp4"], stdin=subprocess.PIPE)
     for k in range(lo, hi): p.stdin.write(film.frame(k / FPS).tobytes())
     p.stdin.close(); return p.wait()
-def webm_piece(i): return subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{WORK}/piece{i}.mp4", "-an", "-c:v", "libvpx-vp9", "-crf", "31", "-b:v", "0", "-row-mt", "1", "-tile-columns", "2", "-cpu-used", "4", "-threads", "2", f"{WORK}/piece{i}.webm"]).returncode
+def webm_piece(i): return subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{WORK}/piece{i}.mp4", "-an", "-c:v", "libvpx-vp9", "-g", "9999", "-force_key_frames", cuts(Video())[1][i], "-crf", "31", "-b:v", "0", "-row-mt", "1", "-tile-columns", "2", "-cpu-used", "4", "-threads", "2", f"{WORK}/piece{i}.webm"]).returncode
 def render(v, ext):
     t0 = time.time(); print(f"making the {ext.upper()} ({v.end:.0f} seconds of video), which takes several minutes ...", flush=True)
     fresh = multiprocessing.get_context("spawn")               # Linux would copy this process instead, and OpenCV can then freeze
@@ -387,6 +411,7 @@ def credits(v):
 def main(*args):
     args = [a for a in args if a != LANG] if LANG else list(args); what, rest = args[0] if args else "all", args[1:]
     if what == "where": a, b = map(float, rest); print("latitude %.5f, longitude %.5f" % latlon(a, b) if a > 90 else "pixel %.0f, %.0f" % tuple(px(a, b))); return
+    if what == "plan" and rest: return make_plan(rest[0])
     if rest and what != "still": raise SystemExit(f"\nThere is no translation_{rest[0]}.toml.\n")
     if what not in ("all", "preview", "still", "mp4", "webm", "check"): raise SystemExit(__doc__)
     os.makedirs(WORK, exist_ok=True); sys.stdout.reconfigure(errors="replace"); v = Video()
