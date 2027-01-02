@@ -107,9 +107,9 @@ python make_video.py
 
 For the Russian version, add `ru`: `python make_video.py preview ru`, then `python make_video.py ru`.
 
-The first command takes about a minute. It makes `output/preview.jpg`, with one frame of every shot, and tells you if names overlap or
-a caption is too long. The second makes the finished video (MP4, and WebM for Commons) and a credits file. That takes longer, up to half
-an hour on an older computer.
+The first command takes about a minute. It makes `output/preview.jpg`, with one frame of every shot, and tells you if names overlap, are
+hidden by a picture or run out of the map, or if a caption is too long. The second makes the finished video (MP4, and WebM for Commons)
+and a credits file. That takes longer, up to half an hour on an older computer.
 
 ## The other files
 

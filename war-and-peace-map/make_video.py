@@ -373,7 +373,7 @@ class Film:
         """Where everything on the map is at time t, in screen pixels."""
         v = s.v; pan = PANEL0 + (PANEL - PANEL0) * ease((t - v.ts + .7) / 1.1); c, w = v.camera(t); z = W / w; mid = np.array([W / 2, pan / 2]); h = w * pan / W; km = w * 111.32 * math.cos(math.radians(float(unmercator(-c[1]))))
         x0, y0, sz = s.maps.relief[0]; hh, ww = (q / sz[0][0] for q in sz[0][1].shape[:2]); c = np.array([min(max(c[0], x0 + w / 2), x0 + ww - w / 2), min(max(c[1], y0 + h / 2), y0 + hh - h / 2)]); scr = lambda p: (p - c) * z + mid      # never look past the edge of the map
-        dots, lines, cards, labels = [], [], [], []
+        dots, lines, cards, labels = [], [], [], []; s.lost = []
         for p in v.places:
             a = fade(t, p["on"], p["off"] + .3, .45, .45)
             if a > 0: dots.append((p, scr(p["xy"]), a))
@@ -386,17 +386,19 @@ class Film:
                 h_, w_ = s.get(q["key"])[0].shape[:2]; k = .6 + .4 * a if q["frm"] is not None else 1; x = 56 if q.get("side") == "left" else W - 56 - w_
                 first = next((o for o in v.cards if o["shot"] == q["shot"] and o["slot"] < q["slot"] and o.get("side") == q.get("side")), None); y = q.get("top", 48) if first is None else first.get("top", 48) + 24 + s.get(first["key"])[0].shape[0]; m = np.array([x + w_ / 2, min(y, PANEL - 14 - h_) + h_ / 2])
                 m = scr(q["frm"]) + (m - scr(q["frm"])) * a if q["frm"] is not None else m; cards.append((q["key"], m[0] - w_ * k / 2, m[1] - h_ * k / 2, w_ * k, h_ * k, a, k))
-        def label(n, p, side, al, r=0, d=(0, 0), always=False):
+        def label(n, p, side, al, r=0, d=(0, 0)):
             h_, w_ = s.get(n)[0].shape[:2]
             x, y = {"right": (p[0] + r + 9, p[1] - h_ / 2), "left": (p[0] - r - 9 - w_, p[1] - h_ / 2), "above": (p[0] - w_ / 2, p[1] - r - 6 - h_), "below": (p[0] - w_ / 2, p[1] + r + 6), "centre": (p[0] - w_ / 2, p[1] - h_ / 2)}[side]; x += d[0]; y += d[1]
-            if always: al *= min(1., max(0., (min(x, W - x - w_, y, pan - y - h_) + 20) / 20))
-            for _, cx, cy, cw, ch, a, _ in cards:                                                      # names fade under a picture
-                if x < cx + cw + 8 and cx < x + w_ + 8 and y < cy + ch + 8 and cy < y + h_ + 8: al *= 1 - a
+            inside = min(x, W - x - w_, y, pan - y - h_); lost = ["edge"] if inside < 0 and 0 < p[0] < W and 0 < p[1] < pan else []
+            for key, cx, cy, cw, ch, a, _ in cards:
+                if x < cx + cw + 8 and cx < x + w_ + 8 and y < cy + ch + 8 and cy < y + h_ + 8: lost += [key] if a > .99 else []; inside = min(inside, -20 * a)
+            if al > .5: s.lost += [(n, by) for by in lost]                                              # for the check
+            al *= min(1., max(0., 1 + inside / 20))                                                     # names fade at the edge of the map and under a picture
             if al > .003: labels.append((n, x, y, w_, h_, al))
         named = {p["name"]: a for p, _, a in dots}              # a name on the map goes while a place of the same name is pointed out
         for q in v.names:
             lo, hi = q["views"]; near = ease((km / lo - .85) / .15) * ease((1.18 - km / hi) / .18) * ease((t - v.ts) / 1.)
-            if near > 0: label(q["key"], scr(q["xy"]), "centre", (1 - named.get(q["name"], 0)) * near * (ease((t - q["on"]) / 1.) if q["on"] else 1), always=True)
+            if near > 0: label(q["key"], scr(q["xy"]), "centre", (1 - named.get(q["name"], 0)) * near * (ease((t - q["on"]) / 1.) if q["on"] else 1))
         for q, xy, u, a in lines:
             if q["at"] is not None and "label" in q: label(q["key"], scr(q["at"]), q["side"], a * ease((u - .35) / .3), 6)
         for p, xy, a in dots:
@@ -473,6 +475,8 @@ def check(v):
         for n, x, y_, w, h, al, _ in cards:
             for p, xy, a in dots:
                 if al > .99 and a > .5 and x < xy[0] < x + w and y_ < xy[1] < y_ + h: found.setdefault(("The picture " + next(c["file"] for c in v.cards if c["key"] == n), "the circle of " + p["name"]), []).append(t)
+        for n, by in film.lost:
+            if n in word: found.setdefault(("The edge of the map" if by == "edge" else "The picture " + next(c["file"] for c in v.cards if c["key"] == by), "the name " + word[n]), []).append(t)
     say = [f"{a} touches {b} for {len(ts) / 5:.1f} s, from {int(ts[0] // 60)}:{ts[0] % 60:04.1f}." for (a, b), ts in found.items() if len(ts) > 2]
     return say + [f"The name {word[k]} is not readable: it is hidden, outside the view or shown for under a second." for k in word if word[k] and shown.get(k, 0) < 1]
 def preview(v):
