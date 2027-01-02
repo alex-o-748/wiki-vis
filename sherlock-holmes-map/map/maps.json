@@ -1,0 +1,23 @@
+{
+ "post-office": {
+  "file": "post-office-1888.jpg",
+  "x": -9550.8,
+  "y": -8844.4,
+  "metres": 5.2,
+  "levels": 6
+ },
+ "booth": {
+  "file": "booth-1889.jpg",
+  "x": -5674.2,
+  "y": -6081.4,
+  "metres": 3.3,
+  "levels": 7
+ },
+ "bacon": {
+  "file": "bacon-1880s.jpg",
+  "x": -11044.1,
+  "y": -9678.8,
+  "metres": 7.9,
+  "levels": 5
+ }
+}

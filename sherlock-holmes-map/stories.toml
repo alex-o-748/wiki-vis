@@ -1,0 +1,548 @@
+# THE 34 STORIES with a scene at a named place in London, outside Baker Street. One red dot for each.
+#
+# place, lat, lon   the main London scene. Coordinates are those of English Wikipedia's article on the street or district.
+# what, why         what happens there, and the story's own reason for the place. They are not shown in the video; the text in the
+#                   video is in video.toml.
+# others            other real places in the story (the small grey dots)
+# side, nudge       where the name stands next to its dot in the view of all London: a side, and a shift in pixels
+
+
+[[story]]
+n = 1
+title = "A Study in Scarlet"
+year = "1887"
+place = "Brixton Road"
+lat = 51.4772
+lon = -0.1118
+side = "right"
+nudge = [0, -10]
+what = "A man is found murdered in an empty house"
+why = "Streets there had empty houses “To Let”. The murderer drives a cab; a passenger “looking over some houses in the Brixton Road” drops a key, and he copies it."
+others = [
+  ["Camberwell", 51.4736, -0.0912],
+  ["Euston", 51.5284, -0.1331],
+  ["Kennington Park", 51.4842, -0.1089],
+  ["Criterion", 51.51, -0.1342],
+]
+
+[[story]]
+n = 2
+title = "The Sign of the Four"
+year = "1890"
+place = "Upper Norwood"
+lat = 51.4196
+lon = -0.0877
+side = "right"
+nudge = [-4, 17]
+what = "A rich man is murdered in a walled villa"
+why = "Major Sholto came home rich from India and fears an enemy. He hides in a villa “in its own grounds”, behind a high wall topped with broken glass."
+others = [
+  ["Lyceum Theatre", 51.5116, -0.1197],
+  ["Coldharbour Lane", 51.4659, -0.1024],
+  ["Lower Camberwell", 51.469, -0.093],
+  ["Lambeth", 51.4915, -0.121],
+  ["The Tower", 51.5065, -0.0761],
+  ["West India Docks", 51.502, -0.029],
+  ["Plumstead Marshes", 51.506, 0.095],
+]
+
+[[story]]
+n = 3
+title = "A Scandal in Bohemia"
+year = "1891"
+place = "St John’s Wood"
+lat = 51.5361
+lon = -0.1751
+side = "left"
+nudge = [0, 0]
+what = "A king wants a photograph back from an opera singer"
+why = "Irene Adler “lives quietly” in a small villa with a garden. The quarter was one of London’s first suburbs of separate villas."
+others = [
+  ["Langham Hotel", 51.5178, -0.1436],
+  ["Edgware Road", 51.517, -0.166],
+  ["Charing Cross", 51.508, -0.125],
+]
+
+[[story]]
+n = 4
+title = "The Red-Headed League"
+year = "1891"
+place = "Aldersgate"
+lat = 51.5202
+lon = -0.0977
+side = "right"
+nudge = [0, 0]
+what = "A tunnel is dug from a pawnshop to a bank"
+why = "A shabby square near the City backs on to a main street with a bank. The thieves need the pawnshop’s cellar."
+others = [
+  ["Fleet Street", 51.5138, -0.1105],
+]
+
+[[story]]
+n = 5
+title = "A Case of Identity"
+year = "1891"
+place = "King’s Cross"
+lat = 51.5303
+lon = -0.1236
+side = "above"
+nudge = [0, 0]
+what = "A bridegroom vanishes at the church door"
+why = "The story gives no reason for this church. It does explain the vanishing: the bridegroom’s only address is a post office in the City."
+others = [
+  ["Camberwell", 51.4736, -0.0912],
+  ["Leadenhall Street", 51.5135, -0.081],
+]
+
+[[story]]
+n = 6
+title = "The Five Orange Pips"
+year = "1891"
+place = "Waterloo Bridge"
+lat = 51.5086
+lon = -0.1169
+side = "right"
+nudge = [0, 0]
+what = "A client is drowned on his way to the train"
+why = "He was walking to Waterloo Station. Holmes thinks the bridge “was too crowded” for a murder, so the killers lured him down to the Embankment."
+others = [
+  ["Royal Albert Dock", 51.5066, 0.0542],
+]
+
+[[story]]
+n = 7
+title = "The Man with the Twisted Lip"
+year = "1891"
+place = "London Bridge"
+lat = 51.509
+lon = -0.0845
+side = "right"
+nudge = [0, 0]
+what = "A businessman vanishes above an opium den"
+why = "He needs a secret room to turn from a gentleman into a beggar. It is near Threadneedle Street in the City, where he begs."
+others = [
+  ["Threadneedle Street", 51.5141, -0.0868],
+  ["Bow Street", 51.5136, -0.1222],
+  ["Lee", 51.4522, 0.0086],
+  ["Cannon Street", 51.5104, -0.0907],
+]
+
+[[story]]
+n = 8
+title = "The Blue Carbuncle"
+year = "1892"
+place = "Tottenham Court Road"
+lat = 51.52
+lon = -0.134
+side = "right"
+nudge = [0, 0]
+what = "A stolen jewel turns up in a Christmas goose"
+why = "A man walks home with a Christmas goose from a pub near the British Museum. Holmes follows the bird’s trail back to Covent Garden and Brixton."
+others = [
+  ["Bloomsbury", 51.5182, -0.1262],
+  ["Covent Garden", 51.5125, -0.1225],
+  ["Brixton Road", 51.468, -0.1135],
+]
+
+[[story]]
+n = 9
+title = "The Noble Bachelor"
+year = "1892"
+place = "Lancaster Gate"
+lat = 51.5115
+lon = -0.1804
+side = "left"
+nudge = [0, 0]
+what = "A bride vanishes from her wedding breakfast"
+why = "An American millionaire has taken a “furnished house” here for his daughter’s marriage to a lord."
+others = [
+  ["St George’s, Hanover Square", 51.5125, -0.1428],
+  ["Serpentine", 51.5053, -0.1694],
+  ["Northumberland Avenue", 51.5068, -0.1242],
+  ["Gordon Square", 51.5243, -0.1309],
+]
+
+[[story]]
+n = 10
+title = "The Beryl Coronet"
+year = "1892"
+place = "Streatham"
+lat = 51.4279
+lon = -0.1235
+side = "left"
+nudge = [0, 0]
+what = "Jewels are broken from a coronet held by a banker"
+why = "A City banker is afraid that his safe will be broken into, so he takes the coronet home to his suburb."
+others = [
+  ["Threadneedle Street", 51.5141, -0.0868],
+]
+
+[[story]]
+n = 11
+title = "The Cardboard Box"
+year = "1893"
+place = "Croydon"
+lat = 51.3736
+lon = -0.1003
+side = "right"
+nudge = [0, 0]
+what = "Two severed ears arrive by post"
+why = "The box was meant for her sister, who had lived in the house until two months before."
+others = [
+  ["Wallington", 51.3584, -0.1483],
+  ["Royal Albert Dock", 51.5066, 0.0542],
+  ["Shadwell", 51.5094, -0.0525],
+]
+
+[[story]]
+n = 12
+title = "The Yellow Face"
+year = "1893"
+place = "Norbury"
+lat = 51.4092
+lon = -0.1083
+side = "left"
+nudge = [0, 0]
+what = "A strange face at a cottage window"
+why = "The villa is “very countrified, considering that it is so close to town”. The wife hides her secret in the only cottage across the field."
+others = [
+  ["Crystal Palace", 51.4208, -0.07],
+]
+
+[[story]]
+n = 13
+title = "The Stock-Broker’s Clerk"
+year = "1893"
+place = "Lombard Street"
+lat = 51.5125
+lon = -0.0869
+side = "right"
+nudge = [0, 0]
+what = "Robbery and murder at a stockbroker’s office"
+why = "The clerks “leave at midday on Saturday”. One watchman stays with securities worth over a million pounds."
+others = [
+  ["Hampstead", 51.5541, -0.1744],
+]
+
+[[story]]
+n = 14
+title = "The Resident Patient"
+year = "1893"
+place = "Brook Street"
+lat = 51.5129
+lon = -0.1471
+side = "right"
+nudge = [0, 0]
+what = "A patient living in a doctor’s house is hanged"
+why = "A specialist has to start in “the Cavendish Square quarter”, where rents are enormous. A stranger offers to pay, and moves in."
+
+[[story]]
+n = 15
+title = "The Greek Interpreter"
+year = "1893"
+place = "Beckenham"
+lat = 51.408
+lon = -0.022
+side = "right"
+nudge = [0, 0]
+what = "A Greek is held prisoner and killed"
+why = "The kidnappers keep their prisoner in “a large, dark house standing back from the road in its own grounds”."
+others = [
+  ["Pall Mall", 51.5069, -0.1331],
+  ["Northumberland Avenue", 51.5068, -0.1242],
+  ["Wandsworth Common", 51.45, -0.1695],
+]
+
+[[story]]
+n = 16
+title = "The Naval Treaty"
+year = "1893"
+place = "Foreign Office"
+lat = 51.5022
+lon = -0.1277
+side = "right"
+nudge = [0, 0]
+what = "A secret treaty is stolen from a clerk’s desk"
+why = "The treaty is being copied in the office at night. The thief comes in by a side door on Charles Street that clerks use as a short cut."
+
+[[story]]
+n = 17
+title = "The Final Problem"
+year = "1893"
+place = "Welbeck Street"
+lat = 51.5175
+lon = -0.1494
+side = "right"
+nudge = [0, 0]
+what = "Moriarty’s men attack Holmes"
+why = "Holmes is going from Baker Street to Oxford Street when a van is driven at him."
+others = [
+  ["Vere Street", 51.515, -0.1472],
+  ["Pall Mall", 51.5069, -0.1331],
+  ["Lowther Arcade", 51.5091, -0.1256],
+  ["Victoria Station", 51.4952, -0.1441],
+]
+
+[[story]]
+n = 18
+title = "The Hound of the Baskervilles"
+year = "1901–02"
+place = "Charing Cross"
+lat = 51.5072
+lon = -0.1255
+side = "right"
+nudge = [0, 0]
+what = "A boot is stolen; the heir is followed"
+why = "Visitors stay in the hotels by the station. The heir is in one of them, and his enemy watches from another one close by."
+others = [
+  ["Regent Street", 51.513, -0.14],
+  ["Waterloo Station", 51.5031, -0.1132],
+]
+
+[[story]]
+n = 19
+title = "The Empty House"
+year = "1903"
+place = "Park Lane"
+lat = 51.5089
+lon = -0.1551
+side = "right"
+nudge = [0, 0]
+what = "A young aristocrat is shot in a locked room"
+why = "The victim is an earl’s son who lives “in the best society”. He plays cards in the clubs, and there he meets his killer."
+others = [
+  ["Blandford Street", 51.5184, -0.1547],
+  ["Conduit Street", 51.5121, -0.1421],
+]
+
+[[story]]
+n = 20
+title = "The Norwood Builder"
+year = "1903"
+place = "Lower Norwood"
+lat = 51.427
+lon = -0.0955
+side = "above"
+nudge = [55, 4]
+what = "A builder fakes his own murder"
+why = "Oldacre made his money here as a builder. The timber yard behind his villa burns to hide the trick."
+others = [
+  ["Blackheath", 51.47, 0.01],
+  ["London Bridge Station", 51.5044, -0.0857],
+]
+
+[[story]]
+n = 21
+title = "Charles Augustus Milverton"
+year = "1904"
+place = "Hampstead"
+lat = 51.5555
+lon = -0.1794
+side = "left"
+nudge = [0, 0]
+what = "A blackmailer is shot in his study"
+why = "The blackmailer lives in a big house “in its own grounds” beside the Heath. Holmes and Watson escape across it."
+others = [
+  ["Hampstead Heath", 51.5603, -0.1608],
+]
+
+[[story]]
+n = 22
+title = "The Six Napoleons"
+year = "1904"
+place = "Kensington"
+lat = 51.5042
+lon = -0.1945
+side = "right"
+nudge = [0, 0]
+what = "A man is killed on a doorstep over a plaster bust"
+why = "The murderer follows six busts from a workshop in Stepney to the shops and the buyers. One buyer lives here."
+others = [
+  ["Kennington Road", 51.494, -0.1109],
+  ["Lower Brixton Road", 51.468, -0.1135],
+  ["High Street Kensington", 51.5008, -0.1925],
+  ["Stepney", 51.5152, -0.0462],
+  ["Saffron Hill", 51.5202, -0.1066],
+  ["Chiswick", 51.49, -0.26],
+]
+
+[[story]]
+n = 23
+title = "The Abbey Grange"
+year = "1904"
+place = "Chislehurst"
+lat = 51.412
+lon = 0.075
+side = "right"
+nudge = [0, 0]
+what = "A baronet is killed in his country house"
+why = "A gang has just robbed a house in Sydenham, “so soon and so near” that the killing is blamed on them."
+others = [
+  ["Sydenham", 51.426, -0.053],
+  ["Pall Mall", 51.5069, -0.1331],
+]
+
+[[story]]
+n = 24
+title = "The Second Stain"
+year = "1904"
+place = "Westminster"
+lat = 51.4965
+lon = -0.1271
+side = "right"
+nudge = [0, 0]
+what = "A spy is stabbed the night a state letter is lost"
+why = "Holmes knows three spies. This one lives “only a few minutes’ walk” from the minister’s house, the others “in the extreme West-end”."
+others = [
+  ["Whitehall Terrace", 51.505, -0.125],
+]
+
+[[story]]
+n = 25
+title = "The Bruce-Partington Plans"
+year = "1908"
+place = "Aldgate"
+lat = 51.514
+lon = -0.076
+side = "right"
+nudge = [0, 0]
+what = "A body lies beside the Underground line"
+why = "Of three spies, only one has windows over an open stretch of the Underground. He lays the body on a train, and it falls off at Aldgate."
+others = [
+  ["Gloucester Road", 51.4947, -0.183],
+  ["Woolwich", 51.49, 0.069],
+  ["Charing Cross Hotel", 51.508, -0.125],
+]
+
+[[story]]
+n = 26
+title = "The Red Circle"
+year = "1911"
+place = "Bloomsbury"
+lat = 51.5212
+lon = -0.125
+side = "right"
+nudge = [0, 0]
+what = "A lodger never shows her face"
+why = "The lodging house has a view down the street where the signals come from. The lodger pays five pounds a week instead of fifty shillings."
+
+[[story]]
+n = 27
+title = "Lady Frances Carfax"
+year = "1911"
+place = "Brixton"
+lat = 51.4575
+lon = -0.1175
+side = "left"
+nudge = [0, 9]
+what = "A rich lady is hidden in a coffin"
+why = "The story gives no reason. Holmes follows the trail from a pawnshop in Westminster Road past an undertaker in Kennington Road to Brixton."
+others = [
+  ["Westminster Bridge Road", 51.4984, -0.1082],
+  ["Kennington Road", 51.492, -0.1115],
+  ["Langham Hotel", 51.5178, -0.1436],
+]
+
+[[story]]
+n = 28
+title = "The Dying Detective"
+year = "1913"
+place = "Kensington"
+lat = 51.505
+lon = -0.199
+side = "left"
+nudge = [0, 9]
+what = "Home of a planter who kills with a disease"
+why = "The killer hides behind a “smug and demure respectability”. Holmes claims he caught the disease among sailors in the docks."
+others = [
+  ["Rotherhithe", 51.4989, -0.0426],
+]
+
+[[story]]
+n = 29
+title = "The Mazarin Stone"
+year = "1921"
+place = "Whitehall"
+lat = 51.5042
+lon = -0.1264
+side = "right"
+nudge = [0, 0]
+what = "The Crown diamond is stolen"
+why = "The Crown diamond was kept in a government building. The story only reports the theft."
+others = [
+  ["Minories", 51.5108, -0.0751],
+  ["Lime Street", 51.5118, -0.0839],
+]
+
+[[story]]
+n = 30
+title = "The Three Garridebs"
+year = "1925"
+place = "Marble Arch"
+lat = 51.5143
+lon = -0.1612
+side = "right"
+nudge = [0, 0]
+what = "A forger’s press lies under a collector’s floor"
+why = "A forger’s press is hidden under the floor of a room he once rented, so he has to get the new tenant out."
+
+[[story]]
+n = 31
+title = "The Illustrious Client"
+year = "1925"
+place = "Regent Street"
+lat = 51.51
+lon = -0.1358
+side = "right"
+nudge = [0, 0]
+what = "Holmes is beaten in the street"
+why = "The attackers run through the Café Royal, which has a second way out into Glasshouse Street."
+others = [
+  ["Berkeley Square", 51.5097, -0.1458],
+  ["Simpson’s, Strand", 51.5107, -0.1206],
+  ["London Library", 51.507, -0.137],
+  ["Kingston", 51.4103, -0.2995],
+]
+
+[[story]]
+n = 32
+title = "The Three Gables"
+year = "1926"
+place = "Harrow Weald"
+lat = 51.604
+lon = -0.339
+side = "right"
+nudge = [0, 0]
+what = "Someone wants to buy a house with everything in it"
+why = "The dead son’s luggage came to this villa, with a manuscript in it. The house stands alone in “undeveloped grassland”."
+others = [
+  ["Grosvenor Square", 51.5114, -0.1514],
+]
+
+[[story]]
+n = 33
+title = "The Retired Colourman"
+year = "1927"
+place = "Lewisham"
+lat = 51.461
+lon = -0.005
+side = "left"
+nudge = [0, 0]
+what = "A wife and her friend disappear"
+why = "He retired to an old house behind a high wall, with new brick streets all round it."
+others = [
+  ["Haymarket Theatre", 51.5086, -0.1314],
+  ["Blackheath Station", 51.4658, 0.0089],
+]
+
+[[story]]
+n = 34
+title = "The Veiled Lodger"
+year = "1927"
+place = "Brixton"
+lat = 51.452
+lon = -0.1185
+side = "right"
+nudge = [0, 0]
+what = "A scarred woman tells an old secret"
+why = "She wants privacy, and the landlady’s house “stands well back from the road”."
