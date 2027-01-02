@@ -25,6 +25,7 @@ To offer your change to everyone, open a pull request.
 | Give viewers more time | `seconds`. Everything in the shot stretches with it. |
 | Change the order, or drop something | Move or delete a whole `[[shot]]` block. |
 | Swap a picture | Put the name of another Wikimedia Commons file in `file`. Delete the `crop` line if there is one. Change `caption` and `credit`. |
+| Make a picture smaller, or move it | `width`, `top` and `side` of the picture. Without them it is as large as the map allows, on the right. |
 | Move the camera | `camera`. Each view is a moment in the shot (0 to 1), a latitude, a longitude and a width in kilometres. |
 | Correct the place of a story | `lat` and `lon` in `stories.toml` |
 | Add or remove a story | Add or delete a `[[story]]` block. Then correct the numbers in the captions of `all-stories`, `pattern` and `strand`: they are written by hand. |

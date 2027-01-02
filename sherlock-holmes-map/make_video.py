@@ -80,7 +80,7 @@ KEYS = {"the top of the file": ("title subtitle file_name title_seconds title_ma
         "a story": ("n title year place lat lon side nudge what why others", "n title year place lat lon"),
         "a shot": ("id seconds caption source map map_changes camera follow dots pale dots_appear dot_style groups others names lines labels marks photo key water", "seconds caption source"),
         "a line": ("route from to stays style", "route"), "a label": ("text below lat lon story side nudge style from to stays gap", "text"), "a mark": ("kind lat lon km from to stays", "kind lat lon"),
-        "a photo": ("file commons caption credit crop lat lon story position width from to stays", "file caption credit position width"), "[closing]": ("sources map licence", "sources map licence")}
+        "a photo": ("file commons caption credit crop lat lon story side top width from to stays", "file caption credit"), "[closing]": ("sources map licence", "sources map licence")}
 def keys(what, d, where=""):
     known, need = (k.split() for k in KEYS[what])
     for k in d:
@@ -223,10 +223,10 @@ def layers(v):
     for i, q in enumerate(v.labels):
         q["key"] = f"label{i}"; side = q.get("side", "right"); st = q.get("style", "bold"); halo = "#fff" if q["halo"] == "booth" else "#f4f0e6"; b = q.get("below", "")
         small[q["key"]] = f'<div class="l {"quote" if st == "quote" else ""}" style="--halo:{halo};text-align:{dict(left="right", right="left").get(side, "center")};{STYLE[st]}">{esc(tr(q["text"]))}' + (f'<small class="{"q" if re.match("“[a-z]", b) else ""}">{esc(tr(b))}</small>' if b else "") + "</div>"
-    for c in v.cards:
+    for c in v.cards:      # as large as the map allows, or "width"
         im = photo(c["file"], c.get("commons")); h_, w_ = im.shape[:2]; x0, y0, x1, y1 = c.get("crop", (0, 0, 1, 1)); im = im[int(y0 * h_):int(y1 * h_), int(x0 * w_):int(x1 * w_)]
         if not im.size: stop(f"the crop of “{c['file']}” leaves nothing. It is left, top, right, bottom, each between 0 and 1.")
-        ar = im.shape[0] / im.shape[1]; w = int(min(c["width"], (PANEL - 128 - c["position"][1]) / ar)); im = cv2.resize(im, (w, round(w * ar)), interpolation=cv2.INTER_AREA if w < im.shape[1] else cv2.INTER_CUBIC); b64 = base64.b64encode(cv2.imencode(".png", im)[1].tobytes()).decode()
+        ar = im.shape[0] / im.shape[1]; w = int(min(c.get("width", 1040), (PANEL - c.get("top", TOP) - 92) / ar)); w = int(min(w, (PANEL - c.get("top", TOP) - 124) / ar)) if len(plain(tr(c["caption"]))) * 12.4 > w else w; im = cv2.resize(im, (w, round(w * ar)), interpolation=cv2.INTER_AREA if w < im.shape[1] else cv2.INTER_CUBIC); b64 = base64.b64encode(cv2.imencode(".png", im)[1].tobytes()).decode()
         small[c["key"]] = f'<div style="padding:10px;background:#f8f9fa;border:2px solid #a2a9b1;width:{w + 24}px"><img src="data:image/png;base64,{b64}" style="display:block;width:{w}px"><div style="font-size:26px;line-height:1.25;padding:8px 2px 0;text-wrap:balance">{markup(tr(c["caption"]))}</div></div>'
     css = font_css() + CSS; known = json.load(open(LAYERS + "/made.json")) if os.path.exists(LAYERS + "/made.json") else {}; made = {k: hashlib.sha1((css + x).encode()).hexdigest() for k, x in (full | small).items() if x}
     todo = [k for k in made if known.get(k) != made[k] or not os.path.exists(f"{LAYERS}/{k}.png")]; say = []      # only what has changed is typeset again
@@ -251,6 +251,7 @@ def layers(v):
     print(f"{len(made)} pieces of text and pictures, {len(todo)} of them new"); return say
 
 # ---------------------------------------------------------------- the maps
+TOP, SIDE = 24, 40                                                                # the space above and beside a picture
 S = 16                                                                            # sub-pixel precision for lines and circles
 MAPS = json.load(open(HERE + "/map/maps.json")); THAMES = json.load(open(HERE + "/map/thames.json"))
 SHORE = [chaikin(np.array([px(la, lo) for lo, la in o])) for o in THAMES["water"]]; UPSTREAM = spline([px(la, lo) for lo, la in THAMES["upstream"]], 6)
@@ -323,7 +324,7 @@ class Film:
         v = s.v; pan = PANEL0 + (PANEL - PANEL0) * ease((t - r6(v.ts - .7)) / 1.1); c, w = v.camera(t); z = W / w; ctr = np.array([W / 2, pan / 2]); scr = lambda p: (p - c) * z + ctr; labels, cards = [], []
         for q in v.cards:
             a = min(ease((t - q["on"]) / .7), 1 - ease((t - q["off"] + .5) / .5))
-            if a > 0: h, w_ = s.get(q["key"])[0].shape[:2]; k = .55 + .45 * a; p = scr(q["xy"]); m = p + (np.array(q["position"]) + (w_ / 2, h / 2) - p) * a; cards.append((q["key"], m[0] - w_ * k / 2, m[1] - h * k / 2, w_ * k, h * k, a, k))
+            if a > 0: h, w_ = s.get(q["key"])[0].shape[:2]; k = .55 + .45 * a; p = scr(q["xy"]); m = p + (np.array([SIDE if q.get("side") == "left" else W - SIDE - w_, q.get("top", TOP)]) + (w_ / 2, h / 2) - p) * a; cards.append((q["key"], m[0] - w_ * k / 2, m[1] - h * k / 2, w_ * k, h * k, a, k))
         over = [q[1:6] for q in cards] + [(36, 540, 380, 270, fade(t, a, b, .6, .5)) for a, b in v.keytimes if a < t < b]
         for q in v.labels:
             al = fade(t, q["on"], q["off"], .45, .45)
