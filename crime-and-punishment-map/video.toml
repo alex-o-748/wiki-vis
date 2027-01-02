@@ -1,0 +1,334 @@
+# THE VIDEO. Everything a viewer sees is listed here, in order: places, walks, captions, sources and pictures.
+#
+# After a change, run one of these in this folder (README.md explains what to install):
+#     python make_video.py preview        a picture with one frame of every shot, in about a minute
+#     python make_video.py                the finished video, in several minutes
+#
+# A shot is a block that starts with [[shot]]. To change the order, move whole blocks.
+#   id          a short name for the shot. It is not shown.
+#   part        the part of the novel, I to VI, shown at the bottom right
+#   seconds     how long the shot lasts. The script says when this is too short for the caption.
+#   caption     the large text. *words between asterisks* become italic.
+#   source      the small text under it
+#   view        where the camera goes: latitude, longitude, and the width of the view in metres. Without it, the camera stays.
+#   view_end    where the camera drifts to by the end of the shot
+#   places      a red circle with a name:
+#                   lat, lon    its position. "python make_video.py where 59.9258 30.3136" gives the pixel of the plan, and the other way round.
+#                   side        where the name stands: "right" (usual), "left", "above" or "below"
+#                   was         the name as the novel gives it. It changes to the real one in the shot of "named_in".
+#                   below       a second, smaller line under the name
+#                   until       the last shot in which the place is shown. Without it, the place goes when its own shot ends.
+#                   coordinates where the position comes from. It goes into the credits file.
+#   walks       a line along streets, drawn from the first point to the last:
+#                   style       "walk" (red), "unused" (grey dashes: a way he does not take) or "street" (wide and pale: a stretch that is pointed out)
+#                   points      the corners, each with latitude and longitude
+#                   starts, seconds    when the line starts to be drawn in its shot, and how long that takes
+#   show        names of walks from earlier shots that are shown again
+#   photo       a picture in a [[shot.photo]] block below the shot. "file" is its name on Wikimedia Commons; a new one is downloaded by itself.
+
+title = "Saint Petersburg in *Crime and Punishment*"
+subtitle = "Raskolnikov’s walks on a plan of 1868"
+file_name = "Saint_Petersburg_in_Crime_and_Punishment"
+title_seconds = 5.0
+closing_seconds = 10.0
+title_view = [59.9385, 30.3130, 9500]
+
+# ----------------------------------------------------------------------------------------------------
+# Names written on the plan: streets, water, gardens and squares. They show when the camera is close, and give way to the names of places.
+# "angle" is in degrees, counter-clockwise. "shown_from" is the shot in which a name first appears.
+street = [
+  { name = "Stolyarny Lane", lat = 59.92843, lon = 30.31104, angle = -62, shown_from = "writer" },
+  { name = "Srednyaya Meshchanskaya St", lat = 59.92765, lon = 30.3098, angle = 24 },
+  { name = "Voznesensky Prospekt", lat = 59.92945, lon = 30.30801, angle = 88 },
+  { name = "Voznesensky Prospekt", lat = 59.92366, lon = 30.30779, angle = 89 },
+  { name = "Sadovaya Street", lat = 59.92803, lon = 30.32058, angle = 38 },
+  { name = "Sadovaya Street", lat = 59.92356, lon = 30.30968, angle = 36 },
+  { name = "Ekateringofsky Prospekt", lat = 59.9241, lon = 30.30584, angle = 0 },
+  { name = "Srednyaya Podyacheskaya St", lat = 59.9255, lon = 30.30403, angle = 89 },
+  { name = "Ekaterininsky Canal", kind = "water", lat = 59.92612, lon = 30.31086, angle = -14 },
+  { name = "Ekaterininsky Canal", kind = "water", lat = 59.92508, lon = 30.30161, angle = -49 },
+  { name = "Fontanka", kind = "water", lat = 59.92359, lon = 30.32269, angle = 36 },
+  { name = "Moyka", kind = "water", lat = 59.93083, lon = 30.30508, angle = 18 },
+  { name = "Yusupov Garden", kind = "green", lat = 59.9232, lon = 30.31326, angle = 0 },
+  { name = "Haymarket", kind = "area", lat = 59.92694, lon = 30.3181, angle = 37, shown_from = "haymarket" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "opening"
+part = "I"
+seconds = 10.0
+caption = "In the first sentence, a young man leaves his garret in “S. Place” and walks towards “K. bridge”."
+source = "Dostoevsky, *Crime and Punishment*, part I, chapter 1, trans. Constance Garnett"
+view = [59.92731, 30.31254, 1000]
+camera_seconds = 4.6
+places = [
+  { name = "Stolyarny Lane", was = "S. Place", named_in = "names", lat = 59.92729, lon = 30.31229, side = "left", until = "taverns", coordinates = "Middle of the part of the lane towards the canal, read from the plan" },
+  { name = "Kokushkin Bridge", was = "K. bridge", named_in = "names", lat = 59.92588, lon = 30.31354, side = "left", until = "names", coordinates = "Wikipedia: Кокушкин мост" },
+]
+walks = [
+  { name = "the lane", style = "street", points = [[59.92888, 30.31058], [59.92787, 30.31165], [59.92671, 30.31285], [59.92603, 30.31343]], starts = 4.4, seconds = 1.6, until = "writer" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "names"
+part = "I"
+seconds = 7.6
+caption = "Dostoevsky’s widow later gave the full names: Stolyarny Lane and Kokushkin Bridge."
+source = "Notes by A. G. Dostoevskaya, 1907, in V. E. Kholshevnikov (1976), p. 389"
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "taverns"
+part = "I"
+seconds = 8.0
+caption = "The 16 houses of this lane held 18 taverns and drinking houses, a newspaper reported in 1865."
+source = "*Peterburgsky Listok*, 1865, in E. P. Sarukhanyan (1972), p. 169"
+view = [59.92732, 30.3154, 1000]
+[[shot.photo]]
+file = "Stolyarny Lane SPB 01.jpg"
+caption = "Stolyarny Lane in 2014"
+credit = "Stolyarny Lane: Florstein, CC BY-SA 4.0"
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "writer"
+part = "I"
+seconds = 8.0
+caption = "Dostoevsky lived in the lane himself from 1864 to 1867. The novel came out in 1866."
+source = "B. N. Tikhomirov (1996), pp. 235–236"
+view = [59.92705, 30.3128, 900]
+places = [
+  { name = "Dostoevsky’s home", below = "1864–1867", lat = 59.92668, lon = 30.31254, side = "left", coordinates = "Corner of Stolyarny Lane and Malaya Meshchanskaya Street, read from the plan" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "steps"
+part = "I"
+seconds = 9.4
+caption = "The pawnbroker lives in “a huge house” by the canal, “exactly seven hundred and thirty” steps from his gate."
+source = "*Crime and Punishment*, part I, chapter 1"
+view = [59.92622, 30.3104, 1500]
+places = [
+  { name = "Raskolnikov’s house", below = "traditional address", lat = 59.92796, lon = 30.3114, side = "above", until = "detour", coordinates = "Corner of Stolyarny Lane and Srednyaya Meshchanskaya Street, as in Wikipedia: Дом Раскольникова" },
+  { name = "Pawnbroker’s house", below = "most accepted address", lat = 59.92459, lon = 30.30313, side = "left", until = "addresses", coordinates = "Wikipedia: Дом старухи-процентщицы (59.92472, 30.30306), moved onto the building on the plan" },
+]
+[[shot.photo]]
+file = "Екатерининский канал Ф. Ф. Баганца.jpg"
+caption = "The canal in the early 1860s, by Fyodor Baganz"
+credit = "Canal: watercolour by Fyodor Baganz, early 1860s, public domain"
+width = 560
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "short-way"
+part = "I"
+seconds = 9.0
+caption = "Scholars match the 730 steps to the shortest way there. In the whole novel, he never takes it."
+source = "Kholshevnikov (1976), p. 392; Tikhomirov (2005), p. 53"
+view = [59.9262, 30.3078, 1300]
+walks = [
+  { name = "the shortest way", style = "unused", points = [[59.92784, 30.3116], [59.92745, 30.3098], [59.92708, 30.30819], [59.92685, 30.30796], [59.92624, 30.30793], [59.92624, 30.30749], [59.92653, 30.30555], [59.92674, 30.30374], [59.92634, 30.30366], [59.92479, 30.30365]], starts = 1.6, seconds = 5.0, until = "rehearsal", label = "730 steps", label_at = [59.92648, 30.3059], label_side = "below" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "arithmetic"
+part = "I"
+seconds = 8.4
+caption = "One scholar sees in the counted steps a vain attempt to master reality “arithmetically”."
+source = "B. N. Tikhomirov, in T. A. Kasatkina (ed.), *Dostoevsky: Additions to the Commentary* (2005)"
+view_end = [59.9262, 30.3078, 1180]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "rehearsal"
+part = "I"
+seconds = 8.0
+caption = "On his first walk there, a “rehearsal”, he sets off towards Kokushkin Bridge instead."
+source = "*Crime and Punishment*, part I, chapter 1; Kholshevnikov (1976), p. 392"
+view = [59.9263, 30.3092, 1300]
+places = [
+  { name = "Kokushkin Bridge", lat = 59.92588, lon = 30.31354, side = "right", until = "detour", coordinates = "Wikipedia: Кокушкин мост" },
+]
+walks = [     # the novel does not say which way he goes after the bridge, so the line stops there
+  { name = "the rehearsal", style = "walk", points = [[59.92784, 30.3116], [59.92671, 30.31285], [59.92605, 30.31339], [59.92592, 30.3135]], starts = 2.0, seconds = 4.0 },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "haymarket"
+part = "I"
+seconds = 10.0
+caption = "Later, going home by the Haymarket, out of his way, he hears that she will be alone at seven the next evening."
+source = "*Crime and Punishment*, part I, chapter 5"
+view = [59.9268, 30.3188, 1300]
+places = [
+  { name = "Haymarket", below = "Sennaya Square", lat = 59.92702, lon = 30.31827, side = "left", coordinates = "Middle of the square on the plan. Wikipedia: Sennaya Square" },
+]
+[[shot.photo]]
+file = "Perrot View of Sennaya Square 1841.jpg"
+caption = "The Haymarket in 1841, by Ferdinand Perrot"
+credit = "Haymarket in 1841: Ferdinand Perrot, public domain"
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "detour"
+part = "I"
+seconds = 10.4
+caption = "On the day of the murder he goes “some way round”, by Sadovaya Street, to come from the other side."
+source = "*Crime and Punishment*, part I, chapter 6; Kholshevnikov (1976), p. 392"
+view = [59.9262, 30.3086, 1350]
+walks = [
+  { name = "the way to the murder", style = "walk", points = [[59.92784, 30.3116], [59.92671, 30.31285], [59.92605, 30.31339], [59.92559, 30.31384], [59.92538, 30.31421], [59.9249, 30.31307], [59.92433, 30.31156], [59.92429, 30.31089], [59.92429, 30.30785], [59.92428, 30.30516], [59.9243, 30.30367], [59.92466, 30.30365]], starts = 3.0, seconds = 16.6, until = "publisher" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "garden"
+part = "I"
+seconds = 10.0
+caption = "Passing the Yusupov Garden, he imagines a better city, with great fountains “in all the squares”."
+source = "*Crime and Punishment*, part I, chapter 6; A. Lindenmeyr (2006), pp. 37–49"
+view = [59.9252, 30.3088, 1300]
+places = [
+  { name = "Yusupov Garden", lat = 59.92396, lon = 30.31275, side = "right", coordinates = "The pond in the garden on the plan. Wikipedia: Юсуповский сад" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "publisher"
+part = "I"
+seconds = 9.0
+caption = "Part of this way was Dostoevsky’s own: in the summer of 1865 he often walked it to see his publisher."
+source = "Tikhomirov (1996), pp. 235–236"
+places = [
+  { name = "Dostoevsky’s home", lat = 59.92668, lon = 30.31254, side = "left", coordinates = "Corner of Stolyarny Lane and Malaya Meshchanskaya Street, read from the plan" },
+  { name = "Fyodor Stellovsky", below = "Dostoevsky’s publisher", lat = 59.92415, lon = 30.31097, side = "below", coordinates = "Corner of Sadovaya Street and Ekateringofsky Prospekt, read from the plan" },
+]
+walks = [
+  { name = "to the publisher", style = "street", points = [[59.92671, 30.31285], [59.92605, 30.31339], [59.92559, 30.31384], [59.92538, 30.31421], [59.9249, 30.31307], [59.92433, 30.31156], [59.92422, 30.3112]], starts = 1.6, seconds = 3.6 },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "addresses"
+part = "I"
+seconds = 8.0
+caption = "Most researchers place the murder in this house. Four other addresses have been proposed."
+source = "B. N. Tikhomirov (2016), pp. 61–74"
+view = [59.9253, 30.3070, 1000]
+[[shot.photo]]
+file = "Грибоедова 104.jpg"
+caption = "Griboyedov Canal Embankment 104, in 2015"
+credit = "Griboyedov Canal 104: Ekaterina Borisova, CC BY-SA 4.0"
+place = "Pawnbroker’s house"
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "bridge"
+part = "II"
+seconds = 9.2
+caption = "After the murder, on Voznesensky Bridge, he sees a woman throw herself into the canal. She is pulled out alive."
+source = "*Crime and Punishment*, part II, chapter 6"
+view = [59.9264, 30.3112, 1000]
+places = [
+  { name = "Voznesensky Bridge", lat = 59.92649, lon = 30.30796, side = "left", until = "street-singers", coordinates = "Wikipedia: Вознесенский мост (Санкт-Петербург)" },
+]
+[[shot.photo]]
+file = "Voznesensky Bridge SPB (img1).jpg"
+caption = "Voznesensky Bridge in 2016"
+credit = "Voznesensky Bridge: Florstein, CC BY-SA 4.0"
+place = "Voznesensky Bridge"
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "return"
+part = "II"
+seconds = 8.6
+caption = "He sets out for the police office, but turns off and finds himself at the pawnbroker’s house again."
+source = "*Crime and Punishment*, part II, chapter 6. The novel does not name the streets."
+view = [59.9257, 30.3060, 1100]
+places = [
+  { name = "Pawnbroker’s house", lat = 59.92459, lon = 30.30313, side = "left", coordinates = "Wikipedia: Дом старухи-процентщицы" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "street-singers"
+part = "V"
+seconds = 8.6
+caption = "Near the same bridge, the widowed Katerina Ivanovna makes her children sing and dance for money."
+source = "*Crime and Punishment*, part V, chapter 5"
+view = [59.9264, 30.3112, 1000]
+[[shot.photo]]
+file = "Karazin3.jpg"
+caption = "Illustration by Nikolay Karazin, 1893"
+credit = "Illustration: Nikolay Karazin, 1893, public domain"
+width = 520
+
+# ----------------------------------------------------------------------------------------------------
+# Svidrigailov's last night. To leave it out, delete this block.
+[[shot]]
+id = "svidrigailov"
+part = "VI"
+seconds = 11.0
+caption = "Svidrigailov spends his last night across the river, and shoots himself in front of a house with a tower."
+source = "*Crime and Punishment*, part VI, chapter 6; N. P. Antsiferov, *Dostoevsky’s Petersburg* (1923)"
+view = [59.9553, 30.2955, 4700]
+places = [
+  { name = "Tuchkov Bridge", lat = 59.94908, lon = 30.28566, side = "left", coordinates = "Middle of the old bridge on the plan. Wikipedia: Tuchkov Bridge (today’s bridge)" },
+  { name = "House with a tower", lat = 59.95434, lon = 30.29313, side = "left", coordinates = "Corner of Bolshoy Prospekt and Syezzhinskaya Street, read from the plan" },
+]
+walks = [
+  { name = "Svidrigailov’s last night", style = "walk", points = [[59.94772, 30.28405], [59.95045, 30.28728], [59.95224, 30.28968], [59.95266, 30.29041], [59.95434, 30.29313], [59.95555, 30.29533], [59.95739, 30.29826], [59.95917, 30.30118], [59.96148, 30.30495], [59.96316, 30.30767], [59.96148, 30.30495], [59.95917, 30.30118], [59.95739, 30.29826], [59.95555, 30.29533], [59.95434, 30.29313]], starts = 2.8, seconds = 6.4 },
+]
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "kneeling"
+part = "VI"
+seconds = 9.0
+caption = "Raskolnikov kneels in the middle of the Haymarket and kisses the earth, as Sonya told him to."
+source = "*Crime and Punishment*, part VI, chapter 8"
+view = [59.9268, 30.3200, 1100]
+places = [
+  { name = "Haymarket", below = "Sennaya Square", lat = 59.92702, lon = 30.31827, side = "left", coordinates = "Middle of the square on the plan. Wikipedia: Sennaya Square" },
+]
+[[shot.photo]]
+file = "Sennaia-1900.jpg"
+caption = "The Haymarket around 1900"
+credit = "Haymarket around 1900: unknown author, public domain"
+place = "Haymarket"
+
+# ----------------------------------------------------------------------------------------------------
+[[shot]]
+id = "ending"
+seconds = 11.0
+caption = "Scholars see in the novel a recognisable part of the city, and also its double, “as if in a distorting mirror”."
+source = "K. A. Kumpan and A. M. Konechny, *Izvestiya AN SSSR* 35 (1976), no. 2, p. 184"
+view = [59.9262, 30.3110, 1500]
+show = ["the shortest way", "the way to the murder"]
+places = [
+  { name = "Raskolnikov’s house", lat = 59.92796, lon = 30.3114, side = "above", coordinates = "Corner of Stolyarny Lane and Srednyaya Meshchanskaya Street" },
+  { name = "Pawnbroker’s house", lat = 59.92459, lon = 30.30313, side = "left", coordinates = "Wikipedia: Дом старухи-процентщицы" },
+  { name = "Haymarket", lat = 59.92702, lon = 30.31827, side = "right", coordinates = "Middle of the square on the plan" },
+  { name = "Kokushkin Bridge", lat = 59.92588, lon = 30.31354, side = "right", coordinates = "Wikipedia: Кокушкин мост" },
+  { name = "Voznesensky Bridge", lat = 59.92649, lon = 30.30796, side = "above", coordinates = "Wikipedia: Вознесенский мост (Санкт-Петербург)" },
+]
+
+# ----------------------------------------------------------------------------------------------------
+# The closing page. Picture credits are added to it from the shots above.
+[closing]
+sources = [
+  "F. M. Dostoevsky, *Crime and Punishment*, trans. Constance Garnett, 1914.",
+  "V. E. Kholshevnikov, in A. M. Dokusov (ed.), *Literary Memorial Places of Leningrad* (in Russian), Leningrad, 1976.",
+  "B. N. Tikhomirov, in *Dostoevsky: Materials and Studies* 13 (1996), pp. 232–246; *“Lazarus! Come forth”: a commentary on the novel* (2005); and in *The Unknown Dostoevsky* 2016, no. 4, pp. 61–78 (all in Russian).",
+  "A. Lindenmeyr, “Raskolnikov’s City and the Napoleonic Plan”, in R. Peace (ed.), *Crime and Punishment: A Casebook*, Oxford University Press, 2006, pp. 37–49.",
+  "E. P. Sarukhanyan, *Dostoevsky in Petersburg* (in Russian), Leningrad, 1972.",
+  "Coordinates: Wikipedia’s articles on each place, adjusted to the plan.",
+]
+map = "Plan of Saint Petersburg by M. I. Musnitsky, 1868, public domain. Changes: colours softened; routes and names added."
+licence = "CC BY-SA 4.0"

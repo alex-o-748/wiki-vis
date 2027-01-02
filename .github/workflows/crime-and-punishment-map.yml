@@ -1,0 +1,45 @@
+# Builds the video on GitHub when something in crime-and-punishment-map changes on main. A pull request gets only the preview, which is quick.
+# The result is under "Actions", at the bottom of the run. To build the video from another branch, use "Run workflow" there.
+name: Build the Crime and Punishment video
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["crime-and-punishment-map/**", "!crime-and-punishment-map/README.md"]
+  pull_request:
+    paths: ["crime-and-punishment-map/**", "!crime-and-punishment-map/README.md"]
+concurrency:     # a newer change stops the build of the older one
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: crime-and-punishment-map
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [en, ru]     # en is video.toml itself; the others need a translation_xx.toml
+    env:
+      ARGUMENT: ${{ matrix.language != 'en' && matrix.language || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt && playwright install --with-deps chromium
+      - run: python make_video.py preview $ARGUMENT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ matrix.language }}
+          path: crime-and-punishment-map/output/preview*.jpg
+      - run: python make_video.py $ARGUMENT
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: video-${{ matrix.language }}
+          path: crime-and-punishment-map/output/*.*

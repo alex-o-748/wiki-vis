@@ -1,0 +1,140 @@
+# РУССКАЯ ВЕРСИЯ. The Russian text of the video: the English words of video.toml on the left, the Russian on the right.
+#
+#     python make_video.py preview ru      картинка с одним кадром из каждой сцены (output/preview_ru.jpg)
+#     python make_video.py ru              готовое видео
+#
+# Чтобы исправить перевод, измените текст справа от знака =. Слова в *звёздочках* выделяются курсивом.
+# Левую часть менять не нужно: она должна совпадать с текстом в video.toml (форма кавычек не важна). Места, маршруты и картинки берутся из video.toml.
+# Цитаты из романа даны по русскому тексту, а не переведены с английского.
+#
+# If a text in video.toml changes, its line here no longer fits. The video then shows the English, and the script says what to translate.
+# For another language, copy this file to translation_xx.toml and run the script with xx in place of ru.
+
+[text]
+# Заглавие
+"Saint Petersburg in *Crime and Punishment*" = "Петербург в романе «Преступление и наказание»"
+"Raskolnikov’s walks on a plan of 1868" = "Маршруты Раскольникова на плане 1868 года"
+
+# Названия на плане
+"Stolyarny Lane" = "Столярный переулок"
+"Srednyaya Meshchanskaya St" = "Средняя Мещанская ул."
+"Voznesensky Prospekt" = "Вознесенский проспект"
+"Sadovaya Street" = "Садовая улица"
+"Ekateringofsky Prospekt" = "Екатерингофский проспект"
+"Srednyaya Podyacheskaya St" = "Средняя Подьяческая ул."
+"Ekaterininsky Canal" = "Екатерининский канал"
+"Fontanka" = "Фонтанка"
+"Moyka" = "Мойка"
+"Yusupov Garden" = "Юсупов сад"
+"Haymarket" = "Сенная"
+
+# Подписи и источники, по порядку сцен
+"In the first sentence, a young man leaves his garret in “S. Place” and walks towards “K. bridge”." = "В первой фразе романа молодой человек выходит из каморки «в С—м переулке» и идёт «к К—ну мосту»."
+"Dostoevsky, *Crime and Punishment*, part I, chapter 1, trans. Constance Garnett" = "Ф. М. Достоевский. *Преступление и наказание*. Часть I, глава 1"
+"S. Place" = "С—й переулок"
+"K. bridge" = "К—н мост"
+
+"Dostoevsky’s widow later gave the full names: Stolyarny Lane and Kokushkin Bridge." = "Полные названия позже раскрыла вдова Достоевского: Столярный переулок и Кокушкин мост."
+"Notes by A. G. Dostoevskaya, 1907, in V. E. Kholshevnikov (1976), p. 389" = "Пояснения А. Г. Достоевской (1907), по: Холшевников (1976), с. 389"
+"Kokushkin Bridge" = "Кокушкин мост"
+
+"The 16 houses of this lane held 18 taverns and drinking houses, a newspaper reported in 1865." = "В шестнадцати домах этого переулка газета в 1865 году насчитала восемнадцать трактиров и распивочных."
+"*Peterburgsky Listok*, 1865, in E. P. Sarukhanyan (1972), p. 169" = "*Петербургский листок*, 1865, по: Саруханян (1972), с. 169"
+"Stolyarny Lane in 2014" = "Столярный переулок в 2014 году"
+"Stolyarny Lane: Florstein, CC BY-SA 4.0" = "Столярный переулок: Florstein, CC BY-SA 4.0"
+
+"Dostoevsky lived in the lane himself from 1864 to 1867. The novel came out in 1866." = "С 1864 по 1867 год в этом же переулке жил сам Достоевский. Роман вышел в 1866 году."
+"B. N. Tikhomirov (1996), pp. 235–236" = "Тихомиров (1996), с. 235–236"
+"Dostoevsky’s home" = "Квартира Достоевского"
+"1864–1867" = "1864–1867"
+
+"The pawnbroker lives in “a huge house” by the canal, “exactly seven hundred and thirty” steps from his gate." = "Старуха-процентщица живёт в «преогромнейшем доме» у канала. До него «ровно семьсот тридцать» шагов."
+"*Crime and Punishment*, part I, chapter 1" = "*Преступление и наказание*, часть I, глава 1"
+"Raskolnikov’s house" = "Дом Раскольникова"
+"traditional address" = "традиционный адрес"
+"Pawnbroker’s house" = "Дом процентщицы"
+"most accepted address" = "самая принятая версия"
+"The canal in the early 1860s, by Fyodor Baganz" = "Канал в начале 1860-х. Ф. Ф. Баганц"
+"Canal: watercolour by Fyodor Baganz, early 1860s, public domain" = "Канал: акварель Ф. Ф. Баганца, начало 1860-х, общественное достояние"
+
+"Scholars match the 730 steps to the shortest way there. In the whole novel, he never takes it." = "Исследователи соотносят 730 шагов с кратчайшей дорогой. За весь роман он ни разу по ней не проходит."
+"Kholshevnikov (1976), p. 392; Tikhomirov (2005), p. 53" = "Холшевников (1976), с. 392; Тихомиров (2005), с. 53"
+"730 steps" = "730 шагов"
+
+"One scholar sees in the counted steps a vain attempt to master reality “arithmetically”." = "По мысли одного исследователя, счёт шагов — тщетная попытка подчинить себе действительность «арифметически»."
+"B. N. Tikhomirov, in T. A. Kasatkina (ed.), *Dostoevsky: Additions to the Commentary* (2005)" = "Тихомиров Б. Н. В кн.: *Достоевский: дополнения к комментарию*. Под ред. Т. А. Касаткиной (2005)"
+
+"On his first walk there, a “rehearsal”, he sets off towards Kokushkin Bridge instead." = "Но, отправляясь туда «делать пробу», он идёт не этой дорогой, а к Кокушкину мосту."
+"*Crime and Punishment*, part I, chapter 1; Kholshevnikov (1976), p. 392" = "*Преступление и наказание*, часть I, глава 1; Холшевников (1976), с. 392"
+
+"Later, going home by the Haymarket, out of his way, he hears that she will be alone at seven the next evening." = "Потом, сделав по дороге домой ненужный крюк через Сенную, он узнаёт: завтра в семь вечера старуха будет одна."
+"*Crime and Punishment*, part I, chapter 5" = "*Преступление и наказание*, часть I, глава 5"
+"Sennaya Square" = "площадь"
+"The Haymarket in 1841, by Ferdinand Perrot" = "Сенная площадь в 1841 году. Ф. Перро"
+"Haymarket in 1841: Ferdinand Perrot, public domain" = "Сенная площадь в 1841 году: Ф. Перро, общественное достояние"
+
+"On the day of the murder he goes “some way round”, by Sadovaya Street, to come from the other side." = "В день убийства он делает «крюк» по Садовой, чтобы подойти к дому «в обход, с другой стороны»."
+"*Crime and Punishment*, part I, chapter 6; Kholshevnikov (1976), p. 392" = "*Преступление и наказание*, часть I, глава 6; Холшевников (1976), с. 392"
+
+"Passing the Yusupov Garden, he imagines a better city, with great fountains “in all the squares”." = "Проходя мимо Юсупова сада, он думает, как высокие фонтаны освежали бы воздух «на всех площадях»."
+"*Crime and Punishment*, part I, chapter 6; A. Lindenmeyr (2006), pp. 37–49" = "*Преступление и наказание*, часть I, глава 6; A. Lindenmeyr (2006), pp. 37–49"
+
+"Part of this way was Dostoevsky’s own: in the summer of 1865 he often walked it to see his publisher." = "Часть этого пути не раз проходил сам Достоевский: летом 1865 года он ходил так к своему издателю."
+"Tikhomirov (1996), pp. 235–236" = "Тихомиров (1996), с. 235–236"
+"Fyodor Stellovsky" = "Ф. Т. Стелловский"
+"Dostoevsky’s publisher" = "издатель Достоевского"
+
+"Most researchers place the murder in this house. Four other addresses have been proposed." = "Большинство исследователей считают местом убийства этот дом. Предлагались и четыре других адреса."
+"B. N. Tikhomirov (2016), pp. 61–74" = "Тихомиров (2016), с. 61–74"
+"Griboyedov Canal Embankment 104, in 2015" = "Канал Грибоедова, 104, в 2015 году"
+"Griboyedov Canal 104: Ekaterina Borisova, CC BY-SA 4.0" = "Канал Грибоедова, 104: Екатерина Борисова, CC BY-SA 4.0"
+
+"After the murder, on Voznesensky Bridge, he sees a woman throw herself into the canal. She is pulled out alive." = "После убийства, на Вознесенском мосту, он видит, как женщина бросается в канал. Её вытаскивают живой."
+"*Crime and Punishment*, part II, chapter 6" = "*Преступление и наказание*, часть II, глава 6"
+"Voznesensky Bridge" = "Вознесенский мост"
+"Voznesensky Bridge in 2016" = "Вознесенский мост в 2016 году"
+"Voznesensky Bridge: Florstein, CC BY-SA 4.0" = "Вознесенский мост: Florstein, CC BY-SA 4.0"
+
+"He sets out for the police office, but turns off and finds himself at the pawnbroker’s house again." = "Он идёт в полицейскую контору, но сворачивает и снова оказывается у дома процентщицы."
+"*Crime and Punishment*, part II, chapter 6. The novel does not name the streets." = "*Преступление и наказание*, часть II, глава 6. Улицы в романе не названы."
+
+"Near the same bridge, the widowed Katerina Ivanovna makes her children sing and dance for money." = "У того же моста овдовевшая Катерина Ивановна заставляет детей петь и плясать за деньги."
+"*Crime and Punishment*, part V, chapter 5" = "*Преступление и наказание*, часть V, глава 5"
+"Illustration by Nikolay Karazin, 1893" = "Иллюстрация Н. Н. Каразина, 1893"
+"Illustration: Nikolay Karazin, 1893, public domain" = "Иллюстрация: Н. Н. Каразин, 1893, общественное достояние"
+
+"Svidrigailov spends his last night across the river, and shoots himself in front of a house with a tower." = "Последнюю ночь Свидригайлов проводит за рекой и стреляется у большого дома с каланчой."
+"*Crime and Punishment*, part VI, chapter 6; N. P. Antsiferov, *Dostoevsky’s Petersburg* (1923)" = "*Преступление и наказание*, часть VI, глава 6; Анциферов Н. П. *Петербург Достоевского* (1923)"
+"Tuchkov Bridge" = "Тучков мост"
+"House with a tower" = "Дом с каланчой"
+
+"Raskolnikov kneels in the middle of the Haymarket and kisses the earth, as Sonya told him to." = "Раскольников встаёт на колени посреди Сенной и целует землю, как велела ему Соня."
+"*Crime and Punishment*, part VI, chapter 8" = "*Преступление и наказание*, часть VI, глава 8"
+"The Haymarket around 1900" = "Сенная площадь около 1900 года"
+"Haymarket around 1900: unknown author, public domain" = "Сенная площадь около 1900 года: автор неизвестен, общественное достояние"
+
+"Scholars see in the novel a recognisable part of the city, and also its double, “as if in a distorting mirror”." = "Исследователи видят в романе узнаваемый район города и его двойник, «отражённый как бы в кривом зеркале»."
+"K. A. Kumpan and A. M. Konechny, *Izvestiya AN SSSR* 35 (1976), no. 2, p. 184" = "К. А. Кумпан, А. М. Конечный. *Известия АН СССР. Серия литературы и языка*. Т. 35 (1976), № 2, с. 184"
+
+# Последняя страница
+"Part" = "Часть"
+"Sources" = "Источники"
+"F. M. Dostoevsky, *Crime and Punishment*, trans. Constance Garnett, 1914." = "Достоевский Ф. М. *Преступление и наказание* // Полное собрание сочинений. Т. 6. СПб., 1904."
+"V. E. Kholshevnikov, in A. M. Dokusov (ed.), *Literary Memorial Places of Leningrad* (in Russian), Leningrad, 1976." = "Холшевников В. Е. Ф. М. Достоевский // *Литературные памятные места Ленинграда*. Под ред. А. М. Докусова. Л., 1976."
+"B. N. Tikhomirov, in *Dostoevsky: Materials and Studies* 13 (1996), pp. 232–246; *“Lazarus! Come forth”: a commentary on the novel* (2005); and in *The Unknown Dostoevsky* 2016, no. 4, pp. 61–78 (all in Russian)." = "Тихомиров Б. Н. Из наблюдений над романом «Преступление и наказание» // *Достоевский. Материалы и исследования*. Т. 13 (1996), с. 232–246; *«Лазарь! гряди вон»*: книга-комментарий (2005); Вновь об адресе старухи-процентщицы // *Неизвестный Достоевский*. 2016, № 4, с. 61–78."
+"A. Lindenmeyr, “Raskolnikov’s City and the Napoleonic Plan”, in R. Peace (ed.), *Crime and Punishment: A Casebook*, Oxford University Press, 2006, pp. 37–49." = "Lindenmeyr A. Raskolnikov’s City and the Napoleonic Plan // *Crime and Punishment: A Casebook*. Ed. R. Peace. Oxford University Press, 2006, pp. 37–49."
+"E. P. Sarukhanyan, *Dostoevsky in Petersburg* (in Russian), Leningrad, 1972." = "Саруханян Е. П. *Достоевский в Петербурге*. Л., 1972."
+"Coordinates: Wikipedia’s articles on each place, adjusted to the plan." = "Координаты: статьи Википедии о каждом месте, с поправкой по плану."
+"Map and images" = "Карта и изображения"
+"Plan of Saint Petersburg by M. I. Musnitsky, 1868, public domain. Changes: colours softened; routes and names added." = "План Санкт-Петербурга М. И. Мусницкого, 1868, общественное достояние. Изменения: цвета смягчены, добавлены маршруты и названия."
+"All from Wikimedia Commons." = "Всё с Викисклада."
+
+# Слова в файле со сведениями об источниках
+"Licence of the video" = "Лицензия видео"
+"MAP" = "КАРТА"
+"PICTURES (cropped and resized)" = "ИЗОБРАЖЕНИЯ (обрезаны, размер изменён)"
+"SOURCES" = "ИСТОЧНИКИ"
+"PLACES, in the order of the video" = "МЕСТА, в порядке появления"
+
+# Names that need another side in this language: "left", "right", "above" or "below"
+[side]
